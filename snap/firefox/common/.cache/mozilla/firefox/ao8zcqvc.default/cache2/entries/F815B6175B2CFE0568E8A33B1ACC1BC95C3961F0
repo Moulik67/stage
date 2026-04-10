@@ -1,0 +1,1286 @@
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="ctl00_Head1"><meta http-equiv="X-UA-Compatible" content="IE=10" /><meta name="GENERATOR" content="Microsoft SharePoint" /><meta http-equiv="Content-type" content="text/html; charset=utf-8" /><meta http-equiv="Expires" content="0" /><title>
+	TeamRegistration
+</title><link id="favicon" rel="shortcut icon" href="/Content/images/favicon.ico?rev=23" type="image/vnd.microsoft.icon" /><link href="/Content/CSS/jquery-ui-popup.css" rel="stylesheet"/>
+<link href="/Content/CSS/Style.css" rel="stylesheet"/>
+<link href="/Content/CSS/corev15298f.css" rel="stylesheet"/>
+<link href="/Content/CSS/menu.css" rel="stylesheet"/>
+<script src="/Content/js/jquery.js"></script>
+<script src="/Content/js/jquery-1.9.1.min.js"></script>
+<script src="/Content/js/jquery-ui-1.10.4.custom.js"></script>
+<script src="/Content/js/ddsmoothmenu.js"></script>
+<script src="/Content/js/UI-Combo.js"></script>
+
+    <style type="text/css">
+        body #s4-leftpanel {
+            display: none;
+        }
+
+        .s4-ca {
+            margin-left: 0px;
+        }
+    </style>
+    
+
+    <script type="text/javascript">
+        $(function () {
+
+            // SetHandlerWhichRequiresUpdates();
+            if (!Sys.WebForms.PageRequestManager.getInstance().get_isInAsyncPostBack()) {
+                //Sys.WebForms.PageRequestManager.getInstance().add_initializeRequest(ajaxBeginFunction);           --------Begin Ajax Request.
+
+            }
+        });
+        function setComboValue(NICId) {
+            $('[Id$="' + NICId + '"]').val(0);
+            $('[Id$="' + NICId + '"]').next().find('input').val($('[Id$="' + NICId + '"] option:selected').text());
+        }
+
+        $(document).ready(function () {
+            var control = $('.removeSelect');
+            $.each(control, function (index, value) {
+                $(this).next().find('input').bind('focus', function () { if ($(this).val() == 'Select') { $(this).val('') }; })
+                $(this).next().find('input').bind('blur', function () { if ($(this).val() == '') { $(this).val('Select') }; })
+                $(this).next().find('input').bind('focusout', function () { if ($(this).val() == '') { $(this).val('Select') }; })
+            });
+        })
+    </script>
+
+    <script type="text/javascript">
+        function gvCheckTeamMemberCount(source, args) {
+            var grid = document.getElementById("ContentPlaceHolder1_grvTeamProfile");
+            args.IsValid = grid != null;
+        }
+        function ValidateCheckBoxList(sender, args) {
+            var checkBoxList = document.getElementById("ContentPlaceHolder1_chkInternalGuide");
+            var checkboxes = checkBoxList.getElementsByTagName("input");
+            var isValid = false;
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    isValid = true;
+                    break;
+                }
+            }
+            args.IsValid = isValid;
+        }
+        function CheckBoxValidation(oSrouce, args) {
+            var myCheckBox = document.getElementById("ContentPlaceHolder1_chkConfirm");
+
+            if (myCheckBox.checked) {
+
+                args.IsValid = true;
+
+            }
+            else
+                args.IsValid = false;
+
+        }
+    </script>
+</head>
+<body>
+     <script language="JavaScript">
+         /**
+           * Disable right-click of mouse, F12 key, and save key combinations on page
+           * By Arthur Gareginyan (arthurgareginyan@gmail.com)
+           * For full source code, visit https://mycyberuniverse.com
+           */
+         window.onload = function () {
+             document.addEventListener("contextmenu", function (e) {
+                 e.preventDefault();
+             }, false);
+             document.addEventListener("keydown", function (e) {
+                 //document.onkeydown = function(e) {
+                 // "I" key
+                 if (e.ctrlKey && e.shiftKey && e.keyCode == 73) {
+                     disabledEvent(e);
+                 }
+                 // "J" key
+                 if (e.ctrlKey && e.shiftKey && e.keyCode == 74) {
+                     disabledEvent(e);
+                 }
+                 // "S" key + macOS
+                 if (e.keyCode == 83 && (navigator.platform.match("Mac") ? e.metaKey : e.ctrlKey)) {
+                     disabledEvent(e);
+                 }
+                 // "U" key
+                 if (e.ctrlKey && e.keyCode == 85) {
+                     disabledEvent(e);
+                 }
+                 // "F12" key
+                 if (event.keyCode == 123) {
+                     disabledEvent(e);
+                 }
+             }, false);
+             function disabledEvent(e) {
+
+                 if (e.stopPropagation) {
+                     e.stopPropagation();
+                     alert('Function Disabled');
+
+                 }
+                 else if (window.event) {
+                     window.event.cancelBubble = true;
+
+
+                 }
+                 e.preventDefault();
+                 return false;
+             }
+         };
+    </script>
+    <form method="post" action="./TeamRegistration?enc=2FgECJ81Zy4+9Q+bDU7j6hR%2fJj5BaarT0wD6k+T6Y77hNE3scjHK%2fsSdqPRnLOiVaKdb+EK873AcNtl7n63qkQWt2SGTZqtuawEd5ALDIdLsBe7qTYni9qHeZtYe0Qe3UW4gtqeTIq548e06N78ZoGRLxlBlMef5zz%2fIfbiWC9NzALFHGMjXIy2a8O7Zq2df2FCZsLECUhenWl2D69632uWlI0rDrGNWmfIy4RsbDSoZlIN0EBikp9jqu1z93%2fMjSi49n+N+PBX2bqkA5qBuHbJQiCZDElDKVwOpAxN2gfGoIu157Evh56R7k0vGK10vAH86nwC0wDFNEIbgFJphqv0dHa2RlcDZV80uTnnfzzV9Oz11e6p9eKaK+qRWtjuoI9ltRAGHRoz+hH3BzCbgnQ%3d%3d" onsubmit="javascript:return WebForm_OnSubmit();" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTE0OTI0MjUzNjIPFgIeA1BJRAUBMBYCZg9kFgICAw9kFgICAQ9kFgYCAQ8PFgIeBFRleHQFSFdlbGNvbWUgQ2hvdWRoYXJ5IFNhbmphbmEgU3VyZXNoIEt1bWFyIENob3VkaGFyeSBDaG91ZGhhcnkgIChUZWFtTWVtYmVyKWRkAggPFgIeB1Zpc2libGVnFgICBQ9kFgQCAQ8WAh8CaGQCCw8WAh8CZ2QCGA9kFgICAQ9kFgJmD2QWAgIBD2QWIgIBDw8WAh8BBUEwMDkgLSBDLiBLLiBQSVRIQVdBTExBIENPTExFR0UgT0YgRU5HSU5FRVJJTkcgJiBURUNITk9MT0dZLCBTVVJBVGRkAgMPDxYCHwEFM0Nob3VkaGFyeSBTYW5qYW5hIFN1cmVzaCBLdW1hciBDaG91ZGhhcnkgQ2hvdWRoYXJ5IGRkAgUPDxYCHwEFDDI1MDA5MDExNjAwNWRkAgcPDxYCHwEFAkJFZGQCCw8PFgIfAQUXSW5mb3JtYXRpb24gIFRlY2hub2xvZ3lkZAINDw8WAh8BBR5jaG91ZGhhcnlzYW5qYW5hNTU2NkBnbWFpbC5jb21kZAIPDw8WAh8BBQo4ODQ5NTQxNDU5ZGQCEQ8PFgIfAQUVSGVhZF9vZl9pbnN0aXR1dGVfMDA5ZGQCFQ8PFgIfAQUKSE9EXzAwOV8xNmRkAikPEA8WBh4ORGF0YVZhbHVlRmllbGQFAklEHg1EYXRhVGV4dEZpZWxkBQxTZW1lc3Rlck5hbWUeC18hRGF0YUJvdW5kZ2QQFQEKU2VtZXN0ZXIgMhUBATIUKwMBZxYBZmQCLQ8QDxYCHgdFbmFibGVkZ2RkZGQCMw8QZGQWAWZkAjUPZBYCAgEPEA8WBh8EBRFJbnRlcm5hbEd1ZGllTmFtZR8DBQJJRB8FZ2QQFQpATXJzLlBhcmVraCBIaW1hbmkgU2hvYmhlbmRyYWJoYWkgKCBoaW1hbmkucGFyZWtoQGNrcGNldC5hYy5pbiApIDtNcnMuQ2hhdmRhIERpc2hhIE5pbWVzaGt1bWFyICggZGlzaGEuY2hhdmRhQGNrcGNldC5hYy5pbiApIDlNcy5Wb3JhIFNoaXZhbmkgVmFzYW50YmhhaSAoIHNoaXZhbmkudm9yYUBja3BjZXQuYWMuaW4gKSA8TXJzLlBhdGVsIE5pbGFtYmVuIFJvc2hhbmt1bWFyICggbmlsYW0ucGF0ZWxAY2twY2V0LmFjLmluICkgOk1ycy5QYXRlbCBOaWxhbWJlbiBSb3NoYW5rdW1hciAoIG5pbHVwYXRlbDE4N0BnbWFpbC5jb20gKSA4TXMuQ2hhdWhhbiBTdWhhbmkgSmF0aW4gKCBzdWhhbmkuY2hhdWhhbkBja3BjZXQuYWMuaW4gKSA4TXMuQ2hhdWhhbiBTdWhhbmkgSmF0aW4gKCBzdWhhbmljaGF1aGFuMTk5MUBnbWFpbC5jb20gKSA4TXMuQUZJTkkgUFJJWUFOS0EgVEVKQVMgKCBwcml5YW5rYS5hZmluaUBja3BjZXQuYWMuaW4gKSA5TWlzcy5QQVRFTCBQVVJWSSBKQVlFU0hCSEFJICggcHVydmkucGF0ZWxAY2twY2V0LmFjLmluICkgPk1yLlBBVEVMIE1SVUdFU0ggUEFSU09UVEFNQkhBSSAoIG1ydWdlc2gucGF0ZWxAY2twY2V0LmFjLmluICkgFQoFODE4MjEFODE4MjIFODI4NDkGMTE2MDQxBjExNjA0MgYxMTYwNDQGMTE2MDQ1BjExNjA0OAYxODEzMjcGMTgxMzI4FCsDCmdnZ2dnZ2dnZ2dkZAI7D2QWAgICD2QWAgIBDxBkZBYAZAI9DxBkZBYBAgFkAlEPEGRkFgFmZAJbDxYCHwJnFgJmD2QWCAIJDxYCHwJoZAILDxYCHwJoFgJmD2QWBAIFDxYCHwJoZAIHDxYCHwJoZAINDxYCHwJoZAIjDzwrABECARAWABYAFgAMFCsAAGQYAgUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgwFLGN0bDAwJENvbnRlbnRQbGFjZUhvbGRlcjEkY2hrSW50ZXJuYWxHdWlkZSQwBSxjdGwwMCRDb250ZW50UGxhY2VIb2xkZXIxJGNoa0ludGVybmFsR3VpZGUkMQUsY3RsMDAkQ29udGVudFBsYWNlSG9sZGVyMSRjaGtJbnRlcm5hbEd1aWRlJDIFLGN0bDAwJENvbnRlbnRQbGFjZUhvbGRlcjEkY2hrSW50ZXJuYWxHdWlkZSQzBSxjdGwwMCRDb250ZW50UGxhY2VIb2xkZXIxJGNoa0ludGVybmFsR3VpZGUkNAUsY3RsMDAkQ29udGVudFBsYWNlSG9sZGVyMSRjaGtJbnRlcm5hbEd1aWRlJDUFLGN0bDAwJENvbnRlbnRQbGFjZUhvbGRlcjEkY2hrSW50ZXJuYWxHdWlkZSQ2BSxjdGwwMCRDb250ZW50UGxhY2VIb2xkZXIxJGNoa0ludGVybmFsR3VpZGUkNwUsY3RsMDAkQ29udGVudFBsYWNlSG9sZGVyMSRjaGtJbnRlcm5hbEd1aWRlJDgFLGN0bDAwJENvbnRlbnRQbGFjZUhvbGRlcjEkY2hrSW50ZXJuYWxHdWlkZSQ5BSxjdGwwMCRDb250ZW50UGxhY2VIb2xkZXIxJGNoa0ludGVybmFsR3VpZGUkOQUkY3RsMDAkQ29udGVudFBsYWNlSG9sZGVyMSRjaGtDb25maXJtBShjdGwwMCRDb250ZW50UGxhY2VIb2xkZXIxJGdydlRlYW1Qcm9maWxlD2dkiS21JCI8/leMBEJnD1cSsPxbjDDVXuIIPnSyooIdAK8=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=P3hzJufuWxxnyMSQMgYkIfcLeaJCLtaRZNNS5zlFxRcyRkVU8ZWSqVXmlzW5KJAxXxt9VCakeIUx_IxC6WaHfVuXNf_apPcbd5gu08hcQIs1&amp;t=637070927034343002" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=lsyzurggMyJXdG5R4_gm1hdu6dcTLD5sGP7AY5dO2p_eeK0ZGeX3nOV9sDyJQoH3BO3VFv5j0-iSORf0qIYuJycdq6dv7Z1T3zF8jzJJdy5XuEMES_iMxheHKdHKqR2CwlwUi8ne3T7ycFjC_l9oI7h-djXh0Kc2FcadqqvSaqQ1&amp;t=ffffffffcd955fc1" type="text/javascript"></script>
+<script src="../../Scripts/WebForms/MsAjax/MicrosoftAjax.js" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="../../Scripts/WebForms/MsAjax/MicrosoftAjaxWebForms.js" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=bUM7_dSn4wMejv15-WKTxSg7FtVp_0bGCj9MN76dkIw2TZ0QrCjjusLYW8xqTW6_Cb5NMnITzhdCz4pP3fwi-iypvMcNLqifyBXIBNLX77NGfCh6mHCa5cRir8iXfrvXxU-G9wSDU7POSZunj8-2AAT_lvn-YYZ8-1tZompyuvA1&amp;t=fffffffff92ff11c" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=gm3mcZGzMHV04QM0NUtcTt7MGxJv9vH7GWs6BlyfsRliRvxJBAn9HvRkpYum3zAxv805O1m4k7Rm-JR4me1RpY_s-7bjNV0fFEVHNFOaZr8gqN2_8H_It0KT0Mo6MWRkGcIgLRBosi2X4cID1kdgF_E58iTN1gF7Gi84e7hHXRo1&amp;t=fffffffff92ff11c" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=WUlL9fE2LomO_hTgoLBA2WWSXfLmKCBQ_0YMzCPEMzIOIWRuidaBoDBAhA5B_51_uUzpJjPKqSGhXQrwT1V7uKlZJCcBxgFd8XH4Jwu9pzlq59wIs5yyY8DLIC4hq1equKaOvz9uBKJxlRc626t7gttQ0U0CkWSucjGeIouf99UWLkYmteP1x_C5EaxPSWDJKjCvo1cy_DsvfBzWopG-ZQ2&amp;t=fffffffff92ff11c" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=VAwAmpSTlo8YRaCIN8cHpw3qq6etASuIVMVVnNxTw0Peu794k8tdI2KEjcMltpUFb9qJIhVE_bnFQTzYIZu7wL9RFTnVTI-vkkV_pArt4QhzvR_2zpvbuPPmFb6Bneaa8UeMY3wtVqn4tqALv_Pa7BDSh01UHg2y0TM5Qc4hEAARuoXZj1B70jz9--jiFb470&amp;t=fffffffff92ff11c" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+null;if (typeof(ValidatorOnSubmit) == "function" && ValidatorOnSubmit() == false) return false;
+return true;
+}
+//]]>
+</script>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="D6744122" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAEp7bWecipQm7PH0swVqW1B91tavqq4fz9GfgWyvvDXbBKQUzf8TjMzkgoEXOTWN4hCOLyupMx9Jf8pKoe2ed9ThGgcDYAMCoxWmHxYgXXsuzJog8c3saFV/YYsp/0jDZzO4ijSSpJz390/OZwr7A2PS1d4mIp4pL1PmmyuJzai0GaVMo0DFfIMorq/vWvFsc0trogOnhUO0Z7jJ8AtV3IVNvh4apB7FdLqG7YcshpTDZX+B3ZcM4l9rTCxt/KphKnbwihvcTXg7PuLRvMCZ0mvtcux38CfjKTrcwHjnTz8igDGAaKnD9Kf14Hb4UE/L+4zUrIiny1521H3x17PMQxTrVWUYgYqgl1hErHVc/stMIABrqiQb+MPFlSEnTwlC+ldo28yZzgobUEEbGHlvKBZ+wgf9ooTVFmTba5uzMRXYlCjMl+6E90K7raQ36FS14AkLFhzdSNNk/5UIP7TvL+K4izg9ejk8Ad1b37CVyqCifsmrYI9jYsqv+BON/V5qW0V+krK6znafvPVhC1itLMSrqiQWL+w09IFxPBlcoSFDPT5NZ1DUM/FNFTuGE7nqVQb/vSgPOhy0gqJrYfyNtlg9jqg65CImoTEzxtKIUIt2mvRQ0Tn5Fc8ntKV8oqHe+n18IuqW+iT0TDaxpuiEgOL7hroDctnTOuCf0uWsMvlCwIZZc9AdD/C8L8PG88VBu53YNZON4Md2ODdMEah6WZQ+pFDWqMkQUhkbMp+XOkc0kBwfQRvjQqWWZOIQI79DzVUOjUAERgfNpbc87OTGp9c/PVlLao9diGbTBQH4al+1+BGDmG41BfdY681ZBBXl8IaEXzVwA8KS4xY929hagbImngAFKxQdM0wBnhgPOZvETYpZq01ah7afQ26SdmWFctRpOaCiUc7mJ0K5jJYya7Vpe0Y5FLbsIIoqig4h8G2tfIanFD6QYJ9CY8IkrUifNUE69kRW7UaeV8QcrdkooEBPdOGU/bLOIFAtWt46g/zbELgIzdiuo+TD/Jcc60UE9RnXq8zKz/pQPWFIAl9rWt9Sp61S83FJYqYWbTPVFSvB4t2iyUbXZibIOKu+Rz7TP6/V9I5ceAeSSmW/usLJTvnYj0YYzOqJUpbsOGoidIaNKbENY/ooEsB8tF0R9TVN5o6VVYAW0KXcqDei5cLeo2Glg47P1MYjtGkKgp91YysTP5XCW9q1Y8J1mTAPPgqOAml4gCHUW03vzZD21gToTsDW//ZjnvVn0FmDy/owP4mJsqTaDCvWMq/sKbk3fYB02kS322jq7oEPxsCw54bVjMPda8zTb6VxSsHKjH0wr6eaXNON6VpcXpD7tjSxGw1xl72pteh4l2uMnSLpLpqBS/fNTIxtPVTg+10guZmDvn3FxG5oBZLjt2Bpdl8ZhNyUCwZ0vMVzHI2XLGl8inVmZtNbC2QrZtzV16LXWke57DBlfuiXenmuhI1gAIhvva4p/lZYjNdX+mLS0n5rcl5erm+azR+4SC0fZYF0H1gj+XgVixjyRBlqndtqTdICG7mbrKZRRrNc7xKD7tfkrGkE9V88U3WIJ1I+xEF6t37bkRlT4GoGFL70xV/FOf8O+i7r4nGctAgL0a5xlVevztV+MJH2" />
+</div>
+        <div id="s4-workspace">
+            <div id="s4-bodyContainer">
+                <!-- Main Start-->
+                <div id="main">
+                    <!-- Header Start-->
+                    <div id="header">
+                        <div class="header-inner">
+                            <!-- Logo Start-->
+                            <div class="logo">
+                                <a href="#">
+                                    <img src="/Content/images/newlogo.png" alt="GTU-Logo" width="85" height="87" />
+                                </a>
+                            </div>
+                            <div class="logo-text">GTU - Online Portal for Open Design School</div>
+
+
+
+                            <div class="user-area">
+                                <div class="user-profile">
+                                    <div class="user-name">
+                                        <span id="lblname">Welcome Choudhary Sanjana Suresh Kumar Choudhary Choudhary  (TeamMember)</span>
+                                    </div>
+                                    <a id="lnkSignOut" href="javascript:__doPostBack(&#39;ctl00$lnkSignOut&#39;,&#39;&#39;)">Sign Out</a>
+
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <a id="btnsharefeedback" href="javascript:__doPostBack(&#39;ctl00$btnsharefeedback&#39;,&#39;&#39;)">Share your Feedback</a>
+
+                                </div>
+                            </div>
+                            <!-- Logo End-->
+                        </div>
+                    </div>
+                    <!-- Header End-->
+                    <!-- Menu Start-->
+                    <div id="menu">
+                        <div class="menu-inner">
+                            <div class="menu-link">
+                                <div>
+                                    <div id="smoothmenu1" class="ddsmoothmenu">
+                                        
+                                        <ul id="AnStudent">
+                                            <li>
+                                                <a id="AnMyAccount">My Account</a>
+                                                <ul>
+                                                    <li><a href="/Student/MyAccount/Dashboard.aspx" target="_blank">Dashboard</a></li>
+                                                    <li><a href="/Student/MyAccount/Editstudentprofile.aspx" target="_blank">Edit Profile</a></li>
+                                                    <li><a href="/Account/ChangePassword.aspx" target="_blank">Change Password</a></li>
+                                                </ul>
+                                            </li>
+
+                                            <li id="lnkStudent">
+                                                <a>Student</a>
+                                                <ul>
+
+                                                    <li>
+                                                        
+                                                        <ul>
+                                                            <li>
+                                                                <a href="#">Student & Team Activity Approvals</a>
+                                                                <ul>
+                                                                    <li><a href="/Student/StudentActivity/ProjectDetailByLoginStudent.aspx" target="_blank">Edit Team Profile</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-request-to-change-internal-guide.aspx" target="_blank">Request To Change Internal Guide</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-change-internal-guide-status.aspx" target="_blank">Status Of Request To Change Internal Guide</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TLRequestToAddTeamMember.aspx" target="_blank">Request To Add Team Member</a></li>
+                                                                    <li><a href="/Student/StudentActivity/RequestToAddStudentReport.aspx" target="_blank">Status Request To Add Team Member</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-request-to-change-external-guide.aspx" target="_blank">Request To Change External Guide</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-change-External-guide-status.aspx" target="_blank">Status Request To Change External Guide</a></li>
+
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li>
+                                                        <a id="CheckActivityStatus">Check Activity Status</a>
+                                                        <ul>
+                                                            <li><a href="/Student/StudentActivity/ProjectDetailByLoginStudent.aspx" target="_blank">Team Registration Requests</a></li>
+                                                            <li><a href="/Student/StudentActivity/Student_TeamProfile.aspx" target="_blank">Team Profile</a></li>
+                                                            <li><a href="/Student/StudentActivity/AEIOUMINDMapCanvas.aspx" target="_blank">AEIOU canvas and MIND MAP canvas</a></li>
+                                                            <li><a href="EmpathyCanvas.aspx" target="_blank">Empathy Canvas</a></li>
+                                                            <li><a href="IdeationCanvas.aspx" target="_blank">Ideation Canvas</a></li>
+                                                             <li><a href="Monthly_ass_Card.aspx" target="_blank">Monthly Assessment Card</a></li>
+                                                            <li><a href="LNMCanvas.aspx" id="lilnm" target="_blank">LNM Canvas</a></li>
+                                                            <li><a href="ProductDevelopmentCanvas.aspx" target="_blank">Product Development Canvas</a></li>
+                                                            <li><a href="Prototype.aspx" target="_blank">Prototype</a></li>
+                                                            <li><a href="Report.aspx" target="_blank">Report</a></li>
+
+                                                            <li><a href="/Student/StudentActivity/CompletionCertificate.aspx" target="_blank">Completion Certificate</a></li>
+
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        
+
+                                        
+                                        
+                                        
+                                        
+                                        
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu End-->
+                <!-- /Content Start-->
+                <div id="content">
+                    <div class="content-inner">
+                        <div class="welcome-content">
+                            <div id="lipsum">
+                                <div data-name="ContentPlaceHolderMain">
+                                    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'form1', ['tctl00$ContentPlaceHolder1$UpdatePanel1','ContentPlaceHolder1_UpdatePanel1'], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+                                    <div>
+                                        
+    <div id="ContentPlaceHolder1_UpdatePanel1">
+	
+            <div id="subheading" style="width: 960px">
+                <div class="content-inner" style="width: 960px">
+                    <div class="main-title">Team Registration</div>
+                </div>
+            </div>
+
+            <div id="ContentPlaceHolder1_mailtable" style="float: left; width: 960px">
+                <table class="main-table">
+                    <tr>
+                        <td class="align-right">
+                            <span class="MandatoryFields">Note : * Indicates mandatory field.</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <fieldset class="fieldset">
+                                <legend>
+                                    <h2>Current Student Details</h2>
+                                </legend>
+                                <table class="main-table">
+
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline">College
+                                        </td>
+                                        <td style="width: 2%">:</td>
+                                        <td class="ControlsAlignment" colspan="4">
+                                            <label id="lblNICName">
+                                            </label>
+                                            <span id="ContentPlaceHolder1_lblCollegeCode">009 - C. K. PITHAWALLA COLLEGE OF ENGINEERING & TECHNOLOGY, SURAT</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline">Name
+                                        </td>
+                                        <td>:</td>
+                                        <td class="ControlsAlignment" colspan="4">
+                                            <span id="ContentPlaceHolder1_lblName">Choudhary Sanjana Suresh Kumar Choudhary Choudhary </span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline">Enrollment No
+                                        </td>
+                                        <td style="width: 2%">:</td>
+                                        <td class="ControlsAlignmentMultiline" colspan="4">
+                                            <span id="ContentPlaceHolder1_lblEnrolmentNo">250090116005</span>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline" style="width: 12%">Discipline</td>
+                                        <td style="width: 2%">:</td>
+                                        <td class="ControlsAlignment" style="width: 35%">
+
+                                            <span id="ContentPlaceHolder1_lblDisciplineCode">BE</span>
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfDisciplineID" id="ContentPlaceHolder1_hfDisciplineID" value="1" />
+                                        </td>
+                                        <td class="LeftLabelTextFormat" style="width: 12%">Department</td>
+                                        <td style="width: 2%">:</td>
+                                        <td class="ControlsAlignment" style="width: 40%">
+                                            <span id="ContentPlaceHolder1_lblDepartment">Information  Technology</span></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">Email Id
+                                        </td>
+                                        <td>:</td>
+                                        <td class="ControlsAlignment">
+                                            <span id="ContentPlaceHolder1_lblEmailId">choudharysanjana5566@gmail.com</span>
+                                        </td>
+                                        <td class="LeftLabelTextFormatMultiline">Mobile No
+                                        </td>
+                                        <td>:</td>
+                                        <td class="ControlsAlignment">
+                                            <span id="ContentPlaceHolder1_lblMobileNo">8849541459</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline">Principal
+                                        </td>
+                                        <td>:</td>
+                                        <td class="ControlsAlignment">
+                                            <span id="ContentPlaceHolder1_lblPrincipal">Head_of_institute_009</span>
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfPrincipal" id="ContentPlaceHolder1_hfPrincipal" value="bec009owner@gtu.edu.in" />
+                                        </td>
+                                        <td class="LeftLabelTextFormat">HOD
+                                        </td>
+                                        <td>:</td>
+                                        <td class="ControlsAlignment">
+                                            <span id="ContentPlaceHolder1_lblHOD">HOD_009_16</span>
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfHOD" id="ContentPlaceHolder1_hfHOD" value="be_009_16_head@gtu.edu.in" />
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="ExtraLine" colspan="4">
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfYear" id="ContentPlaceHolder1_hfYear" value="2025" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfTLUser" id="ContentPlaceHolder1_hfTLUser" value="250090116005" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfDepartmentID" id="ContentPlaceHolder1_hfDepartmentID" value="2867" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfCollegeID" id="ContentPlaceHolder1_hfCollegeID" value="9" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$h_clg_code" id="ContentPlaceHolder1_h_clg_code" value="009" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$h_clg_nm" id="ContentPlaceHolder1_h_clg_nm" value="C. K. PITHAWALLA COLLEGE OF ENGINEERING &amp; TECHNOLOGY, SURAT" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$h_dept_code" id="ContentPlaceHolder1_h_dept_code" value="16" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$h_disc_code" id="ContentPlaceHolder1_h_disc_code" value="01" />
+
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ExtraLine"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <fieldset class="fieldset">
+                                <legend>
+                                    <h2>Project Details</h2>
+                                </legend>
+                                <table class="main-table">
+
+                                    <tr>
+                                        <td class="LeftLabelTextFormat" style="width: 14%;">
+                                            <div><span class="MandatoryFields">*</span>Semester</div>
+                                        </td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment" style="width: 27%;">
+
+                                            <table id="ContentPlaceHolder1_rbtnlstSemester">
+		<tr>
+			<td><input id="ContentPlaceHolder1_rbtnlstSemester_0" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstSemester" value="2" checked="checked" tabindex="1" /><label for="ContentPlaceHolder1_rbtnlstSemester_0">Semester 2</label></td>
+		</tr>
+	</table>
+                                            <span id="ContentPlaceHolder1_rfvSemester" style="display:none;"></span>
+                                        </td>
+                                        <td class="LeftLabelTextFormat" style="width: 20%;"></td>
+                                        <td class="ControlsAlignment" style="width: 33%;"></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">
+                                            <div><span class="MandatoryFields">*</span>Select Project </div>
+                                        </td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment" colspan="2">
+                                            <table id="ContentPlaceHolder1_rbtnlstHalfDone">
+		<tr>
+			<td><input id="ContentPlaceHolder1_rbtnlstHalfDone_0" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstHalfDone" value="0" checked="checked" tabindex="2" /><label for="ContentPlaceHolder1_rbtnlstHalfDone_0">Create New</label></td><td><input id="ContentPlaceHolder1_rbtnlstHalfDone_1" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstHalfDone" value="1" tabindex="2" /><label for="ContentPlaceHolder1_rbtnlstHalfDone_1">Half Done</label></td>
+		</tr>
+	</table>
+                                        </td>
+                                        <td class="ControlsAlignment"></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline"><span class="MandatoryFields">*</span>Project Domain/Title </td>
+
+                                        <td style="width: 2%;">:</td>
+                                        <td colspan="3" class="ControlsAlignment">
+                                            <input name="ctl00$ContentPlaceHolder1$txtProjectTitle" type="text" maxlength="190" id="ContentPlaceHolder1_txtProjectTitle" tabindex="3" class="Singleline-textbox-comments" richtext="false" allowhyperlink="true" style="width:98%;" />
+                                            <span id="ContentPlaceHolder1_rfvProjectTitle" style="display:none;"></span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="2"></td>
+                                        <td colspan="4">(Project Domain/Title can be edited/revised till completion of Empathy/Ideation phase)</td>
+
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">
+                                            <div>
+                                                <span class="MandatoryFields">*</span>
+                                                Project
+                                            </div>
+                                        </td>
+                                        <td style="width: 2%;">:</td>
+
+                                        <td colspan="3" class="ControlsAlignment">
+                                            <table id="ContentPlaceHolder1_rbtnlstProject">
+		<tr>
+			<td><input id="ContentPlaceHolder1_rbtnlstProject_0" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstProject" value="Disciplinary" checked="checked" tabindex="4" /><label for="ContentPlaceHolder1_rbtnlstProject_0">Disciplinary</label></td><td><input id="ContentPlaceHolder1_rbtnlstProject_1" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstProject" value="Inter-Disciplinary" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$rbtnlstProject$1\&#39;,\&#39;\&#39;)&#39;, 0)" tabindex="4" /><label for="ContentPlaceHolder1_rbtnlstProject_1">Inter-Disciplinary</label></td>
+		</tr>
+	</table>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline"><span class="MandatoryFields">*</span>Internal Guide</td>
+                                        <td style="width: 2%;"></td>
+                                        <td colspan="3" class="ControlsAlignment">
+                                            <div id="ContentPlaceHolder1_pnlInternalGuideDetails" style="border-width:1px;border-style:Outset;height:150px;width:100%;overflow-y:scroll;white-space:nowrap;">
+		
+                                                <table id="ContentPlaceHolder1_chkInternalGuide">
+			<tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_0" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$0" tabindex="5" value="81821" /><label for="ContentPlaceHolder1_chkInternalGuide_0">Mrs.Parekh Himani Shobhendrabhai ( himani.parekh@ckpcet.ac.in ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_1" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$1" tabindex="5" value="81822" /><label for="ContentPlaceHolder1_chkInternalGuide_1">Mrs.Chavda Disha Nimeshkumar ( disha.chavda@ckpcet.ac.in ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_2" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$2" tabindex="5" value="82849" /><label for="ContentPlaceHolder1_chkInternalGuide_2">Ms.Vora Shivani Vasantbhai ( shivani.vora@ckpcet.ac.in ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_3" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$3" tabindex="5" value="116041" /><label for="ContentPlaceHolder1_chkInternalGuide_3">Mrs.Patel Nilamben Roshankumar ( nilam.patel@ckpcet.ac.in ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_4" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$4" tabindex="5" value="116042" /><label for="ContentPlaceHolder1_chkInternalGuide_4">Mrs.Patel Nilamben Roshankumar ( nilupatel187@gmail.com ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_5" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$5" tabindex="5" value="116044" /><label for="ContentPlaceHolder1_chkInternalGuide_5">Ms.Chauhan Suhani Jatin ( suhani.chauhan@ckpcet.ac.in ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_6" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$6" tabindex="5" value="116045" /><label for="ContentPlaceHolder1_chkInternalGuide_6">Ms.Chauhan Suhani Jatin ( suhanichauhan1991@gmail.com ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_7" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$7" tabindex="5" value="116048" /><label for="ContentPlaceHolder1_chkInternalGuide_7">Ms.AFINI PRIYANKA TEJAS ( priyanka.afini@ckpcet.ac.in ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_8" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$8" tabindex="5" value="181327" /><label for="ContentPlaceHolder1_chkInternalGuide_8">Miss.PATEL PURVI JAYESHBHAI ( purvi.patel@ckpcet.ac.in ) </label></td>
+			</tr><tr>
+				<td><input id="ContentPlaceHolder1_chkInternalGuide_9" type="checkbox" name="ctl00$ContentPlaceHolder1$chkInternalGuide$9" tabindex="5" value="181328" /><label for="ContentPlaceHolder1_chkInternalGuide_9">Mr.PATEL MRUGESH PARSOTTAMBHAI ( mrugesh.patel@ckpcet.ac.in ) </label></td>
+			</tr>
+		</table>
+
+                                            
+	</div>
+                                            <span id="ContentPlaceHolder1_cvInternalGuide" style="color:Red;display:none;"></span>
+                                            <span id="ContentPlaceHolder1_CvCheckDisciplinary" style="color:Red;display:none;"></span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    
+
+
+                                    <tr style="display: none">
+                                        <td class="LeftLabelTextFormat">
+                                            <div>Project Type</div>
+                                        </td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment">
+                                            <table id="ContentPlaceHolder1_rbtnlstProjectType">
+		<tr>
+			<td><input id="ContentPlaceHolder1_rbtnlstProjectType_0" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstProjectType" value="IDP" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$rbtnlstProjectType$0\&#39;,\&#39;\&#39;)&#39;, 0)" tabindex="7" /><label for="ContentPlaceHolder1_rbtnlstProjectType_0">IDP</label></td><td><input id="ContentPlaceHolder1_rbtnlstProjectType_1" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstProjectType" value="UDP" checked="checked" tabindex="7" /><label for="ContentPlaceHolder1_rbtnlstProjectType_1">UDP</label></td>
+		</tr>
+	</table>
+                                        </td>
+                                        <td colspan="3"></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="LeftLabelTextFormat"><span class="MandatoryFields">*</span>Project Keyword 1</td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment">
+                                            <input name="ctl00$ContentPlaceHolder1$txtProjectKeyword" type="text" maxlength="100" id="ContentPlaceHolder1_txtProjectKeyword" tabindex="7" style="width:190px;" />
+                                            <span id="ContentPlaceHolder1_rfvProjectKeyword" style="display:none;"></span>
+                                        </td>
+
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">Project Keyword 2</td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment">
+                                            <input name="ctl00$ContentPlaceHolder1$txtProjectKeyword2" type="text" maxlength="100" id="ContentPlaceHolder1_txtProjectKeyword2" tabindex="9" style="width:190px;" />
+                                        </td>
+                                        <td colspan="3"></td>
+
+                                    </tr>
+
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">Project Keyword 3</td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment">
+                                            <input name="ctl00$ContentPlaceHolder1$txtProjectKeyword3" type="text" maxlength="100" id="ContentPlaceHolder1_txtProjectKeyword3" tabindex="10" style="width:190px;" />
+                                        </td>
+                                        <td colspan="3"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">Project Keyword 4
+                                        </td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment">
+                                            <input name="ctl00$ContentPlaceHolder1$txtProjectKeyword4" type="text" maxlength="100" id="ContentPlaceHolder1_txtProjectKeyword4" tabindex="11" style="width:190px;" />
+                                        </td>
+                                        <td colspan="3"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">Project Keyword 5</td>
+                                        <td style="width: 2%;">:</td>
+                                        <td class="ControlsAlignment">
+                                            <input name="ctl00$ContentPlaceHolder1$txtProjectKeyword5" type="text" maxlength="100" id="ContentPlaceHolder1_txtProjectKeyword5" tabindex="12" style="width:190px;" />
+                                        </td>
+                                        <td class="ControlsAlignment"></td>
+                                        <td></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="LeftLabelTextFormatMultiline"><span class="MandatoryFields">*</span>Project Abstract</td>
+                                        <td style="width: 2%; vertical-align: top">:</td>
+                                        <td colspan="3">
+                                            <textarea name="ctl00$ContentPlaceHolder1$txtProjectAbstract" rows="8" cols="150" id="ContentPlaceHolder1_txtProjectAbstract" tabindex="13" class="Multiline-textbox-comments" richtext="false" allowhyperlink="true" style="width:98%;">
+</textarea>
+                                            <span id="ContentPlaceHolder1_rfvProjectAbstract" style="display:none;"></span>
+
+                                            <span id="ContentPlaceHolder1_valInput" style="color:Red;display:none;">Please enter a maximum of 2000 characters</span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td colspan="2"></td>
+                                        <td colspan="4">(Project Abstract - briefly explain your domain/project area and preliminary problems to be solved)</td>
+
+                                    </tr>
+
+                                    <tr>
+                                        <td class="LeftLabelTextFormat">
+                                            <div>Has External guide?</div>
+                                        </td>
+                                        <td style="width: 2%;">:</td>
+                                        <td colspan="3" class="ControlsAlignment">
+                                            <table id="ContentPlaceHolder1_rbtnlstExternalGuide">
+		<tr>
+			<td><input id="ContentPlaceHolder1_rbtnlstExternalGuide_0" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstExternalGuide" value="1" checked="checked" tabindex="14" /><label for="ContentPlaceHolder1_rbtnlstExternalGuide_0">Yes</label></td><td><input id="ContentPlaceHolder1_rbtnlstExternalGuide_1" type="radio" name="ctl00$ContentPlaceHolder1$rbtnlstExternalGuide" value="0" onclick="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$rbtnlstExternalGuide$1\&#39;,\&#39;\&#39;)&#39;, 0)" tabindex="14" /><label for="ContentPlaceHolder1_rbtnlstExternalGuide_1">No</label></td>
+		</tr>
+	</table>
+
+                                            <span id="ContentPlaceHolder1_rfvrbtnlstExternalGuide" style="display:none;"></span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    
+                                    
+                                    <tr>
+                                        <td id="ContentPlaceHolder1_pnlExternalGuideDetails" colspan="6">
+                                            <table style="width: 100%;">
+                                                <tr>
+                                                    <td class="LeftLabelTextFormat" colspan="6">
+                                                        <h2>External Guide Details</h2>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="6" class="ExtraLine"></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="LeftLabelTextFormat" style="width: 12%;"><span class="MandatoryFields">*</span>Email Id</td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignment">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtExtGuideEmailId" type="text" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$txtExtGuideEmailId\&#39;,\&#39;\&#39;)&#39;, 0)" onkeypress="if (WebForm_TextBoxKeyHandler(event) == false) return false;" id="ContentPlaceHolder1_txtExtGuideEmailId" tabindex="17" style="width:190px;" />
+                                                        <span id="ContentPlaceHolder1_rfvExtGuideEmailId" style="display:none;"></span>
+                                                        <span id="ContentPlaceHolder1_rexpvalidation" style="display:none;"></span></td>
+                                                    <td class="LeftLabelTextFormat" style="width: 7%;"><span class="MandatoryFields">*</span>Organization Name</td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignment">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtOrganizationName" type="text" id="ContentPlaceHolder1_txtOrganizationName" tabindex="23" style="width:190px;" />
+                                                        <span id="ContentPlaceHolder1_rfvOrganizationName" style="display:none;"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="LeftLabelTextFormat"><span class="MandatoryFields">*</span>Name</td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignment">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtExternalGuideName" type="text" id="ContentPlaceHolder1_txtExternalGuideName" tabindex="18" style="width:190px;" />
+                                                        <span id="ContentPlaceHolder1_rfvExternalGuideName" style="display:none;"></span>
+                                                        
+
+                                                    </td>
+                                                    <td class="LeftLabelTextFormat"><span class="MandatoryFields">*</span>Organization Category </td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignment">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtOrganizationCat" type="text" id="ContentPlaceHolder1_txtOrganizationCat" tabindex="24" style="width:190px;" />
+                                                        <span id="ContentPlaceHolder1_rfvOrganizationCat" style="display:none;"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="LeftLabelTextFormat">Contact No</td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignment">
+
+                                                        <input name="ctl00$ContentPlaceHolder1$txtExtGuideContactNoSTDCode" type="text" maxlength="5" id="ContentPlaceHolder1_txtExtGuideContactNoSTDCode" tabindex="19" style="width:80px;" />
+                                                        
+                                                        <input type="hidden" name="ctl00$ContentPlaceHolder1$twmetxtExtGuideContactNoSTDCode_ClientState" id="ContentPlaceHolder1_twmetxtExtGuideContactNoSTDCode_ClientState" />
+                                                        <span style="vertical-align: top;">- </span>
+                                                        <input name="ctl00$ContentPlaceHolder1$txtExtGuideContactNo" type="text" maxlength="8" id="ContentPlaceHolder1_txtExtGuideContactNo" tabindex="20" style="width:88px;" />
+                                                        
+                                                        <input type="hidden" name="ctl00$ContentPlaceHolder1$twmetxtExtGuideContactNo_ClientState" id="ContentPlaceHolder1_twmetxtExtGuideContactNo_ClientState" />
+
+                                                    </td>
+                                                    <td class="LeftLabelTextFormat">WebSite </td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignment">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtWebsite" type="text" maxlength="255" id="ContentPlaceHolder1_txtWebsite" tabindex="25" style="width:190px;" />
+
+                                                        <span id="ContentPlaceHolder1_rexpurl" style="display:none;"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2"></td>
+                                                    <td class="LeftLabelTextFormatMultiline">&nbsp;</td>
+                                                    <td class="ControlsAlignmentMultiline">&nbsp;</td>
+                                                    <td class="LeftLabelTextFormatMultiline">&nbsp;</td>
+                                                    <td class="ControlsAlignmentMultiline">(ex: http://design.gtu.ac.in)
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="LeftLabelTextFormat"><span class="MandatoryFields">*</span>Mobile No</td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignment">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtMobilePrifix" type="text" value="+91" id="ContentPlaceHolder1_txtMobilePrifix" disabled="disabled" class="aspNetDisabled" style="width:22px;" />
+                                                        <input name="ctl00$ContentPlaceHolder1$txtExtGuideMobileNo" type="text" maxlength="10" id="ContentPlaceHolder1_txtExtGuideMobileNo" tabindex="21" style="width:152px;" />
+                                                        
+                                                        <span id="ContentPlaceHolder1_rfvExtGuideMobileNo" style="display:none;"></span>
+                                                        <span id="ContentPlaceHolder1_regexpMobileNo" style="display:none;"></span>
+                                                    </td>
+                                                    <td class="LeftLabelTextFormat"><span class="MandatoryFields">*</span> Area of Expertise </td>
+                                                    <td style="width: 2%;">:</td>
+                                                    <td class="ControlsAlignmentMultiline">
+                                                        <input name="ctl00$ContentPlaceHolder1$txtAreaofExpertise" type="text" id="ContentPlaceHolder1_txtAreaofExpertise" tabindex="26" style="width:190px;" />
+                                                        <span id="ContentPlaceHolder1_rfvAreaofExpertise" style="display:none;"></span>
+
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="LeftLabelTextFormatMultiline"><span class="MandatoryFields">*</span>Address</td>
+                                                    <td style="width: 2%; vertical-align: top">:</td>
+                                                    <td colspan="4">
+                                                        <textarea name="ctl00$ContentPlaceHolder1$txtaddress" rows="8" cols="150" id="ContentPlaceHolder1_txtaddress" tabindex="22" class="Multiline-textbox-comments" allowhyperlink="true" richtext="false" style="width:190px;">
+</textarea>
+                                                        <span id="ContentPlaceHolder1_rfvAddress" style="display:none;"></span>
+                                                    </td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="6" class="ExtraLine"></td>
+                                                </tr>
+
+                                            </table>
+                                        </td>
+	
+                                    </tr>
+                                </table>
+                            </fieldset>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ExtraLine"></td>
+                    </tr>
+
+                    <tr id="ContentPlaceHolder1_trTeamMember">
+		<td>
+                            <fieldset class="fieldset">
+                                <legend>
+                                    <h2>Add Team Members</h2>
+                                </legend>
+                                <table class="main-table">
+                                    <tr>
+                                        <td class="LeftLabelTextFormat" style="width: 12%">
+                                            <span class="MandatoryFields">*</span>Enrollment No
+                                        </td>
+                                        <td style="width: 2%">:</td>
+                                        <td class="ControlsAlignment" style="width: 27%">
+
+                                            <input name="ctl00$ContentPlaceHolder1$txtTeamMemEnrolmentNo" type="text" maxlength="13" onchange="javascript:setTimeout(&#39;__doPostBack(\&#39;ctl00$ContentPlaceHolder1$txtTeamMemEnrolmentNo\&#39;,\&#39;\&#39;)&#39;, 0)" onkeypress="if (WebForm_TextBoxKeyHandler(event) == false) return false;" id="ContentPlaceHolder1_txtTeamMemEnrolmentNo" style="width:150px;" />
+                                            
+                                            <span id="ContentPlaceHolder1_rfvTeamMemEnrolmentNo" style="display:none;"></span>
+
+                                        </td>
+                                        <td class="LeftLabelTextFormatMultiline" style="width: 20%"></td>
+                                        <td class="ControlsAlignment" style="width: 33%">
+                                            <span id="ContentPlaceHolder1_cvTeamMember" style="display:none;"></span>
+
+                                        </td>
+                                        <td style="width: 20%"></td>
+                                    </tr>
+
+
+                                    
+
+                                    
+
+                                    
+                                    <tr>
+                                        <td colspan="6" class="align-center">
+                                            <input type="submit" name="ctl00$ContentPlaceHolder1$btnTeamMemAdd" value="Add" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnTeamMemAdd&quot;, &quot;&quot;, true, &quot;TeamMember&quot;, &quot;&quot;, false, false))" id="ContentPlaceHolder1_btnTeamMemAdd" class="page-button" />
+                                            <input type="submit" name="ctl00$ContentPlaceHolder1$btnTeamMemClear" value="Clear" id="ContentPlaceHolder1_btnTeamMemClear" tabindex="29" class="page-button" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6" class="ExtraLine">
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfHODEmailForSummary" id="ContentPlaceHolder1_hfHODEmailForSummary" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfHODNameForSummary" id="ContentPlaceHolder1_hfHODNameForSummary" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfHODName" id="ContentPlaceHolder1_hfHODName" value="HOD_009_16" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfHODContactNoForSummary" id="ContentPlaceHolder1_hfHODContactNoForSummary" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfPrincipalEmailForSummary" id="ContentPlaceHolder1_hfPrincipalEmailForSummary" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfPrincipalNameForSummary" id="ContentPlaceHolder1_hfPrincipalNameForSummary" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfPrincipalContactNoForSummary" id="ContentPlaceHolder1_hfPrincipalContactNoForSummary" />
+                                            <input type="hidden" name="ctl00$ContentPlaceHolder1$h_Exetranal_guide_pwd" id="ContentPlaceHolder1_h_Exetranal_guide_pwd" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6">
+
+                                            <div>
+
+		</div>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="4" class="ExtraLine"></td>
+                                    </tr>
+
+
+                                </table>
+
+                            </fieldset>
+                        </td>
+	</tr>
+	
+
+                    <tr>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+
+                            <input id="ContentPlaceHolder1_chkConfirm" type="checkbox" name="ctl00$ContentPlaceHolder1$chkConfirm" tabindex="30" /><label for="ContentPlaceHolder1_chkConfirm">I/We hereby declare that the information submitted above is true to the best of my knowledge</label>
+                            <span id="ContentPlaceHolder1_cvConfirm" style="display:none;"></span>
+                            <div id="ContentPlaceHolder1_vsTeamMember" style="display:none;">
+
+	</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="ExtraLine"></td>
+                    </tr>
+                    <tr>
+                        <td class="align-center">
+                            <input type="submit" name="ctl00$ContentPlaceHolder1$btnSubmit" value="Submit" onclick="javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSubmit&quot;, &quot;&quot;, true, &quot;Submit&quot;, &quot;&quot;, false, false))" id="ContentPlaceHolder1_btnSubmit" tabindex="31" class="page-button" />
+                            <input type="submit" name="ctl00$ContentPlaceHolder1$btnReset" value="Reset" id="ContentPlaceHolder1_btnReset" tabindex="32" class="page-button" />
+                            <input type="submit" name="ctl00$ContentPlaceHolder1$btnCancel" value="Cancel" id="ContentPlaceHolder1_btnCancel" tabindex="33" class="page-button" />
+                            <div id="ContentPlaceHolder1_vsTeamRegistration" style="display:none;">
+
+	</div>
+                            <input type="hidden" name="ctl00$ContentPlaceHolder1$hfSemesterID" id="ContentPlaceHolder1_hfSemesterID" value="2" />
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            
+
+        
+</div>
+    <div id="ContentPlaceHolder1_updateProgress" style="display:none;">
+	
+            
+<div id="overlay">
+    <div id="modalprogress">
+        <div id="theprogress">
+            <img id="ContentPlaceHolder1_Loader1_imgWaitIcon" src="../../Content/images/updateprogress.gif" align="absmiddle" />
+            <br/>Please wait...
+        </div>
+    </div>
+</div>
+
+
+        
+</div>
+
+                                    </div>
+                                    <span id="DeltaPlaceHolderMain">
+
+
+                                        <table class="ms-core-tableNoSpace ms-webpartPage-root" width="100%">
+                                            <tr>
+                                                <td id="_invisibleIfEmpty" name="_invisibleIfEmpty" valign="top" width="100%">
+                                                    <div class="ms-webpart-zone ms-fullWidth">
+                                                        <div id="MSOZoneCell_WebPartctl00_SPWebPartManager1_g_33dfa4c3_aaa4_433e_a7d6_cf61bb41d2d1" class="s4-wpcell-plain ms-webpartzone-cell ms-webpart-cell-vertical ms-fullWidth ">
+                                                            <div class="ms-webpart-chrome ms-webpart-chrome-vertical ms-webpart-chrome-fullWidth ">
+                                                                <div webpartid="33dfa4c3-aaa4-433e-a7d6-cf61bb41d2d1" haspers="false" id="WebPartctl00_SPWebPartManager1_g_33dfa4c3_aaa4_433e_a7d6_cf61bb41d2d1" width="100%" class="ms-WPBody noindex " allowdelete="false" allowexport="false" style="">
+                                                                    <div id="ctl00_SPWebPartManager1_g_33dfa4c3_aaa4_433e_a7d6_cf61bb41d2d1">
+
+
+
+                                                                        <div class="left-spacer"></div>
+
+
+
+
+                                                                    </div>
+                                                                    <div class="ms-clear"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <script type="text/javascript">// <![CDATA[ 
+
+                                                if (typeof (MSOLayout_MakeInvisibleIfEmpty) == "function") { MSOLayout_MakeInvisibleIfEmpty(); }// ]]>
+                                            </script>
+                                        </table>
+
+                                    </span>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div id="footer">
+                            <p>
+                                Â© Gujarat Technological University. All Rights Reserved. 
+                            </p>
+                            <!--  <p>For best browsing experience please use IE10.</p>-->
+                        </div>
+                    </div>
+                </div>
+                <!-- Content End-->
+            </div>
+            <!-- Main End-->
+        </div>
+        </div>
+        
+    
+<script type="text/javascript">
+//<![CDATA[
+var Page_ValidationSummaries =  new Array(document.getElementById("ContentPlaceHolder1_vsTeamMember"), document.getElementById("ContentPlaceHolder1_vsTeamRegistration"));
+var Page_Validators =  new Array(document.getElementById("ContentPlaceHolder1_rfvSemester"), document.getElementById("ContentPlaceHolder1_rfvProjectTitle"), document.getElementById("ContentPlaceHolder1_cvInternalGuide"), document.getElementById("ContentPlaceHolder1_CvCheckDisciplinary"), document.getElementById("ContentPlaceHolder1_rfvProjectKeyword"), document.getElementById("ContentPlaceHolder1_rfvProjectAbstract"), document.getElementById("ContentPlaceHolder1_valInput"), document.getElementById("ContentPlaceHolder1_rfvrbtnlstExternalGuide"), document.getElementById("ContentPlaceHolder1_rfvExtGuideEmailId"), document.getElementById("ContentPlaceHolder1_rexpvalidation"), document.getElementById("ContentPlaceHolder1_rfvOrganizationName"), document.getElementById("ContentPlaceHolder1_rfvExternalGuideName"), document.getElementById("ContentPlaceHolder1_rfvOrganizationCat"), document.getElementById("ContentPlaceHolder1_rexpurl"), document.getElementById("ContentPlaceHolder1_rfvExtGuideMobileNo"), document.getElementById("ContentPlaceHolder1_regexpMobileNo"), document.getElementById("ContentPlaceHolder1_rfvAreaofExpertise"), document.getElementById("ContentPlaceHolder1_rfvAddress"), document.getElementById("ContentPlaceHolder1_rfvTeamMemEnrolmentNo"), document.getElementById("ContentPlaceHolder1_cvTeamMember"), document.getElementById("ContentPlaceHolder1_cvConfirm"));
+//]]>
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+var ContentPlaceHolder1_rfvSemester = document.all ? document.all["ContentPlaceHolder1_rfvSemester"] : document.getElementById("ContentPlaceHolder1_rfvSemester");
+ContentPlaceHolder1_rfvSemester.controltovalidate = "ContentPlaceHolder1_rbtnlstSemester";
+ContentPlaceHolder1_rfvSemester.focusOnError = "t";
+ContentPlaceHolder1_rfvSemester.errormessage = "Please select project semester.";
+ContentPlaceHolder1_rfvSemester.display = "None";
+ContentPlaceHolder1_rfvSemester.validationGroup = "Submit";
+ContentPlaceHolder1_rfvSemester.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvSemester.initialvalue = "";
+var ContentPlaceHolder1_rfvProjectTitle = document.all ? document.all["ContentPlaceHolder1_rfvProjectTitle"] : document.getElementById("ContentPlaceHolder1_rfvProjectTitle");
+ContentPlaceHolder1_rfvProjectTitle.controltovalidate = "ContentPlaceHolder1_txtProjectTitle";
+ContentPlaceHolder1_rfvProjectTitle.focusOnError = "t";
+ContentPlaceHolder1_rfvProjectTitle.errormessage = "Project title is required.";
+ContentPlaceHolder1_rfvProjectTitle.display = "None";
+ContentPlaceHolder1_rfvProjectTitle.validationGroup = "Submit";
+ContentPlaceHolder1_rfvProjectTitle.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvProjectTitle.initialvalue = "";
+var ContentPlaceHolder1_cvInternalGuide = document.all ? document.all["ContentPlaceHolder1_cvInternalGuide"] : document.getElementById("ContentPlaceHolder1_cvInternalGuide");
+ContentPlaceHolder1_cvInternalGuide.focusOnError = "t";
+ContentPlaceHolder1_cvInternalGuide.errormessage = "Internal Guide is required.";
+ContentPlaceHolder1_cvInternalGuide.display = "None";
+ContentPlaceHolder1_cvInternalGuide.validationGroup = "Submit";
+ContentPlaceHolder1_cvInternalGuide.evaluationfunction = "CustomValidatorEvaluateIsValid";
+ContentPlaceHolder1_cvInternalGuide.clientvalidationfunction = "ValidateCheckBoxList";
+var ContentPlaceHolder1_CvCheckDisciplinary = document.all ? document.all["ContentPlaceHolder1_CvCheckDisciplinary"] : document.getElementById("ContentPlaceHolder1_CvCheckDisciplinary");
+ContentPlaceHolder1_CvCheckDisciplinary.controltovalidate = "ContentPlaceHolder1_rbtnlstProject";
+ContentPlaceHolder1_CvCheckDisciplinary.display = "Dynamic";
+ContentPlaceHolder1_CvCheckDisciplinary.validationGroup = "Submit";
+ContentPlaceHolder1_CvCheckDisciplinary.evaluationfunction = "CustomValidatorEvaluateIsValid";
+var ContentPlaceHolder1_rfvProjectKeyword = document.all ? document.all["ContentPlaceHolder1_rfvProjectKeyword"] : document.getElementById("ContentPlaceHolder1_rfvProjectKeyword");
+ContentPlaceHolder1_rfvProjectKeyword.controltovalidate = "ContentPlaceHolder1_txtProjectKeyword";
+ContentPlaceHolder1_rfvProjectKeyword.focusOnError = "t";
+ContentPlaceHolder1_rfvProjectKeyword.errormessage = "Project keyword is required.";
+ContentPlaceHolder1_rfvProjectKeyword.display = "None";
+ContentPlaceHolder1_rfvProjectKeyword.validationGroup = "Submit";
+ContentPlaceHolder1_rfvProjectKeyword.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvProjectKeyword.initialvalue = "";
+var ContentPlaceHolder1_rfvProjectAbstract = document.all ? document.all["ContentPlaceHolder1_rfvProjectAbstract"] : document.getElementById("ContentPlaceHolder1_rfvProjectAbstract");
+ContentPlaceHolder1_rfvProjectAbstract.controltovalidate = "ContentPlaceHolder1_txtProjectAbstract";
+ContentPlaceHolder1_rfvProjectAbstract.focusOnError = "t";
+ContentPlaceHolder1_rfvProjectAbstract.errormessage = "Project abstract is required.";
+ContentPlaceHolder1_rfvProjectAbstract.display = "None";
+ContentPlaceHolder1_rfvProjectAbstract.validationGroup = "Submit";
+ContentPlaceHolder1_rfvProjectAbstract.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvProjectAbstract.initialvalue = "";
+var ContentPlaceHolder1_valInput = document.all ? document.all["ContentPlaceHolder1_valInput"] : document.getElementById("ContentPlaceHolder1_valInput");
+ContentPlaceHolder1_valInput.controltovalidate = "ContentPlaceHolder1_txtProjectAbstract";
+ContentPlaceHolder1_valInput.errormessage = "Please enter a maximum of 2000 characters";
+ContentPlaceHolder1_valInput.display = "Dynamic";
+ContentPlaceHolder1_valInput.validationGroup = "Submit";
+ContentPlaceHolder1_valInput.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+ContentPlaceHolder1_valInput.validationexpression = "^[\\s\\S]{0,2000}$";
+var ContentPlaceHolder1_rfvrbtnlstExternalGuide = document.all ? document.all["ContentPlaceHolder1_rfvrbtnlstExternalGuide"] : document.getElementById("ContentPlaceHolder1_rfvrbtnlstExternalGuide");
+ContentPlaceHolder1_rfvrbtnlstExternalGuide.controltovalidate = "ContentPlaceHolder1_rbtnlstExternalGuide";
+ContentPlaceHolder1_rfvrbtnlstExternalGuide.errormessage = "Please select option for Has External guide.";
+ContentPlaceHolder1_rfvrbtnlstExternalGuide.display = "None";
+ContentPlaceHolder1_rfvrbtnlstExternalGuide.validationGroup = "Submit";
+ContentPlaceHolder1_rfvrbtnlstExternalGuide.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvrbtnlstExternalGuide.initialvalue = "";
+var ContentPlaceHolder1_rfvExtGuideEmailId = document.all ? document.all["ContentPlaceHolder1_rfvExtGuideEmailId"] : document.getElementById("ContentPlaceHolder1_rfvExtGuideEmailId");
+ContentPlaceHolder1_rfvExtGuideEmailId.controltovalidate = "ContentPlaceHolder1_txtExtGuideEmailId";
+ContentPlaceHolder1_rfvExtGuideEmailId.focusOnError = "t";
+ContentPlaceHolder1_rfvExtGuideEmailId.errormessage = "External guide email is required.";
+ContentPlaceHolder1_rfvExtGuideEmailId.display = "None";
+ContentPlaceHolder1_rfvExtGuideEmailId.validationGroup = "Submit";
+ContentPlaceHolder1_rfvExtGuideEmailId.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvExtGuideEmailId.initialvalue = "";
+var ContentPlaceHolder1_rexpvalidation = document.all ? document.all["ContentPlaceHolder1_rexpvalidation"] : document.getElementById("ContentPlaceHolder1_rexpvalidation");
+ContentPlaceHolder1_rexpvalidation.controltovalidate = "ContentPlaceHolder1_txtExtGuideEmailId";
+ContentPlaceHolder1_rexpvalidation.focusOnError = "t";
+ContentPlaceHolder1_rexpvalidation.errormessage = "Enter valid Email ID of external guide.";
+ContentPlaceHolder1_rexpvalidation.display = "None";
+ContentPlaceHolder1_rexpvalidation.validationGroup = "Submit";
+ContentPlaceHolder1_rexpvalidation.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+ContentPlaceHolder1_rexpvalidation.validationexpression = "^([a-zA-Z0-9_\\-\\.]+)@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.)|(([a-zA-Z0-9\\-]+\\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\\]?)$";
+var ContentPlaceHolder1_rfvOrganizationName = document.all ? document.all["ContentPlaceHolder1_rfvOrganizationName"] : document.getElementById("ContentPlaceHolder1_rfvOrganizationName");
+ContentPlaceHolder1_rfvOrganizationName.controltovalidate = "ContentPlaceHolder1_txtOrganizationName";
+ContentPlaceHolder1_rfvOrganizationName.focusOnError = "t";
+ContentPlaceHolder1_rfvOrganizationName.errormessage = "External Guide organization name is required.";
+ContentPlaceHolder1_rfvOrganizationName.display = "None";
+ContentPlaceHolder1_rfvOrganizationName.validationGroup = "Submit";
+ContentPlaceHolder1_rfvOrganizationName.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvOrganizationName.initialvalue = "";
+var ContentPlaceHolder1_rfvExternalGuideName = document.all ? document.all["ContentPlaceHolder1_rfvExternalGuideName"] : document.getElementById("ContentPlaceHolder1_rfvExternalGuideName");
+ContentPlaceHolder1_rfvExternalGuideName.controltovalidate = "ContentPlaceHolder1_txtExternalGuideName";
+ContentPlaceHolder1_rfvExternalGuideName.focusOnError = "t";
+ContentPlaceHolder1_rfvExternalGuideName.errormessage = "External guide name is required.";
+ContentPlaceHolder1_rfvExternalGuideName.display = "None";
+ContentPlaceHolder1_rfvExternalGuideName.validationGroup = "Submit";
+ContentPlaceHolder1_rfvExternalGuideName.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvExternalGuideName.initialvalue = "";
+var ContentPlaceHolder1_rfvOrganizationCat = document.all ? document.all["ContentPlaceHolder1_rfvOrganizationCat"] : document.getElementById("ContentPlaceHolder1_rfvOrganizationCat");
+ContentPlaceHolder1_rfvOrganizationCat.controltovalidate = "ContentPlaceHolder1_txtOrganizationCat";
+ContentPlaceHolder1_rfvOrganizationCat.focusOnError = "t";
+ContentPlaceHolder1_rfvOrganizationCat.errormessage = "External guide organization category is required.";
+ContentPlaceHolder1_rfvOrganizationCat.display = "None";
+ContentPlaceHolder1_rfvOrganizationCat.validationGroup = "Submit";
+ContentPlaceHolder1_rfvOrganizationCat.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvOrganizationCat.initialvalue = "";
+var ContentPlaceHolder1_rexpurl = document.all ? document.all["ContentPlaceHolder1_rexpurl"] : document.getElementById("ContentPlaceHolder1_rexpurl");
+ContentPlaceHolder1_rexpurl.controltovalidate = "ContentPlaceHolder1_txtWebsite";
+ContentPlaceHolder1_rexpurl.focusOnError = "t";
+ContentPlaceHolder1_rexpurl.errormessage = "Enter valid website.";
+ContentPlaceHolder1_rexpurl.display = "None";
+ContentPlaceHolder1_rexpurl.validationGroup = "Submit";
+ContentPlaceHolder1_rexpurl.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+ContentPlaceHolder1_rexpurl.validationexpression = "(http|https)://([\\w-]+\\.)+[\\w-]+(/[\\w- ./?%&=]*)?";
+var ContentPlaceHolder1_rfvExtGuideMobileNo = document.all ? document.all["ContentPlaceHolder1_rfvExtGuideMobileNo"] : document.getElementById("ContentPlaceHolder1_rfvExtGuideMobileNo");
+ContentPlaceHolder1_rfvExtGuideMobileNo.controltovalidate = "ContentPlaceHolder1_txtExtGuideMobileNo";
+ContentPlaceHolder1_rfvExtGuideMobileNo.focusOnError = "t";
+ContentPlaceHolder1_rfvExtGuideMobileNo.errormessage = "External guide mobile no is required.";
+ContentPlaceHolder1_rfvExtGuideMobileNo.display = "None";
+ContentPlaceHolder1_rfvExtGuideMobileNo.validationGroup = "Submit";
+ContentPlaceHolder1_rfvExtGuideMobileNo.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvExtGuideMobileNo.initialvalue = "";
+var ContentPlaceHolder1_regexpMobileNo = document.all ? document.all["ContentPlaceHolder1_regexpMobileNo"] : document.getElementById("ContentPlaceHolder1_regexpMobileNo");
+ContentPlaceHolder1_regexpMobileNo.controltovalidate = "ContentPlaceHolder1_txtExtGuideMobileNo";
+ContentPlaceHolder1_regexpMobileNo.focusOnError = "t";
+ContentPlaceHolder1_regexpMobileNo.errormessage = "Mobile No Length must be 10 digit.";
+ContentPlaceHolder1_regexpMobileNo.display = "None";
+ContentPlaceHolder1_regexpMobileNo.validationGroup = "Submit";
+ContentPlaceHolder1_regexpMobileNo.evaluationfunction = "RegularExpressionValidatorEvaluateIsValid";
+ContentPlaceHolder1_regexpMobileNo.validationexpression = "^[0-9]{10,10}$";
+var ContentPlaceHolder1_rfvAreaofExpertise = document.all ? document.all["ContentPlaceHolder1_rfvAreaofExpertise"] : document.getElementById("ContentPlaceHolder1_rfvAreaofExpertise");
+ContentPlaceHolder1_rfvAreaofExpertise.controltovalidate = "ContentPlaceHolder1_txtAreaofExpertise";
+ContentPlaceHolder1_rfvAreaofExpertise.focusOnError = "t";
+ContentPlaceHolder1_rfvAreaofExpertise.errormessage = "External guide area of expertise is required.";
+ContentPlaceHolder1_rfvAreaofExpertise.display = "None";
+ContentPlaceHolder1_rfvAreaofExpertise.validationGroup = "Submit";
+ContentPlaceHolder1_rfvAreaofExpertise.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvAreaofExpertise.initialvalue = "";
+var ContentPlaceHolder1_rfvAddress = document.all ? document.all["ContentPlaceHolder1_rfvAddress"] : document.getElementById("ContentPlaceHolder1_rfvAddress");
+ContentPlaceHolder1_rfvAddress.controltovalidate = "ContentPlaceHolder1_txtaddress";
+ContentPlaceHolder1_rfvAddress.focusOnError = "t";
+ContentPlaceHolder1_rfvAddress.errormessage = "External guide address is required.";
+ContentPlaceHolder1_rfvAddress.display = "None";
+ContentPlaceHolder1_rfvAddress.validationGroup = "Submit";
+ContentPlaceHolder1_rfvAddress.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvAddress.initialvalue = "";
+var ContentPlaceHolder1_rfvTeamMemEnrolmentNo = document.all ? document.all["ContentPlaceHolder1_rfvTeamMemEnrolmentNo"] : document.getElementById("ContentPlaceHolder1_rfvTeamMemEnrolmentNo");
+ContentPlaceHolder1_rfvTeamMemEnrolmentNo.controltovalidate = "ContentPlaceHolder1_txtTeamMemEnrolmentNo";
+ContentPlaceHolder1_rfvTeamMemEnrolmentNo.focusOnError = "t";
+ContentPlaceHolder1_rfvTeamMemEnrolmentNo.errormessage = "Please enter team member\'s enrollment no.";
+ContentPlaceHolder1_rfvTeamMemEnrolmentNo.display = "None";
+ContentPlaceHolder1_rfvTeamMemEnrolmentNo.validationGroup = "TeamMember";
+ContentPlaceHolder1_rfvTeamMemEnrolmentNo.evaluationfunction = "RequiredFieldValidatorEvaluateIsValid";
+ContentPlaceHolder1_rfvTeamMemEnrolmentNo.initialvalue = "";
+var ContentPlaceHolder1_cvTeamMember = document.all ? document.all["ContentPlaceHolder1_cvTeamMember"] : document.getElementById("ContentPlaceHolder1_cvTeamMember");
+ContentPlaceHolder1_cvTeamMember.errormessage = "Please add atleast one team member.";
+ContentPlaceHolder1_cvTeamMember.display = "None";
+ContentPlaceHolder1_cvTeamMember.validationGroup = "Submit";
+ContentPlaceHolder1_cvTeamMember.evaluationfunction = "CustomValidatorEvaluateIsValid";
+ContentPlaceHolder1_cvTeamMember.clientvalidationfunction = "gvCheckTeamMemberCount";
+var ContentPlaceHolder1_cvConfirm = document.all ? document.all["ContentPlaceHolder1_cvConfirm"] : document.getElementById("ContentPlaceHolder1_cvConfirm");
+ContentPlaceHolder1_cvConfirm.errormessage = "Please confirm that above details are correct.";
+ContentPlaceHolder1_cvConfirm.display = "None";
+ContentPlaceHolder1_cvConfirm.validationGroup = "Submit";
+ContentPlaceHolder1_cvConfirm.evaluationfunction = "CustomValidatorEvaluateIsValid";
+ContentPlaceHolder1_cvConfirm.clientvalidationfunction = "CheckBoxValidation";
+var ContentPlaceHolder1_vsTeamMember = document.all ? document.all["ContentPlaceHolder1_vsTeamMember"] : document.getElementById("ContentPlaceHolder1_vsTeamMember");
+ContentPlaceHolder1_vsTeamMember.showmessagebox = "True";
+ContentPlaceHolder1_vsTeamMember.showsummary = "False";
+ContentPlaceHolder1_vsTeamMember.validationGroup = "TeamMember";
+var ContentPlaceHolder1_vsTeamRegistration = document.all ? document.all["ContentPlaceHolder1_vsTeamRegistration"] : document.getElementById("ContentPlaceHolder1_vsTeamRegistration");
+ContentPlaceHolder1_vsTeamRegistration.showmessagebox = "True";
+ContentPlaceHolder1_vsTeamRegistration.showsummary = "False";
+ContentPlaceHolder1_vsTeamRegistration.validationGroup = "Submit";
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var Page_ValidationActive = false;
+if (typeof(ValidatorOnLoad) == "function") {
+    ValidatorOnLoad();
+}
+
+function ValidatorOnSubmit() {
+    if (Page_ValidationActive) {
+        return ValidatorCommonOnSubmit();
+    }
+    else {
+        return true;
+    }
+}
+        
+(function(id) {
+    var e = document.getElementById(id);
+    if (e) {
+        e.dispose = function() {
+            Array.remove(Page_ValidationSummaries, document.getElementById(id));
+        }
+        e = null;
+    }
+})('ContentPlaceHolder1_vsTeamMember');
+
+(function(id) {
+    var e = document.getElementById(id);
+    if (e) {
+        e.dispose = function() {
+            Array.remove(Page_ValidationSummaries, document.getElementById(id));
+        }
+        e = null;
+    }
+})('ContentPlaceHolder1_vsTeamRegistration');
+
+document.getElementById('ContentPlaceHolder1_rfvSemester').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvSemester'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvProjectTitle').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvProjectTitle'));
+}
+
+document.getElementById('ContentPlaceHolder1_cvInternalGuide').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_cvInternalGuide'));
+}
+
+document.getElementById('ContentPlaceHolder1_CvCheckDisciplinary').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_CvCheckDisciplinary'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvProjectKeyword').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvProjectKeyword'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvProjectAbstract').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvProjectAbstract'));
+}
+
+document.getElementById('ContentPlaceHolder1_valInput').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_valInput'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvrbtnlstExternalGuide').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvrbtnlstExternalGuide'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvExtGuideEmailId').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvExtGuideEmailId'));
+}
+
+document.getElementById('ContentPlaceHolder1_rexpvalidation').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rexpvalidation'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvOrganizationName').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvOrganizationName'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvExternalGuideName').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvExternalGuideName'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.FilteredTextBoxBehavior, {"FilterType":13,"ValidChars":" ","id":"ContentPlaceHolder1_ftetxtExternalGuideName"}, null, null, $get("ContentPlaceHolder1_txtExternalGuideName"));
+});
+
+document.getElementById('ContentPlaceHolder1_rfvOrganizationCat').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvOrganizationCat'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.FilteredTextBoxBehavior, {"ValidChars":"0123456789","id":"ContentPlaceHolder1_ftetxtExtGuideNoSTDCode"}, null, null, $get("ContentPlaceHolder1_txtExtGuideContactNoSTDCode"));
+});
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.TextBoxWatermarkBehavior, {"ClientStateFieldID":"ContentPlaceHolder1_twmetxtExtGuideContactNoSTDCode_ClientState","WatermarkCssClass":"Watermark","WatermarkText":"STD Code","id":"ContentPlaceHolder1_twmetxtExtGuideContactNoSTDCode"}, null, null, $get("ContentPlaceHolder1_txtExtGuideContactNoSTDCode"));
+});
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.FilteredTextBoxBehavior, {"ValidChars":"0123456789","id":"ContentPlaceHolder1_fteContactNo"}, null, null, $get("ContentPlaceHolder1_txtExtGuideContactNo"));
+});
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.TextBoxWatermarkBehavior, {"ClientStateFieldID":"ContentPlaceHolder1_twmetxtExtGuideContactNo_ClientState","WatermarkCssClass":"Watermark","WatermarkText":"Contact No","id":"ContentPlaceHolder1_twmetxtExtGuideContactNo"}, null, null, $get("ContentPlaceHolder1_txtExtGuideContactNo"));
+});
+
+document.getElementById('ContentPlaceHolder1_rexpurl').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rexpurl'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.FilteredTextBoxBehavior, {"ValidChars":"0123456789","id":"ContentPlaceHolder1_ftbeMobileNo"}, null, null, $get("ContentPlaceHolder1_txtExtGuideMobileNo"));
+});
+
+document.getElementById('ContentPlaceHolder1_rfvExtGuideMobileNo').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvExtGuideMobileNo'));
+}
+
+document.getElementById('ContentPlaceHolder1_regexpMobileNo').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_regexpMobileNo'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvAreaofExpertise').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvAreaofExpertise'));
+}
+
+document.getElementById('ContentPlaceHolder1_rfvAddress').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvAddress'));
+}
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.FilteredTextBoxBehavior, {"ValidChars":"0123456789","id":"ContentPlaceHolder1_fteEnrollmentNo"}, null, null, $get("ContentPlaceHolder1_txtTeamMemEnrolmentNo"));
+});
+
+document.getElementById('ContentPlaceHolder1_rfvTeamMemEnrolmentNo').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_rfvTeamMemEnrolmentNo'));
+}
+
+document.getElementById('ContentPlaceHolder1_cvTeamMember').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_cvTeamMember'));
+}
+
+document.getElementById('ContentPlaceHolder1_cvConfirm').dispose = function() {
+    Array.remove(Page_Validators, document.getElementById('ContentPlaceHolder1_cvConfirm'));
+}
+Sys.Application.add_init(function() {
+    $create(Sys.UI._UpdateProgress, {"associatedUpdatePanelId":"ContentPlaceHolder1_UpdatePanel1","displayAfter":500,"dynamicLayout":true}, null, null, $get("ContentPlaceHolder1_updateProgress"));
+});
+//]]>
+</script>
+</form>
+
+
+</body>
+
+</html>
+B­ìêœ@      i{"=i{">I%bi{">      O^partitionKey=%28https%2Cgtu.ac.in%29,:https://de.gtu.ac.in/Student/StudentActivity/TeamRegistration?enc=2FgECJ81Zy4+9Q+bDU7j6hR/Jj5BaarT0wD6k+T6Y77hNE3scjHK/sSdqPRnLOiVaKdb+EK873AcNtl7n63qkQWt2SGTZqtuawEd5ALDIdLsBe7qTYni9qHeZtYe0Qe3UW4gtqeTIq548e06N78ZoGRLxlBlMef5zz/IfbiWC9NzALFHGMjXIy2a8O7Zq2df2FCZsLECUhenWl2D69632uWlI0rDrGNWmfIy4RsbDSoZlIN0EBikp9jqu1z93/MjSi49n+N+PBX2bqkA5qBuHbJQiCZDElDKVwOpAxN2gfGoIu157Evh56R7k0vGK10vAH86nwC0wDFNEIbgFJphqv0dHa2RlcDZV80uTnnfzzV9Oz11e6p9eKaK+qRWtjuoI9ltRAGHRoz+hH3BzCbgnQ== necko:classified 1 peer-ip-address 13.205.116.85 peer-port 443 strongly-framed 1 security-info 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 request-method GET response-head HTTP/2 200 
+date: Thu, 29 Jan 2026 09:02:54 GMT
+content-type: text/html; charset=utf-8
+content-length: 92008
+cache-control: private
+server: Microsoft-IIS/10.0
+x-stackifyid: V2|32e12c7d-f8c1-4dfd-ac97-dea159a3826e|C78391|CD1
+x-aspnet-version: 4.0.30319
+x-powered-by: ASP.NET
+X-Firefox-Spdy: h2
+ original-response-headers date: Thu, 29 Jan 2026 09:02:54 GMT
+content-type: text/html; charset=utf-8
+content-length: 92008
+cache-control: private
+server: Microsoft-IIS/10.0
+x-stackifyid: V2|32e12c7d-f8c1-4dfd-ac97-dea159a3826e|C78391|CD1
+x-aspnet-version: 4.0.30319
+x-powered-by: ASP.NET
+X-Firefox-Spdy: h2
+ ctid 1 net-response-time-onstart 189 net-response-time-onstop 197  gh

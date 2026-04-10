@@ -1,0 +1,114 @@
+2025-12-18 09:45:00.855 [info] ChatSessionStore: Migrating 0 chat sessions from storage service to file system
+2025-12-18 09:45:00.943 [info] Started local extension host with pid 4464.
+2025-12-18 09:45:00.956 [info] Started initializing default profile extensions in extensions installation folder. file:///home/student/.vscode/extensions
+2025-12-18 09:45:01.051 [info] Completed initializing default profile extensions in extensions installation folder. file:///home/student/.vscode/extensions
+2025-12-18 09:45:01.219 [info] MCP Registry configured: https://api.mcp.github.com
+2025-12-18 09:45:01.380 [info] Settings Sync: Account status changed from uninitialized to unavailable
+2025-12-18 09:45:03.822 [info] [perf] Render performance baseline is 12ms
+2025-12-18 09:45:32.349 [info] ChatSessionStore: Migrating 0 chat sessions from storage service to file system
+2025-12-18 09:45:32.426 [info] Started local extension host with pid 4599.
+2025-12-18 09:45:32.686 [info] MCP Registry configured: https://api.mcp.github.com
+2025-12-18 09:45:32.812 [info] Settings Sync: Account status changed from uninitialized to unavailable
+2025-12-18 09:45:35.012 [info] [perf] Render performance baseline is 25ms
+2025-12-18 09:45:39.676 [error] Cannot read properties of undefined (reading 'selectedStep'): TypeError: Cannot read properties of undefined (reading 'selectedStep')
+    at Ple.value (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:3604:32032)
+    at xb.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2392)
+    at xb.D (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2462)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2680)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:3775)
+    at Ple.value (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1361:26087)
+    at xb.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2392)
+    at xb.D (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2462)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2680)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:3775)
+2025-12-18 09:45:41.952 [warning] Failed to fetch chat participant registry Failed to fetch
+2025-12-18 09:50:41.963 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 09:55:41.973 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 10:00:41.983 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 10:05:41.994 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 10:10:42.004 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 10:11:00.203 [error] Cannot read properties of undefined (reading 'selectedStep'): TypeError: Cannot read properties of undefined (reading 'selectedStep')
+    at Ple.value (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:3604:32032)
+    at xb.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2392)
+    at xb.D (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2462)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2680)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:3775)
+    at Ple.value (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1361:26087)
+    at xb.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2392)
+    at xb.D (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2462)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2680)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:3775)
+2025-12-18 10:11:00.322 [error] Offline: Offline
+    at lQe.I (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:33057)
+    at async lQe.G (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:29074)
+    at async a (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:27949)
+    at async lQe.query (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:28237)
+    at async Vut.queryGallery (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2493:14750)
+    at async lQs.Mc (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:13373)
+    at async vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:4483
+2025-12-18 10:11:00.337 [error] Offline: Offline: Offline
+    at lQe.L (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:35089)
+    at async lQe.K (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:33813)
+    at async lQe.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:24533)
+    at async vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:23898
+    at async Promise.all (index 0)
+    at async lQe.B (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:23852)
+    at async lQe.getExtensions (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:22509)
+    at async Vut.getExtensions (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2493:15152)
+    at async yQs.Rc (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:17026)
+    at async yQs.$c (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:19670)
+2025-12-18 10:11:04.237 [error] Offline: Offline
+    at lQe.I (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:33057)
+    at async lQe.G (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:29074)
+    at async a (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:27949)
+    at async lQe.query (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:28237)
+    at async Vut.queryGallery (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2493:14750)
+    at async Promise.all (index 0)
+    at async wQs.Mc (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:13827)
+    at async vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:4483
+2025-12-18 10:11:06.574 [error] Offline: Offline
+    at lQe.I (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:33057)
+    at async lQe.G (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:29074)
+    at async a (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:27949)
+    at async lQe.query (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:28237)
+    at async Vut.queryGallery (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2493:14750)
+    at async Promise.all (index 0)
+    at async wQs.Mc (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:13827)
+    at async vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:4483
+2025-12-18 10:11:11.247 [error] Offline: Offline
+    at lQe.I (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:33057)
+    at async lQe.G (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:29074)
+    at async a (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:27949)
+    at async lQe.query (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:28237)
+    at async Vut.queryGallery (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2493:14750)
+    at async lQs.Mc (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:13373)
+    at async vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:4483
+2025-12-18 10:11:11.291 [error] Offline: Offline: Offline
+    at lQe.L (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:35089)
+    at async lQe.K (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:33813)
+    at async lQe.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:24533)
+    at async vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:23898
+    at async Promise.all (index 0)
+    at async lQe.B (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:23852)
+    at async lQe.getExtensions (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1353:22509)
+    at async Vut.getExtensions (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2493:15152)
+    at async yQs.Rc (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:17026)
+    at async yQs.$c (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:2489:19670)
+2025-12-18 10:11:14.482 [error] Cannot read properties of undefined (reading 'selectedStep'): TypeError: Cannot read properties of undefined (reading 'selectedStep')
+    at Ple.value (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:3604:32032)
+    at xb.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2392)
+    at xb.D (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2462)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2680)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:3775)
+    at Ple.value (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:1361:26087)
+    at xb.C (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2392)
+    at xb.D (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2462)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:2680)
+    at xb.fire (vscode-file://vscode-app/snap/code/215/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js:29:3775)
+2025-12-18 10:15:42.013 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 10:20:42.023 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 10:25:42.033 [warning] Failed to fetch chat participant registry Offline
+2025-12-18 10:27:29.997 [warning] [File Watcher (node.js)] Watcher shutdown because watched path got deleted
+2025-12-18 10:27:29.998 [warning] [File Watcher (node.js)] Watcher shutdown because watched path got deleted
+2025-12-18 10:27:30.000 [warning] [File Watcher (node.js)] Watcher shutdown because watched path got deleted
+2025-12-18 10:30:42.042 [warning] Failed to fetch chat participant registry Offline

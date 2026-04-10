@@ -1,0 +1,156 @@
+2025-12-18 09:45:01.615 [info] [main] Log level: Info
+2025-12-18 09:45:01.615 [info] [main] Validating found git in: "git"
+2025-12-18 09:45:01.615 [info] [main] Using git "2.43.0" from "git"
+2025-12-18 09:45:01.615 [info] [Model][doInitialScan] Initial repository scan started
+2025-12-18 09:45:01.615 [info] [Model][doInitialScan] Initial repository scan completed - repositories (0), closed repositories (0), parent repositories (0), unsafe repositories (0)
+2025-12-18 09:45:36.434 [info] [main] Log level: Info
+2025-12-18 09:45:36.434 [info] [main] Validating found git in: "git"
+2025-12-18 09:45:36.434 [info] [main] Using git "2.43.0" from "git"
+2025-12-18 09:45:36.434 [info] [Model][doInitialScan] Initial repository scan started
+2025-12-18 09:45:36.434 [info] > git rev-parse --show-toplevel [3ms]
+2025-12-18 09:45:36.434 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.438 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.438 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.442 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.442 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.445 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:45:36.445 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.448 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:45:36.448 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.451 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.451 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.453 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:45:36.453 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.457 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.457 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.460 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.460 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.462 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:45:36.462 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.465 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.465 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.467 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.467 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.469 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:45:36.469 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.472 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.472 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.474 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:45:36.474 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.476 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:45:36.476 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.479 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:36.479 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:45:36.480 [info] [Model][doInitialScan] Initial repository scan completed - repositories (0), closed repositories (0), parent repositories (0), unsafe repositories (0)
+2025-12-18 09:45:39.684 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:45:39.684 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:49:42.219 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:49:42.219 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:49:59.049 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:49:59.049 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:50:16.510 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:50:16.510 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:50:24.939 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:50:24.939 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:50:31.218 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:50:31.218 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:50:33.526 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:50:33.526 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:50:37.767 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:50:37.767 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:54:06.563 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:54:06.563 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:54:26.016 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 09:54:26.016 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:54:37.343 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:54:37.343 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 09:54:45.488 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 09:54:45.488 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:08:52.642 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:08:52.642 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:08:54.774 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:08:54.774 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:08:56.896 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:08:56.896 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:10:50.203 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:10:50.203 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:11:40.238 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:11:40.238 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:11:50.398 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:11:50.398 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:13:22.963 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:13:22.963 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:13:39.399 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:13:39.399 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:13:43.463 [info] > git rev-parse --show-toplevel [2ms]
+2025-12-18 10:13:43.463 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:17:24.997 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:17:24.997 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:22:36.673 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:22:36.673 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:22:36.775 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:22:36.775 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:22:38.680 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:22:38.680 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:22:47.281 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:22:47.281 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:22:49.191 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:22:49.191 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:22:58.062 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:22:58.062 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:26:29.569 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:26:29.569 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:26:32.214 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:26:32.214 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:26:34.780 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:26:34.780 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:26:37.156 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:26:37.156 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:26:47.992 [info] > git rev-parse --show-toplevel [2ms]
+2025-12-18 10:26:47.992 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:26:51.430 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:26:51.431 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:26:52.872 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:26:52.872 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:27:04.384 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:27:04.384 [info] fatal: not a git repository (or any parent up to mount point /media/student)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+2025-12-18 10:27:34.260 [warning] [Model][getRepositoryExact] Failed to get repository realpath for: "/media/student/801F-1CE6/Hiral". Error:Error: ENOENT: no such file or directory, realpath '/media/student/801F-1CE6/Hiral'
+2025-12-18 10:27:35.516 [warning] [Model][getRepositoryExact] Failed to get repository realpath for: "/media/student/801F-1CE6/Hiral". Error:Error: ENOENT: no such file or directory, realpath '/media/student/801F-1CE6/Hiral'
+2025-12-18 10:27:47.983 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:27:47.983 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:27:52.672 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:27:52.672 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:27:54.252 [warning] [Model][getRepositoryExact] Failed to get repository realpath for: "/media/student/801F-1CE6/Hiral". Error:Error: ENOENT: no such file or directory, realpath '/media/student/801F-1CE6/Hiral'
+2025-12-18 10:28:12.557 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:28:12.557 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:28:14.731 [info] > git rev-parse --show-toplevel [2ms]
+2025-12-18 10:28:14.731 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:28:25.950 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:28:25.950 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:28:30.119 [warning] [Model][getRepositoryExact] Failed to get repository realpath for: "/media/student/801F-1CE6/Hiral". Error:Error: ENOENT: no such file or directory, realpath '/media/student/801F-1CE6/Hiral'
+2025-12-18 10:28:35.184 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:28:35.185 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:28:36.863 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:28:36.863 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:28:42.600 [info] > git rev-parse --show-toplevel [0ms]
+2025-12-18 10:28:42.600 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:28:51.681 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:28:51.681 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:31:57.598 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:31:57.598 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:32:02.024 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:32:02.024 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:32:08.602 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:32:08.602 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:32:43.019 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:32:43.019 [info] fatal: not a git repository (or any of the parent directories): .git
+2025-12-18 10:32:43.881 [info] > git rev-parse --show-toplevel [1ms]
+2025-12-18 10:32:43.881 [info] fatal: not a git repository (or any of the parent directories): .git

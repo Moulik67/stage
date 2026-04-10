@@ -1,0 +1,611 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "4WaDstpQ4ka7"
+   },
+   "source": [
+    "# Filter Landsat 8 to a date range\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to filter a Landsat 8 collection to a date range from December 1, 2020 to March 1, 2021 and display the median composite on the map."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "tCOlqTVI4r7w"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "# Define the start and end dates for the given date range\n",
+    "start_date = '2020-12-01'\n",
+    "end_date = '2021-03-01'\n",
+    "\n",
+    "# Filter the Landsat 8 collection to the given date range.\n",
+    "# The end date is exclusive.\n",
+    "image_collection = ee.ImageCollection(\n",
+    "    'LANDSAT/LC08/C02/T1').filterDate(start_date, end_date)\n",
+    "\n",
+    "# Calculate the median composite\n",
+    "median_composite = image_collection.median()\n",
+    "\n",
+    "# Display the median composite on the map\n",
+    "m.add_layer(\n",
+    "    median_composite,\n",
+    "    {'bands': ['B4', 'B3', 'B2'], 'min': 0, 'max':30000},\n",
+    "    'Median Composite')\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "sAN12nzj44bk"
+   },
+   "source": [
+    "# Show NDVI from Sentinel-2 SR over Milan\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to show NDVI from Sentinel-2 SR images over Milan, Italy."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "m2AtSiJS48FS"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "x = 9.1895\n",
+    "y = 45.4660\n",
+    "\n",
+    "# Define the start and end dates for the Sentinel-2 image collection\n",
+    "start_date = '2019-06-01'\n",
+    "end_date = '2019-06-15'\n",
+    "\n",
+    "# Load the Sentinel-2 SR image collection\n",
+    "image = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')\n",
+    "              .filterDate(start_date, end_date)\n",
+    "              .filterBounds(ee.Geometry.Point(x, y)).mosaic())\n",
+    "\n",
+    "\n",
+    "# Calculate NDVI\n",
+    "ndvi = image.normalizedDifference(['B8', 'B4'])\n",
+    "\n",
+    "# Define visualization parameters\n",
+    "vis_params = {\n",
+    "  'min': -1,\n",
+    "  'max': 1,\n",
+    "  'palette': ['red', 'white', 'green']\n",
+    "}\n",
+    "\n",
+    "\n",
+    "# Add layer to the map\n",
+    "m.add_layer(ndvi, vis_params, 'NDVI')\n",
+    "# Set the center of the map to Milan, Italy\n",
+    "m.set_center(x, y, 13)\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "hnMIKGp95Iv4"
+   },
+   "source": [
+    "# Display SRTM DEM over Seattle\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to display the elevation data from the SRTM DEM over Seattle, Washington."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "i-UIReQK5MTG"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "# Load SRTM DEM\n",
+    "srtm = ee.Image('USGS/SRTMGL1_003')\n",
+    "\n",
+    "# Select elevation band\n",
+    "elevation = srtm.select('elevation')\n",
+    "\n",
+    "# Define visualization parameters\n",
+    "vis_params = {\n",
+    "  'min': 0,\n",
+    "  'max': 4000,\n",
+    "  'palette': ['0000ff', '00ffff', 'ffff00', 'ff0000'],\n",
+    "}\n",
+    "\n",
+    "# Add layer to the map\n",
+    "m.set_center(-122.3321, 47.6062, 10)\n",
+    "m.add_layer(elevation, vis_params, 'Elevation')\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "Cxln8lZH5YiA"
+   },
+   "source": [
+    "# Calculate mean NDVI on the 10km buffer around Paris using Sentinel-2\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to create a 10km buffer around a point representing Paris, France, and calculate the mean NDVI within the buffer zone from a Sentinel-2 image composite."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "YRlxdYse5hyn"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "# Define coordinates for Paris\n",
+    "x = 2.3522\n",
+    "y = 48.8566\n",
+    "\n",
+    "# Create a point geometry for Paris\n",
+    "paris_point = ee.Geometry.Point([x, y])\n",
+    "\n",
+    "# Create a 10km buffer around Paris\n",
+    "buffer = paris_point.buffer(10000)\n",
+    "\n",
+    "# Change the dates as necessary.\n",
+    "start_date = '2023-07-01'\n",
+    "end_date = '2023-07-15'\n",
+    "\n",
+    "# Load a Sentinel-2 composite. It's also possible to use median() or other ways\n",
+    "# to produce a composite.\n",
+    "image = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')\n",
+    "              .filterDate(start_date, end_date)\n",
+    "              .mosaic())\n",
+    "\n",
+    "# Calculate NDVI\n",
+    "ndvi = image.normalizedDifference(['B8', 'B4'])\n",
+    "\n",
+    "# Calculate mean NDVI within the buffer\n",
+    "mean_ndvi = ndvi.reduceRegion(\n",
+    "  reducer=ee.Reducer.mean(),\n",
+    "  geometry=buffer,\n",
+    "  scale=100 # Scale in meters, might need to be changed.\n",
+    ")\n",
+    "\n",
+    "# Print the mean NDVI\n",
+    "print('Mean NDVI:', mean_ndvi.get('nd').getInfo())\n",
+    "\n",
+    "# Display the buffer and NDVI on the map\n",
+    "m.set_center(x, y, 10)\n",
+    "m.add_layer(buffer, {}, 'Buffer')\n",
+    "m.add_layer(\n",
+    "    ndvi,\n",
+    "    {'min': -1, 'max': 1, 'palette': ['red', 'white', 'green']}, 'NDVI')\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "59ufGIfW5sXF"
+   },
+   "source": [
+    "# Mask out Sentinel-2 pixels above 100 m using SRTM\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to mask out pixels above 100 m from a Sentinel-2 image using the SRTM dataset."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "QgL4VE6e5vm5"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "x = -122.4194\n",
+    "y = 37.7749\n",
+    "\n",
+    "start_date = '2022-06-01'\n",
+    "end_date = '2022-06-15'\n",
+    "\n",
+    "image = (ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')\n",
+    "              .filterDate(start_date, end_date)\n",
+    "              .filterBounds(ee.Geometry.Point(x, y)).mosaic())\n",
+    "\n",
+    "srtm = ee.Image('USGS/SRTMGL1_003')\n",
+    "\n",
+    "elevation = srtm.select('elevation')\n",
+    "\n",
+    "elevation_threshold = 100\n",
+    "\n",
+    "masked_image = image.updateMask(elevation.lt(elevation_threshold))\n",
+    "\n",
+    "m.add_layer(\n",
+    "    elevation,\n",
+    "    {'min': 0, 'max': 1000, 'palette': ['0000ff', '00ffff', 'ffff00', 'ff0000']},\n",
+    "    'Elevation')\n",
+    "\n",
+    "m.add_layer(\n",
+    "    masked_image,\n",
+    "    {'bands': ['B4', 'B3', 'B2'], 'min': 0, 'max': 1500}, 'Masked Image')\n",
+    "m.set_center(x, y, 10)\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "pUA-m_qH54Rl"
+   },
+   "source": [
+    "# Show NDVI over Rio using Landsat 8\n",
+    "\n",
+    "Write Earth Engine Python code to show the Normalized Difference Vegetation Index (NDVI) for a collection of Landsat 8 images over Rio de Janeiro, Brazil"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "vM6zr0OR59RE"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "# Define the area of interest\n",
+    "rio = ee.Geometry.Point([-43.1729, -22.9068])\n",
+    "\n",
+    "# Load the Landsat 8 collection\n",
+    "landsat8 = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2') \\\n",
+    "    .filterBounds(rio) \\\n",
+    "    .filterDate('2020-01-01', '2020-03-01') \\\n",
+    "    .filter(ee.Filter.lt('CLOUD_COVER', 20))\n",
+    "\n",
+    "# Function to calculate NDVI\n",
+    "def calculateNDVI(img):\n",
+    "    ndvi = img.normalizedDifference(['SR_B5', 'SR_B4']).rename('NDVI')\n",
+    "    return img.addBands(ndvi)\n",
+    "\n",
+    "# Map the NDVI function over the image collection\n",
+    "landsatNDVI = landsat8.map(calculateNDVI)\n",
+    "\n",
+    "# Create a multi-band median composite\n",
+    "medianComposite = landsatNDVI.median()\n",
+    "\n",
+    "# Display the NDVI composite on the map\n",
+    "ndviParams = {\n",
+    "    'min': -1,\n",
+    "    'max': 1,\n",
+    "    'palette': ['blue', 'white', 'green']\n",
+    "}\n",
+    "m.centerObject(rio, 10)\n",
+    "m.add_layer(medianComposite.select('NDVI'), ndviParams, 'Landsat 8 NDVI')\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "3iejPNnc6Gp4"
+   },
+   "source": [
+    "# Apply QA_PIXEL cloud mask to Landsat 8\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to apply the QA_PIXEL cloud mask to a Landsat 8 image. Display the original and masked images on the map."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "JE4aoAUX5_a0"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "# Load a Landsat 8 image\n",
+    "image = (ee.ImageCollection('LANDSAT/LC08/C02/T1_L2')\n",
+    "              .filter(ee.Filter.greaterThan('CLOUD_COVER', 30))\n",
+    "              .filter(ee.Filter.lessThan('CLOUD_COVER', 60)).first())\n",
+    "\n",
+    "# Define a function to mask clouds using the QA_PIXEL band\n",
+    "def maskL8sr(image):\n",
+    "  # Bit 2 is cirrus, bit 3 is cloud , bit 4 is cloud shadow\n",
+    "  cloudShadowBitMask = (1 << 2) | (1 << 3) | (1 << 4)\n",
+    "  # Get the pixel QA band\n",
+    "  qa = image.select('QA_PIXEL')\n",
+    "  # Both flags should be set to zero, indicating clear conditions.\n",
+    "  mask = qa.bitwiseAnd(cloudShadowBitMask).eq(0)\n",
+    "  return image.updateMask(mask)\n",
+    "\n",
+    "# Apply the cloud mask\n",
+    "masked_image = maskL8sr(image)\n",
+    "\n",
+    "# Define visualization parameters\n",
+    "vis_params = {\n",
+    "  'bands': ['SR_B4', 'SR_B3', 'SR_B2'],\n",
+    "  'min': 0,\n",
+    "  'max': 50000\n",
+    "}\n",
+    "\n",
+    "# Center the map on the image\n",
+    "m.centerObject(image, 7)\n",
+    "\n",
+    "# Add both original and masked images to the map\n",
+    "m.add_layer(image, vis_params, 'Original Image')\n",
+    "m.add_layer(masked_image, vis_params, 'Masked Image')\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "g9-bjMFU6UNj"
+   },
+   "source": [
+    "# Show average yearly temperatures over California\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to show a map of the average temperature over a year for a region in California."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "WqKzlIdu6atL"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "# Define the region of interest in California\n",
+    "california_region = ee.Geometry.Rectangle([-124.48, 32.53, -114.13, 42.01])\n",
+    "\n",
+    "# Load ERA5 daily temperature data\n",
+    "era5_daily = ee.ImageCollection(\"ECMWF/ERA5_LAND/DAILY_AGGR\")\n",
+    "\n",
+    "# Filter to a specific year (example: 2022)\n",
+    "era5_2022 = era5_daily.filterDate('2022-01-01', '2022-12-31')\n",
+    "\n",
+    "# Select the temperature band\n",
+    "temp = era5_2022.select('temperature_2m')\n",
+    "\n",
+    "# Calculate the annual average temperature\n",
+    "annual_avg_temp = temp.mean().clip(california_region)\n",
+    "\n",
+    "# Define visualization parameters\n",
+    "vis_params = {\n",
+    "  'min': 273.15,  # 0 degrees Celsius in Kelvin\n",
+    "  'max': 303.15,  # 30 degrees Celsius in Kelvin\n",
+    "  'palette': ['blue', 'green', 'yellow', 'red']\n",
+    "}\n",
+    "\n",
+    "# Center the map on the region and add the average temperature layer\n",
+    "m.set_center(-121.5, 38.5, 6)\n",
+    "m.add_layer(annual_avg_temp, vis_params, 'Average Temperature (2022)')\n",
+    "m"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "jRijSt2w6vVM"
+   },
+   "source": [
+    "# Show a bar chart of MODIS land cover classes\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to show a bar chart of the area of each MODIS land cover class within a given country."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "SOeorpLy63Q1"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "import matplotlib.pyplot as plt\n",
+    "\n",
+    "# Data import and filtering\n",
+    "modis_collection = ee.ImageCollection(\n",
+    "    'MODIS/061/MCD12Q1').filterDate('2019-01-01', '2020-01-01')\n",
+    "\n",
+    "country = ee.FeatureCollection('WM/geoLab/geoBoundaries/600/ADM0').filter(\n",
+    "    ee.Filter.equals('shapeName', 'Suriname'))\n",
+    "\n",
+    "land_cover_image = modis_collection.select('LC_Type1').first().clip(country)\n",
+    "\n",
+    "land_cover_classes = ee.List.sequence(1, 17) # Assuming 17 land cover classes\n",
+    "\n",
+    "def calculate_area(class_value):\n",
+    "  class_mask = land_cover_image.eq(ee.Number(class_value).toInt())\n",
+    "  class_area = class_mask.multiply(ee.Image.pixelArea()).reduceRegion(\n",
+    "    reducer=ee.Reducer.sum(),\n",
+    "    geometry=country,\n",
+    "    scale=500,\n",
+    "    maxPixels=1e13\n",
+    "    ).get('LC_Type1')\n",
+    "  return ee.Feature(\n",
+    "    None, {'class_value': class_value, 'class_area': class_area})\n",
+    "\n",
+    "area_results = ee.FeatureCollection(land_cover_classes.map(calculate_area))\n",
+    "df = ee.data.computeFeatures(\n",
+    "{'expression': area_results, 'fileFormat': 'PANDAS_DATAFRAME'})\n",
+    "\n",
+    "# Create bar chart using matplotlib\n",
+    "plt.figure(figsize=(10, 6))\n",
+    "plt.bar(df['class_value'], df['class_area'])\n",
+    "plt.xlabel('Land Cover Class')\n",
+    "plt.ylabel('Area (square meters)')\n",
+    "plt.title('Area of MODIS Land Cover Classes in Suriname (2019)')\n",
+    "\n",
+    "# Set x-ticks to be integers and show all classes\n",
+    "plt.xticks(df['class_value'], rotation=45, ha='right')\n",
+    "\n",
+    "plt.tight_layout()\n",
+    "plt.show()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "n3oZpygk670B"
+   },
+   "source": [
+    "# Show a line chart of CHIRPS precipitation\n",
+    "\n",
+    "\n",
+    "Write Earth Engine Python code to create a line chart showing the time series of precipitation data for a specific location in California using the CHIRPS dataset."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "2_O5efb07CCi"
+   },
+   "outputs": [],
+   "source": [
+    "import ee\n",
+    "import geemap\n",
+    "ee.Initialize()\n",
+    "m = geemap.Map()\n",
+    "\n",
+    "import pandas as pd\n",
+    "import matplotlib.pyplot as plt\n",
+    "\n",
+    "# Define a point of interest in California (example: San Francisco)\n",
+    "point = ee.Geometry.Point([-122.4194, 37.7749])\n",
+    "\n",
+    "# Load CHIRPS precipitation data\n",
+    "chirps = ee.ImageCollection('UCSB-CHG/CHIRPS/PENTAD')\n",
+    "\n",
+    "# Filter data for a specific time period (example: 2022)\n",
+    "chirps_filtered = chirps.filterDate('2022-01-01', '2022-12-31')\n",
+    "\n",
+    "# Extract time series data at the point using the 5000m scale\n",
+    "time_series = ee.data.computeValue(chirps_filtered.getRegion(point, 5000))\n",
+    "\n",
+    "# Convert to pandas DataFrame\n",
+    "df = pd.DataFrame(time_series[1:], columns=time_series[0])\n",
+    "\n",
+    "# Convert date column to datetime objects\n",
+    "df['datetime'] = pd.to_datetime(df['time'], unit='ms')\n",
+    "\n",
+    "# Set datetime as index\n",
+    "df = df.set_index('datetime')\n",
+    "\n",
+    "# Select the precipitation band ('precipitation')\n",
+    "precipitation = df['precipitation']\n",
+    "\n",
+    "# Plot the time series using matplotlib\n",
+    "plt.figure(figsize=(12, 6))\n",
+    "plt.plot(precipitation)\n",
+    "plt.title('CHIRPS Precipitation Time Series (San Francisco, 2022)')\n",
+    "plt.xlabel('Date')\n",
+    "plt.ylabel('Precipitation (mm/pentad)')\n",
+    "plt.grid(True)\n",
+    "plt.show()"
+   ]
+  }
+ ],
+ "metadata": {
+  "colab": {},
+  "kernelspec": {
+   "display_name": "Python 3",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 0
+}
+ˆ´"‚¿5      hìÈ•hìÈ•H»é       |    O^partitionKey=%28https%2Cgoogle.com%29,:https://colab.research.google.com/v2/external/notebooks/snippets/earth_engine.ipynb strongly-framed 1 security-info FnhllAKWRHGAlo+ESXykKAAAAAAAAAAAwAAAAAAAAEaphjojH6pBabDSgSnsfLHeAAAAAgAAAAAAAAAAAAAAAAAAAAEAOQFmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAACI5MIIiNTCCIR2gAwIBAgIQSIAvX6q9f/IJug/NA8swTTANBgkqhkiG9w0BAQsFADA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYDVQQDEwNXUjIwHhcNMjUwOTIyMDg0MTAwWhcNMjUxMjE1MDg0MDU5WjAeMRwwGgYDVQQDExNtaXNjLXNuaS5nb29nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvnalVSADtAO7uk1n1/TVf1rHGVNgBPWvFkbsYQc71OaCcRizp0p+rvfJpELJVquLKuDYkYSMLl/ZOWEshHpXMqOCIBswgiAXMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBR+Fh0j5ppiZ8cF5IKJvzHtZoL1azAfBgNVHSMEGDAWgBTeGx7teRXUPjckwyG77DQ5bUKyMDBYBggrBgEFBQcBAQRMMEowIQYIKwYBBQUHMAGGFWh0dHA6Ly9vLnBraS5nb29nL3dyMjAlBggrBgEFBQcwAoYZaHR0cDovL2kucGtpLmdvb2cvd3IyLmNydDCCHfAGA1UdEQSCHecwgh3jghNtaXNjLXNuaS5nb29nbGUuY29tgiYqLmFpcGxhdGZvcm0tbm90ZWJvb2suY2xvdWQuZ29vZ2xlLmNvbYImKi5haXBsYXRmb3JtLXRyYWluaW5nLmNsb3VkLmdvb2dsZS5jb22CFCouYWxwaGFudWNsZW8uZ29vZ2xlghJhbHBoYW51Y2xlby5nb29nbGWCGyouYmFja3VwZHIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5iYWNrdXBkci5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiQqLmJhY2t1cGRyLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CICouYmFja3VwZHItYXV0b3B1c2guY2xvdWQuZ29vZ2xlgh8qLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc2FuZGJveC5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXNhbmRib3guY2xvdWQuZ29vZ2xlghIqLmJyb2NhcHJvamVjdC5jb22CEGJyb2NhcHJvamVjdC5jb22CGyouY29tcG9zZXIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5jb21wb3Nlci5jbG91ZC5nb29nbGWCIyouY29tcG9zZXItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmNvbXBvc2VyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgh4qLmNvbXBvc2VyLXFhLmNsb3VkLmdvb2dsZS5jb22CGiouY29tcG9zZXItcWEuY2xvdWQuZ29vZ2xlgh8qLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGWCGiouZGF0YWxhYi5jbG91ZC5nb29nbGUuY29tgh0qLmRhdGFmdXNpb24uY2xvdWQuZ29vZ2xlLmNvbYIZKi5kYXRhZnVzaW9uLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tZGV2LmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1kZXYuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tYXBpLmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1hcGkuY2xvdWQuZ29vZ2xlgikqLmRhdGFmdXNpb24tYXBpLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhZnVzaW9uLWFwaS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlghsqLmRhdGFwbGV4LmNsb3VkLmdvb2dsZS5jb22CIyouZGF0YXBsZXgtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmRhdGFwbGV4LWRldi5jbG91ZC5nb29nbGUuY29tghsqLmRhdGFwcm9jLmNsb3VkLmdvb2dsZS5jb22CFyouZGF0YXByb2MuY2xvdWQuZ29vZ2xlgikqLmRhdGFwcm9jLWltYWdlLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhcHJvYy1pbWFnZS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIjKi5kYXRhcHJvYy1zdGFnaW5nLmNsb3VkLmdvb2dsZS5jb22CHyouZGF0YXByb2Mtc3RhZ2luZy5jbG91ZC5nb29nbGWCICouZGF0YXByb2MtdGVzdC5jbG91ZC5nb29nbGUuY29tghwqLmRhdGFwcm9jLXRlc3QuY2xvdWQuZ29vZ2xlghoqLmVhcnRoZW5naW5lLmdvb2dsZS5jby5pboIYKi5lYXJ0aGVuZ2luZS5nb29nbGUuY29tghIqLmZpYmVyLmdvb2dsZS5jb22CDSouZ2F0ZXdheS5kZXaCECouZGUuZ2F0ZXdheS5kZXaCECouZXcuZ2F0ZXdheS5kZXaCECoudWMuZ2F0ZXdheS5kZXaCKSouZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjEqLnN0YWdpbmctZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjIqLmF1dG9wdXNoLWdsb2JhbC5hY2NvdW50dmVyaWZpY2F0aW9uLmNsb3VkLmdvb2dsZYIYKi5nb29nbGUtc3luZGljYXRpb24uY29tghwqLmRldi5nb29nbGUtc3luZGljYXRpb24uY29tgiAqLnN0YWdpbmcuZ29vZ2xlLXN5bmRpY2F0aW9uLmNvbYIgKi5nb29nbGVhY3F1aXNpdGlvbm1pZ3JhdGlvbi5jb22CCiouZ3Z0NS5jb22CHSouaGVhbHRoY2FyZS5jbG91ZC5nb29nbGUuY29tgicqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLmNsb3VkLmdvb2dsZS5jb22CLyoubWFjaGluZWxlYXJuaW5ndG9vbHMtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgjAqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CKyoubWFjaGluZWxlYXJuaW5ndG9vbHMtZGV2LmNsb3VkLmdvb2dsZS5jb22CFSoubWFwbWFrZXIuZ29vZ2xlLmNvbYIWKi5taWNyb2hvc3QuZ29vZ2xlLmNvbYIcKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlLmNvbYIYKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlggwqLnBpY25pay5jb22CCnBpY25pay5jb22CHCoucGlwZWxpbmVzLmNsb3VkLmdvb2dsZS5jb22CDyoucG9kY2FzdHMuZ29vZ4IeKi50ZW5zb3Jib2FyZC5jbG91ZC5nb29nbGUuY29tgicqLnRlbnNvcmJvYXJkLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CIioudGVuc29yYm9hcmQtZGV2LmNsb3VkLmdvb2dsZS5jb22CJioudGVuc29yYm9hcmQtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgiMqLnRlbnNvcmJvYXJkLXRlc3QuY2xvdWQuZ29vZ2xlLmNvbYIHYWJjLnh5eoIJKi5hYmMueHl6ggthZHNlbnNlLmNvbYIPd3d3LmFkc2Vuc2UuY29tghphZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIcKi5hZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIYYWRzZW5zZWZvcm1vYmlsZWFwcHMuY29tghdhZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIZKi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIOY2xvdWR5b3J5eC5kZXaCECouY2xvdWR5b3J5eC5kZXaCDWVhZ2Vyb3J5eC5kZXaCDyouZWFnZXJvcnl4LmRldoIdc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHyouc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghplbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5lbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghppZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5pZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghpwbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5wbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIacHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoucHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghp0aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi50aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIadmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoudmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tggthbWllLmdvb2dsZYINKi5hbWllLmdvb2dsZYIMYW1wY2FjaGUuY29tgg4qLmFtcGNhY2hlLmNvbYIOYW1wcHJvamVjdC5jb22CECouYW1wcHJvamVjdC5jb22CDmFtcHByb2plY3QubmV0ghAqLmFtcHByb2plY3QubmV0ghoqLnJlY2FwdGNoYS5hbXBwcm9qZWN0Lm5ldIIOYW1wcHJvamVjdC5vcmeCECouYW1wcHJvamVjdC5vcmeCFCouY2RuLmFtcHByb2plY3Qub3Jngg5hbmRyb2lkaWZ5LmNvbYIQKi5hbmRyb2lkaWZ5LmNvbYIKYXBwLmdvby5nbIIMKi5hcHAuZ29vLmdsghJjaGFubmVsLWFwcC5nb29nbGWCF2NvbnNvbGUuYXUuY2xvdWQuZ29vZ2xlghEqLmF1LmNsb3VkLmdvb2dsZYIXY29uc29sZS5jYS5jbG91ZC5nb29nbGWCESouY2EuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmV1LmNsb3VkLmdvb2dsZYIRKi5ldS5jbG91ZC5nb29nbGWCG2NvbnNvbGUuZXUuY2xvdWQuZ29vZ2xlLmNvbYIXY29uc29sZS5pbC5jbG91ZC5nb29nbGWCESouaWwuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmluLmNsb3VkLmdvb2dsZYIRKi5pbi5jbG91ZC5nb29nbGWCF2NvbnNvbGUuaXQuY2xvdWQuZ29vZ2xlghEqLml0LmNsb3VkLmdvb2dsZYIXY29uc29sZS5qcC5jbG91ZC5nb29nbGWCESouanAuY2xvdWQuZ29vZ2xlghdjb25zb2xlLnNhLmNsb3VkLmdvb2dsZYIRKi5zYS5jbG91ZC5nb29nbGWCF2NvbnNvbGUudWsuY2xvdWQuZ29vZ2xlghEqLnVrLmNsb3VkLmdvb2dsZYIXY29uc29sZS51cy5jbG91ZC5nb29nbGWCESoudXMuY2xvdWQuZ29vZ2xlggxjbG91ZC5nb29nbGWCDiouY2xvdWQuZ29vZ2xlghljb2xhYi5yZXNlYXJjaC5nb29nbGUuY29tgg9jb2RlLndlYnJ0Yy5vcmeCD2J1Z3Mud2VicnRjLm9yZ4IRaXNzdWVzLndlYnJ0Yy5vcmeCEyouaXNzdWVzLndlYnJ0Yy5vcmeCEmNocm9uaWNsZS5zZWN1cml0eYIUKi5jaHJvbmljbGUuc2VjdXJpdHmCHiouYmFja3N0b3J5LmNocm9uaWNsZS5zZWN1cml0eYImKi5iYWNrc3Rvcnktc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCFGNocm9uaWNsZWZvcmdvb2QuY29tghYqLmNocm9uaWNsZWZvcmdvb2QuY29tghlsb29rZXIuY2hyb25pY2xlLnNlY3VyaXR5ghsqLmxvb2tlci5jaHJvbmljbGUuc2VjdXJpdHmCIWxvb2tlci1zdGFnaW5nLmNocm9uaWNsZS5zZWN1cml0eYIjKi5sb29rZXItc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCEGNocm9uaWNsZXNlYy5jb22CEiouY2hyb25pY2xlc2VjLmNvbYIcKi5iYWNrc3RvcnkuY2hyb25pY2xlc2VjLmNvbYITY3Jvc3NtZWRpYXBhbmVsLmNvbYIVKi5jcm9zc21lZGlhcGFuZWwuY29tghNjcm93ZGNhbGxpbmcuZ29vZ2xlghJkYXRhbGliZXJhdGlvbi5vcmeCFCouZGF0YWxpYmVyYXRpb24ub3JngiFkYXRhc2V0c2VhcmNoLnJlc2VhcmNoLmdvb2dsZS5jb22CGGRnLW1ldGEudmlkZW8uZ29vZ2xlLmNvbYIVZGlnaXRhbGFzc2V0bGlua3Mub3JnghcqLmRpZ2l0YWxhc3NldGxpbmtzLm9yZ4ITZGlzY292ZXIuZ29vZ2xlLmNvbYIVKi5kaXNjb3Zlci5nb29nbGUuY29tgg5kb21haW5zLmdvb2dsZYIQKi5kb21haW5zLmdvb2dsZYINZHVldGFpLmdvb2dsZYIPKi5kdWV0YWkuZ29vZ2xlghBlYXJseWRheXMuZ29vZ2xlghIqLmVhcmx5ZGF5cy5nb29nbGWCHGVoci1zZWFyY2guaGVhbHRoLmdvb2dsZS5jb22CEmVuZ2luZWVyaW5nLmdvb2dsZYIUKi5lbmdpbmVlcmluZy5nb29nbGWCC2Zhc3RsYW5lLmNpggxmbG9vbmV0Lmdvb2eCDiouZmxvb25ldC5nb29ngg1nYXBpLndhemUuY29tggpnbWJhZHMuZ2xlggwqLmdtYmFkcy5nbGWCC2dvLWxhbmcuY29tgg0qLmdvLWxhbmcuY29tggtnby1sYW5nLm5ldIINKi5nby1sYW5nLm5ldIILZ28tbGFuZy5vcmeCDSouZ28tbGFuZy5vcmeCCmdvbGFuZy5jb22CDCouZ29sYW5nLmNvbYIKZ29sYW5nLm5ldIIMKi5nb2xhbmcubmV0ggpnb2xhbmcub3JnggwqLmdvbGFuZy5vcmeCEGdvbGFuZy5nb29nbGUuY26CEiouZ29sYW5nLmdvb2dsZS5jboIOZ29vZ2xlYmxvZy5jb22CECouZ29vZ2xlYmxvZy5jb22CDmdvb2dsZWNlcnQubmV0ghAqLmdvb2dsZWNlcnQubmV0gg9nb29nbGVzdG9yZS5jb22CE3d3dy5nb29nbGVzdG9yZS5jb22CC2dyb3cuZ29vZ2xlgg0qLmdyb3cuZ29vZ2xlggVnLmRldoIHKi5nLmRldoIGZy5wYWdlgggqLmcucGFnZYIHaGV5LmdsZYIJKi5oZXkuZ2xlggZvay5nbGWCCCoub2suZ2xlggloYXRzLmdvb2eCCyouaGF0cy5nb29nghFpYW1yZW1hcmthYmxlLm9yZ4IVd3d3LmlhbXJlbWFya2FibGUub3JnghdpZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIZKi5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIgKi5nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCKCouc3RhZ2luZy1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLSouc3RhZ2luZy1xdWFsLWdsb2JhbC5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIpKi5hdXRvcHVzaC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLiouYXV0b3B1c2gtcXVhbC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCDWxhbnRlcm5hbC5jb22CDyoubGFudGVybmFsLmNvbYILbGVycy5nb29nbGWCCG5lbC5nb29nggoqLm5lbC5nb29nggtub211bHVzLmZvb4INKi5ub211bHVzLmZvb4IRbm90ZWJvb2tsbS5nb29nbGWCD2NvZGV3aWtpLmdvb2dsZYINb3JkZXJpbmcucGFnZYIPKi5vcmRlcmluZy5wYWdlgg9tYWNzZXJ2aWNlLmdvb2eCESoubWFjc2VydmljZS5nb29nghFtYWtlcnN1aXRlLmdvb2dsZYITKi5tYWtlcnN1aXRlLmdvb2dsZYIRcGFnZXNwZWVkLndlYi5kZXaCDHBheW1lbnQuZ29vZ4IOKi5wYXltZW50Lmdvb2eCDXBpY2FzYXdlYi5jb22CDyoucGljYXNhd2ViLmNvbYINcGljYXNhd2ViLm5ldIIPKi5waWNhc2F3ZWIubmV0gg1waWNhc2F3ZWIub3Jngg8qLnBpY2FzYXdlYi5vcmeCCnBpeGF0ZS5jb22CDnd3dy5waXhhdGUuY29tgghwa2kuZ29vZ4IKKi5wa2kuZ29vZ4IKcGxheS5zcGFjZYIMKi5wbGF5LnNwYWNlghlwcml2YWN5c2FuZGJveC5nb29nbGUuY29tghsqLnByaXZhY3lzYW5kYm94Lmdvb2dsZS5jb22CE3Byb2plY3Rnb21pZS5nb29nbGWCFSoucHJvamVjdGdvbWllLmdvb2dsZYIIcmJtLmdvb2eCCioucmJtLmdvb2eCEnJlZ2lzdHJ5LXFhLmdvb2dsZYIWd3d3LnJlZ2lzdHJ5LXFhLmdvb2dsZYIXcmVnaXN0cnktc2FuZGJveC5nb29nbGWCG3d3dy5yZWdpc3RyeS1zYW5kYm94Lmdvb2dsZYIPcmVnaXN0cnkuZ29vZ2xlghN3d3cucmVnaXN0cnkuZ29vZ2xlghByZXNlYXJjaC55b3V0dWJlghIqLnJlc2VhcmNoLnlvdXR1YmWCD3NhdmV0aGVkYXRlLmZvb4IRKi5zYXZldGhlZGF0ZS5mb2+CFXNlYXJjaGluZ2ZvcnN5cmlhLm9yZ4IXKi5zZWFyY2hpbmdmb3JzeXJpYS5vcmeCDHNoYXJlLmdvb2dsZYIOKi5zaGFyZS5nb29nbGWCE3Nvbmd3cml0ZXJzLnlvdXR1YmWCFSouc29uZ3dyaXRlcnMueW91dHViZYISc291cmNlLmJhemVsLmJ1aWxkghQqLnNvdXJjZS5iYXplbC5idWlsZIIac3VwcG9ydC5yZWdpc3RyeS1xYS5nb29nbGWCH3N1cHBvcnQucmVnaXN0cnktc2FuZGJveC5nb29nbGWCF3N1cHBvcnQucmVnaXN0cnkuZ29vZ2xlgg5zcHJheXNjYXBlLmNvbYISd3d3LnNwcmF5c2NhcGUuY29tggl0Zmh1Yi5kZXaCCyoudGZodWIuZGV2ghJ0aGVnb29nbGVzdG9yZS5jb22CFnd3dy50aGVnb29nbGVzdG9yZS5jb22CDXRpbHRicnVzaC5jb22CDyoudGlsdGJydXNoLmNvbYINdHJhdmVsLmdvb2dsZYIPKi50cmF2ZWwuZ29vZ2xlgg93ZWJtcHJvamVjdC5vcmeCESoud2VibXByb2plY3Qub3JnghZpc3N1ZXMud2VibXByb2plY3Qub3JnghgqLmlzc3Vlcy53ZWJtcHJvamVjdC5vcmeCD3dlYnBrZ2NhY2hlLmNvbYIRKi53ZWJwa2djYWNoZS5jb22CDHdvcmtpbnhyLmRldoIOKi53b3JraW54ci5kZXaCE3huLS1uZ3N0ci1scmE4ai5jb22CFSoueG4tLW5nc3RyLWxyYThqLmNvbYIHeHBsci5jb4IJKi54cGxyLmNvggx6eW5hbWljcy5jb22CDiouenluYW1pY3MuY29tghRhcHAtYWRzLXNlcnZpY2VzLmNvbYIWKi5hcHAtYWRzLXNlcnZpY2VzLmNvbTATBgNVHSAEDDAKMAgGBmeBDAECATA2BgNVHR8ELzAtMCugKaAnhiVodHRwOi8vYy5wa2kuZ29vZy93cjIvNzVyNFp5QTN2QTAuY3JsMIIBBQYKKwYBBAHWeQIEAgSB9gSB8wDxAHcAEvFONL1TckyEBhnDjz96E/jntWKHiJxtMAWE6+WGJjoAAAGZcMxqZwAABAMASDBGAiEAxVADME8nNTBWcp23uFvQyYtNOxFIzMrZlIkgEHciv0ACIQDJeTeI/ZgobeMPq6zhCAcplf32P8N+wTkjMSJy4Ozk6gB2AMz7D2qFcQll/pWbU87psnwi6YVcDZeNtql+VMD+TA2wAAABmXDMaqAAAAQDAEcwRQIhAJc4uHwQQUIvoP9lbemDtEoabX3Sx9NvdAWFs7HZ7syJAiBW235AAG82feyJ3LoCzXDbI0Lp2KeagUT0gbI35NbffjANBgkqhkiG9w0BAQsFAAOCAQEAasEjb4czYssD/bjcGAlHHbIMjuU6bVh7A0zjnpmDUuX0UES9jQasK1rJRPFEPlGLIAxdKT8uXnhLchcpNV9aX3UN6HviBi666KIFLLmudBndjP0IjzYBbfJwCItSJJar1dJPUEkfPZIjCv6vDn/Rn2Zf6OnF/RPvwbSoTg42EH43nPNP4riSWHL4X8yUyKFaQgw7S5jOj9H+nS/RPZ4PtAg349TRwYch61T2LHg40R+59+q635daYboAixBosFe3p5VrKE12+nemHPZho1ZRkHgJ+Aj1HDHKBfqQ/Lx8yRm68SDx4U4tH+bf6Rv1IqsRvcF3wlOIvHFzukjU3rnQAhMBAAQAAAAAAAEBAAAFAAAADm1sa2VtNzY4eDI1NTE5AAAAEUVDRFNBLVAyNTYtU0hBMjU2AANmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAACI5MIIiNTCCIR2gAwIBAgIQSIAvX6q9f/IJug/NA8swTTANBgkqhkiG9w0BAQsFADA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYDVQQDEwNXUjIwHhcNMjUwOTIyMDg0MTAwWhcNMjUxMjE1MDg0MDU5WjAeMRwwGgYDVQQDExNtaXNjLXNuaS5nb29nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvnalVSADtAO7uk1n1/TVf1rHGVNgBPWvFkbsYQc71OaCcRizp0p+rvfJpELJVquLKuDYkYSMLl/ZOWEshHpXMqOCIBswgiAXMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBR+Fh0j5ppiZ8cF5IKJvzHtZoL1azAfBgNVHSMEGDAWgBTeGx7teRXUPjckwyG77DQ5bUKyMDBYBggrBgEFBQcBAQRMMEowIQYIKwYBBQUHMAGGFWh0dHA6Ly9vLnBraS5nb29nL3dyMjAlBggrBgEFBQcwAoYZaHR0cDovL2kucGtpLmdvb2cvd3IyLmNydDCCHfAGA1UdEQSCHecwgh3jghNtaXNjLXNuaS5nb29nbGUuY29tgiYqLmFpcGxhdGZvcm0tbm90ZWJvb2suY2xvdWQuZ29vZ2xlLmNvbYImKi5haXBsYXRmb3JtLXRyYWluaW5nLmNsb3VkLmdvb2dsZS5jb22CFCouYWxwaGFudWNsZW8uZ29vZ2xlghJhbHBoYW51Y2xlby5nb29nbGWCGyouYmFja3VwZHIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5iYWNrdXBkci5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiQqLmJhY2t1cGRyLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CICouYmFja3VwZHItYXV0b3B1c2guY2xvdWQuZ29vZ2xlgh8qLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc2FuZGJveC5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXNhbmRib3guY2xvdWQuZ29vZ2xlghIqLmJyb2NhcHJvamVjdC5jb22CEGJyb2NhcHJvamVjdC5jb22CGyouY29tcG9zZXIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5jb21wb3Nlci5jbG91ZC5nb29nbGWCIyouY29tcG9zZXItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmNvbXBvc2VyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgh4qLmNvbXBvc2VyLXFhLmNsb3VkLmdvb2dsZS5jb22CGiouY29tcG9zZXItcWEuY2xvdWQuZ29vZ2xlgh8qLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGWCGiouZGF0YWxhYi5jbG91ZC5nb29nbGUuY29tgh0qLmRhdGFmdXNpb24uY2xvdWQuZ29vZ2xlLmNvbYIZKi5kYXRhZnVzaW9uLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tZGV2LmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1kZXYuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tYXBpLmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1hcGkuY2xvdWQuZ29vZ2xlgikqLmRhdGFmdXNpb24tYXBpLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhZnVzaW9uLWFwaS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlghsqLmRhdGFwbGV4LmNsb3VkLmdvb2dsZS5jb22CIyouZGF0YXBsZXgtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmRhdGFwbGV4LWRldi5jbG91ZC5nb29nbGUuY29tghsqLmRhdGFwcm9jLmNsb3VkLmdvb2dsZS5jb22CFyouZGF0YXByb2MuY2xvdWQuZ29vZ2xlgikqLmRhdGFwcm9jLWltYWdlLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhcHJvYy1pbWFnZS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIjKi5kYXRhcHJvYy1zdGFnaW5nLmNsb3VkLmdvb2dsZS5jb22CHyouZGF0YXByb2Mtc3RhZ2luZy5jbG91ZC5nb29nbGWCICouZGF0YXByb2MtdGVzdC5jbG91ZC5nb29nbGUuY29tghwqLmRhdGFwcm9jLXRlc3QuY2xvdWQuZ29vZ2xlghoqLmVhcnRoZW5naW5lLmdvb2dsZS5jby5pboIYKi5lYXJ0aGVuZ2luZS5nb29nbGUuY29tghIqLmZpYmVyLmdvb2dsZS5jb22CDSouZ2F0ZXdheS5kZXaCECouZGUuZ2F0ZXdheS5kZXaCECouZXcuZ2F0ZXdheS5kZXaCECoudWMuZ2F0ZXdheS5kZXaCKSouZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjEqLnN0YWdpbmctZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjIqLmF1dG9wdXNoLWdsb2JhbC5hY2NvdW50dmVyaWZpY2F0aW9uLmNsb3VkLmdvb2dsZYIYKi5nb29nbGUtc3luZGljYXRpb24uY29tghwqLmRldi5nb29nbGUtc3luZGljYXRpb24uY29tgiAqLnN0YWdpbmcuZ29vZ2xlLXN5bmRpY2F0aW9uLmNvbYIgKi5nb29nbGVhY3F1aXNpdGlvbm1pZ3JhdGlvbi5jb22CCiouZ3Z0NS5jb22CHSouaGVhbHRoY2FyZS5jbG91ZC5nb29nbGUuY29tgicqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLmNsb3VkLmdvb2dsZS5jb22CLyoubWFjaGluZWxlYXJuaW5ndG9vbHMtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgjAqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CKyoubWFjaGluZWxlYXJuaW5ndG9vbHMtZGV2LmNsb3VkLmdvb2dsZS5jb22CFSoubWFwbWFrZXIuZ29vZ2xlLmNvbYIWKi5taWNyb2hvc3QuZ29vZ2xlLmNvbYIcKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlLmNvbYIYKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlggwqLnBpY25pay5jb22CCnBpY25pay5jb22CHCoucGlwZWxpbmVzLmNsb3VkLmdvb2dsZS5jb22CDyoucG9kY2FzdHMuZ29vZ4IeKi50ZW5zb3Jib2FyZC5jbG91ZC5nb29nbGUuY29tgicqLnRlbnNvcmJvYXJkLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CIioudGVuc29yYm9hcmQtZGV2LmNsb3VkLmdvb2dsZS5jb22CJioudGVuc29yYm9hcmQtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgiMqLnRlbnNvcmJvYXJkLXRlc3QuY2xvdWQuZ29vZ2xlLmNvbYIHYWJjLnh5eoIJKi5hYmMueHl6ggthZHNlbnNlLmNvbYIPd3d3LmFkc2Vuc2UuY29tghphZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIcKi5hZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIYYWRzZW5zZWZvcm1vYmlsZWFwcHMuY29tghdhZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIZKi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIOY2xvdWR5b3J5eC5kZXaCECouY2xvdWR5b3J5eC5kZXaCDWVhZ2Vyb3J5eC5kZXaCDyouZWFnZXJvcnl4LmRldoIdc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHyouc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghplbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5lbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghppZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5pZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghpwbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5wbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIacHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoucHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghp0aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi50aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIadmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoudmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tggthbWllLmdvb2dsZYINKi5hbWllLmdvb2dsZYIMYW1wY2FjaGUuY29tgg4qLmFtcGNhY2hlLmNvbYIOYW1wcHJvamVjdC5jb22CECouYW1wcHJvamVjdC5jb22CDmFtcHByb2plY3QubmV0ghAqLmFtcHByb2plY3QubmV0ghoqLnJlY2FwdGNoYS5hbXBwcm9qZWN0Lm5ldIIOYW1wcHJvamVjdC5vcmeCECouYW1wcHJvamVjdC5vcmeCFCouY2RuLmFtcHByb2plY3Qub3Jngg5hbmRyb2lkaWZ5LmNvbYIQKi5hbmRyb2lkaWZ5LmNvbYIKYXBwLmdvby5nbIIMKi5hcHAuZ29vLmdsghJjaGFubmVsLWFwcC5nb29nbGWCF2NvbnNvbGUuYXUuY2xvdWQuZ29vZ2xlghEqLmF1LmNsb3VkLmdvb2dsZYIXY29uc29sZS5jYS5jbG91ZC5nb29nbGWCESouY2EuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmV1LmNsb3VkLmdvb2dsZYIRKi5ldS5jbG91ZC5nb29nbGWCG2NvbnNvbGUuZXUuY2xvdWQuZ29vZ2xlLmNvbYIXY29uc29sZS5pbC5jbG91ZC5nb29nbGWCESouaWwuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmluLmNsb3VkLmdvb2dsZYIRKi5pbi5jbG91ZC5nb29nbGWCF2NvbnNvbGUuaXQuY2xvdWQuZ29vZ2xlghEqLml0LmNsb3VkLmdvb2dsZYIXY29uc29sZS5qcC5jbG91ZC5nb29nbGWCESouanAuY2xvdWQuZ29vZ2xlghdjb25zb2xlLnNhLmNsb3VkLmdvb2dsZYIRKi5zYS5jbG91ZC5nb29nbGWCF2NvbnNvbGUudWsuY2xvdWQuZ29vZ2xlghEqLnVrLmNsb3VkLmdvb2dsZYIXY29uc29sZS51cy5jbG91ZC5nb29nbGWCESoudXMuY2xvdWQuZ29vZ2xlggxjbG91ZC5nb29nbGWCDiouY2xvdWQuZ29vZ2xlghljb2xhYi5yZXNlYXJjaC5nb29nbGUuY29tgg9jb2RlLndlYnJ0Yy5vcmeCD2J1Z3Mud2VicnRjLm9yZ4IRaXNzdWVzLndlYnJ0Yy5vcmeCEyouaXNzdWVzLndlYnJ0Yy5vcmeCEmNocm9uaWNsZS5zZWN1cml0eYIUKi5jaHJvbmljbGUuc2VjdXJpdHmCHiouYmFja3N0b3J5LmNocm9uaWNsZS5zZWN1cml0eYImKi5iYWNrc3Rvcnktc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCFGNocm9uaWNsZWZvcmdvb2QuY29tghYqLmNocm9uaWNsZWZvcmdvb2QuY29tghlsb29rZXIuY2hyb25pY2xlLnNlY3VyaXR5ghsqLmxvb2tlci5jaHJvbmljbGUuc2VjdXJpdHmCIWxvb2tlci1zdGFnaW5nLmNocm9uaWNsZS5zZWN1cml0eYIjKi5sb29rZXItc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCEGNocm9uaWNsZXNlYy5jb22CEiouY2hyb25pY2xlc2VjLmNvbYIcKi5iYWNrc3RvcnkuY2hyb25pY2xlc2VjLmNvbYITY3Jvc3NtZWRpYXBhbmVsLmNvbYIVKi5jcm9zc21lZGlhcGFuZWwuY29tghNjcm93ZGNhbGxpbmcuZ29vZ2xlghJkYXRhbGliZXJhdGlvbi5vcmeCFCouZGF0YWxpYmVyYXRpb24ub3JngiFkYXRhc2V0c2VhcmNoLnJlc2VhcmNoLmdvb2dsZS5jb22CGGRnLW1ldGEudmlkZW8uZ29vZ2xlLmNvbYIVZGlnaXRhbGFzc2V0bGlua3Mub3JnghcqLmRpZ2l0YWxhc3NldGxpbmtzLm9yZ4ITZGlzY292ZXIuZ29vZ2xlLmNvbYIVKi5kaXNjb3Zlci5nb29nbGUuY29tgg5kb21haW5zLmdvb2dsZYIQKi5kb21haW5zLmdvb2dsZYINZHVldGFpLmdvb2dsZYIPKi5kdWV0YWkuZ29vZ2xlghBlYXJseWRheXMuZ29vZ2xlghIqLmVhcmx5ZGF5cy5nb29nbGWCHGVoci1zZWFyY2guaGVhbHRoLmdvb2dsZS5jb22CEmVuZ2luZWVyaW5nLmdvb2dsZYIUKi5lbmdpbmVlcmluZy5nb29nbGWCC2Zhc3RsYW5lLmNpggxmbG9vbmV0Lmdvb2eCDiouZmxvb25ldC5nb29ngg1nYXBpLndhemUuY29tggpnbWJhZHMuZ2xlggwqLmdtYmFkcy5nbGWCC2dvLWxhbmcuY29tgg0qLmdvLWxhbmcuY29tggtnby1sYW5nLm5ldIINKi5nby1sYW5nLm5ldIILZ28tbGFuZy5vcmeCDSouZ28tbGFuZy5vcmeCCmdvbGFuZy5jb22CDCouZ29sYW5nLmNvbYIKZ29sYW5nLm5ldIIMKi5nb2xhbmcubmV0ggpnb2xhbmcub3JnggwqLmdvbGFuZy5vcmeCEGdvbGFuZy5nb29nbGUuY26CEiouZ29sYW5nLmdvb2dsZS5jboIOZ29vZ2xlYmxvZy5jb22CECouZ29vZ2xlYmxvZy5jb22CDmdvb2dsZWNlcnQubmV0ghAqLmdvb2dsZWNlcnQubmV0gg9nb29nbGVzdG9yZS5jb22CE3d3dy5nb29nbGVzdG9yZS5jb22CC2dyb3cuZ29vZ2xlgg0qLmdyb3cuZ29vZ2xlggVnLmRldoIHKi5nLmRldoIGZy5wYWdlgggqLmcucGFnZYIHaGV5LmdsZYIJKi5oZXkuZ2xlggZvay5nbGWCCCoub2suZ2xlggloYXRzLmdvb2eCCyouaGF0cy5nb29nghFpYW1yZW1hcmthYmxlLm9yZ4IVd3d3LmlhbXJlbWFya2FibGUub3JnghdpZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIZKi5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIgKi5nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCKCouc3RhZ2luZy1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLSouc3RhZ2luZy1xdWFsLWdsb2JhbC5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIpKi5hdXRvcHVzaC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLiouYXV0b3B1c2gtcXVhbC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCDWxhbnRlcm5hbC5jb22CDyoubGFudGVybmFsLmNvbYILbGVycy5nb29nbGWCCG5lbC5nb29nggoqLm5lbC5nb29nggtub211bHVzLmZvb4INKi5ub211bHVzLmZvb4IRbm90ZWJvb2tsbS5nb29nbGWCD2NvZGV3aWtpLmdvb2dsZYINb3JkZXJpbmcucGFnZYIPKi5vcmRlcmluZy5wYWdlgg9tYWNzZXJ2aWNlLmdvb2eCESoubWFjc2VydmljZS5nb29nghFtYWtlcnN1aXRlLmdvb2dsZYITKi5tYWtlcnN1aXRlLmdvb2dsZYIRcGFnZXNwZWVkLndlYi5kZXaCDHBheW1lbnQuZ29vZ4IOKi5wYXltZW50Lmdvb2eCDXBpY2FzYXdlYi5jb22CDyoucGljYXNhd2ViLmNvbYINcGljYXNhd2ViLm5ldIIPKi5waWNhc2F3ZWIubmV0gg1waWNhc2F3ZWIub3Jngg8qLnBpY2FzYXdlYi5vcmeCCnBpeGF0ZS5jb22CDnd3dy5waXhhdGUuY29tgghwa2kuZ29vZ4IKKi5wa2kuZ29vZ4IKcGxheS5zcGFjZYIMKi5wbGF5LnNwYWNlghlwcml2YWN5c2FuZGJveC5nb29nbGUuY29tghsqLnByaXZhY3lzYW5kYm94Lmdvb2dsZS5jb22CE3Byb2plY3Rnb21pZS5nb29nbGWCFSoucHJvamVjdGdvbWllLmdvb2dsZYIIcmJtLmdvb2eCCioucmJtLmdvb2eCEnJlZ2lzdHJ5LXFhLmdvb2dsZYIWd3d3LnJlZ2lzdHJ5LXFhLmdvb2dsZYIXcmVnaXN0cnktc2FuZGJveC5nb29nbGWCG3d3dy5yZWdpc3RyeS1zYW5kYm94Lmdvb2dsZYIPcmVnaXN0cnkuZ29vZ2xlghN3d3cucmVnaXN0cnkuZ29vZ2xlghByZXNlYXJjaC55b3V0dWJlghIqLnJlc2VhcmNoLnlvdXR1YmWCD3NhdmV0aGVkYXRlLmZvb4IRKi5zYXZldGhlZGF0ZS5mb2+CFXNlYXJjaGluZ2ZvcnN5cmlhLm9yZ4IXKi5zZWFyY2hpbmdmb3JzeXJpYS5vcmeCDHNoYXJlLmdvb2dsZYIOKi5zaGFyZS5nb29nbGWCE3Nvbmd3cml0ZXJzLnlvdXR1YmWCFSouc29uZ3dyaXRlcnMueW91dHViZYISc291cmNlLmJhemVsLmJ1aWxkghQqLnNvdXJjZS5iYXplbC5idWlsZIIac3VwcG9ydC5yZWdpc3RyeS1xYS5nb29nbGWCH3N1cHBvcnQucmVnaXN0cnktc2FuZGJveC5nb29nbGWCF3N1cHBvcnQucmVnaXN0cnkuZ29vZ2xlgg5zcHJheXNjYXBlLmNvbYISd3d3LnNwcmF5c2NhcGUuY29tggl0Zmh1Yi5kZXaCCyoudGZodWIuZGV2ghJ0aGVnb29nbGVzdG9yZS5jb22CFnd3dy50aGVnb29nbGVzdG9yZS5jb22CDXRpbHRicnVzaC5jb22CDyoudGlsdGJydXNoLmNvbYINdHJhdmVsLmdvb2dsZYIPKi50cmF2ZWwuZ29vZ2xlgg93ZWJtcHJvamVjdC5vcmeCESoud2VibXByb2plY3Qub3JnghZpc3N1ZXMud2VibXByb2plY3Qub3JnghgqLmlzc3Vlcy53ZWJtcHJvamVjdC5vcmeCD3dlYnBrZ2NhY2hlLmNvbYIRKi53ZWJwa2djYWNoZS5jb22CDHdvcmtpbnhyLmRldoIOKi53b3JraW54ci5kZXaCE3huLS1uZ3N0ci1scmE4ai5jb22CFSoueG4tLW5nc3RyLWxyYThqLmNvbYIHeHBsci5jb4IJKi54cGxyLmNvggx6eW5hbWljcy5jb22CDiouenluYW1pY3MuY29tghRhcHAtYWRzLXNlcnZpY2VzLmNvbYIWKi5hcHAtYWRzLXNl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 request-method GET response-head HTTP/3 200 
+content-length: 16955
+content-type: application/octet-stream
+etag: "871116e83d1b35b879c339f7e589911a7d2daa27692e2e7e06d8b3d6afce055e28bb597b246d536e75f745b9903b5b3eb1231816872399ba8c93b5ab44fc8d8f"
+X-Firefox-Http3: h3
+date: Mon, 13 Oct 2025 09:38:29 GMT
+accept-ranges: bytes
+cache-control: no-cache, must-revalidate
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+pragma: no-cache
+server: TornadoServer/6.5.1
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+ original-response-headers accept-ranges: bytes
+cache-control: no-cache, must-revalidate
+content-length: 16955
+content-type: application/octet-stream
+date: Mon, 13 Oct 2025 08:48:02 GMT
+etag: "871116e83d1b35b879c339f7e589911a7d2daa27692e2e7e06d8b3d6afce055e28bb597b246d536e75f745b9903b5b3eb1231816872399ba8c93b5ab44fc8d8f"
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+pragma: no-cache
+server: TornadoServer/6.5.1
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+set-cookie: SIDCC=AKEyXzUx30U3LtKdlVgLQsnXP77ggLWvIFdTBsVR9u8tU7ppA1alcHxHaOLZf5WXhssaKCiNrfo; expires=Tue, 13-Oct-2026 08:48:02 GMT; path=/; domain=.google.com; priority=high
+set-cookie: __Secure-1PSIDCC=AKEyXzU7R4cK-4lk4vZ-pGnqZWw281DhJaRTDuBnIAyXdCZLPU2zoKVsqrs_w-Sc82Nx2D6dRw; expires=Tue, 13-Oct-2026 08:48:02 GMT; path=/; domain=.google.com; Secure; HttpOnly; priority=high
+set-cookie: __Secure-3PSIDCC=AKEyXzWhp9DZ1xuMv8lOcZTMbI_Exd-LppL_2yaEQOIfu17TKOAr-A0qr0hokhRGadSqM5tFMA; expires=Tue, 13-Oct-2026 08:48:02 GMT; path=/; domain=.google.com; Secure; HttpOnly; priority=high; SameSite=none
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+ ctid 1 net-response-time-onstart 415 net-response-time-onstop 531   B;

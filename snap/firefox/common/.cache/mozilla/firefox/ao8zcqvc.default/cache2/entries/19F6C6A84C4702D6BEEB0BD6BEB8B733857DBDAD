@@ -1,0 +1,531 @@
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="ctl00_Head1"><meta http-equiv="X-UA-Compatible" content="IE=10" /><meta name="GENERATOR" content="Microsoft SharePoint" /><meta http-equiv="Content-type" content="text/html; charset=utf-8" /><meta http-equiv="Expires" content="0" /><title>
+
+</title><link id="favicon" rel="shortcut icon" href="/Content/images/favicon.ico?rev=23" type="image/vnd.microsoft.icon" /><link href="/Content/CSS/jquery-ui-popup.css" rel="stylesheet"/>
+<link href="/Content/CSS/Style.css" rel="stylesheet"/>
+<link href="/Content/CSS/corev15298f.css" rel="stylesheet"/>
+<link href="/Content/CSS/menu.css" rel="stylesheet"/>
+<script src="/Content/js/jquery.js"></script>
+<script src="/Content/js/jquery-1.9.1.min.js"></script>
+<script src="/Content/js/jquery-ui-1.10.4.custom.js"></script>
+<script src="/Content/js/ddsmoothmenu.js"></script>
+<script src="/Content/js/UI-Combo.js"></script>
+
+    <style type="text/css">
+        body #s4-leftpanel {
+            display: none;
+        }
+
+        .s4-ca {
+            margin-left: 0px;
+        }
+    </style>
+    
+</head>
+<body>
+     <script language="JavaScript">
+         /**
+           * Disable right-click of mouse, F12 key, and save key combinations on page
+           * By Arthur Gareginyan (arthurgareginyan@gmail.com)
+           * For full source code, visit https://mycyberuniverse.com
+           */
+         window.onload = function () {
+             document.addEventListener("contextmenu", function (e) {
+                 e.preventDefault();
+             }, false);
+             document.addEventListener("keydown", function (e) {
+                 //document.onkeydown = function(e) {
+                 // "I" key
+                 if (e.ctrlKey && e.shiftKey && e.keyCode == 73) {
+                     disabledEvent(e);
+                 }
+                 // "J" key
+                 if (e.ctrlKey && e.shiftKey && e.keyCode == 74) {
+                     disabledEvent(e);
+                 }
+                 // "S" key + macOS
+                 if (e.keyCode == 83 && (navigator.platform.match("Mac") ? e.metaKey : e.ctrlKey)) {
+                     disabledEvent(e);
+                 }
+                 // "U" key
+                 if (e.ctrlKey && e.keyCode == 85) {
+                     disabledEvent(e);
+                 }
+                 // "F12" key
+                 if (event.keyCode == 123) {
+                     disabledEvent(e);
+                 }
+             }, false);
+             function disabledEvent(e) {
+
+                 if (e.stopPropagation) {
+                     e.stopPropagation();
+                     alert('Function Disabled');
+
+                 }
+                 else if (window.event) {
+                     window.event.cancelBubble = true;
+
+
+                 }
+                 e.preventDefault();
+                 return false;
+             }
+         };
+    </script>
+    <form method="post" action="./Dashboard" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTExNjU3MjU5Mw9kFgJmD2QWAgIDD2QWAgIBD2QWBgIBDw8WAh4EVGV4dAVIV2VsY29tZSBDaG91ZGhhcnkgU2FuamFuYSBTdXJlc2ggS3VtYXIgQ2hvdWRoYXJ5IENob3VkaGFyeSAgKFRlYW1NZW1iZXIpZGQCCA8WAh4HVmlzaWJsZWcWAgIFD2QWBAIBDxYCHwFoZAILDxYCHwFnZAIYD2QWBgIDDxYCHwFnZAIND2QWBAIBDxYCHwFoZAIDDxYCHwFnFgQCAg9kFgJmD2QWBAIBDw8WAh8AZWRkAgUPDxYCHwBlZGQCBg9kFgJmD2QWAgITDxYCHwFnZAIPDxYCHwFoZGSnuGm3S+PQERlYHWLOw1SO5TJEt0MdhtdCSEwYLyuZ+Q==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=P3hzJufuWxxnyMSQMgYkIfcLeaJCLtaRZNNS5zlFxRcyRkVU8ZWSqVXmlzW5KJAxXxt9VCakeIUx_IxC6WaHfVuXNf_apPcbd5gu08hcQIs1&amp;t=637070927034343002" type="text/javascript"></script>
+
+
+<script src="../../Scripts/WebForms/MsAjax/MicrosoftAjax.js" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+if (typeof(Sys) === 'undefined') throw new Error('ASP.NET Ajax client-side framework failed to load.');
+//]]>
+</script>
+
+<script src="../../Scripts/WebForms/MsAjax/MicrosoftAjaxWebForms.js" type="text/javascript"></script>
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="28977086" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAAZXf7Qt1UeraPtbR5DI3HUj1tavqq4fz9GfgWyvvDXbBKQUzf8TjMzkgoEXOTWN4hDsAhIUZioHTItutiFXRxzT7661x6XBFtbtOSdw7TDExYF/qrovnH7PaiscwisebNgDtlhaCUHNQanCHyIhQBXwz0tkbGS21UUCYuUBhTaYRQ==" />
+</div>
+        <div id="s4-workspace">
+            <div id="s4-bodyContainer">
+                <!-- Main Start-->
+                <div id="main">
+                    <!-- Header Start-->
+                    <div id="header">
+                        <div class="header-inner">
+                            <!-- Logo Start-->
+                            <div class="logo">
+                                <a href="#">
+                                    <img src="/Content/images/newlogo.png" alt="GTU-Logo" width="85" height="87" />
+                                </a>
+                            </div>
+                            <div class="logo-text">GTU - Online Portal for Open Design School</div>
+
+
+
+                            <div class="user-area">
+                                <div class="user-profile">
+                                    <div class="user-name">
+                                        <span id="lblname">Welcome Choudhary Sanjana Suresh Kumar Choudhary Choudhary  (TeamMember)</span>
+                                    </div>
+                                    <a id="lnkSignOut" href="javascript:__doPostBack(&#39;ctl00$lnkSignOut&#39;,&#39;&#39;)">Sign Out</a>
+
+                                    <br />
+                                    <br />
+                                    <br />
+                                    <a id="btnsharefeedback" href="javascript:__doPostBack(&#39;ctl00$btnsharefeedback&#39;,&#39;&#39;)">Share your Feedback</a>
+
+                                </div>
+                            </div>
+                            <!-- Logo End-->
+                        </div>
+                    </div>
+                    <!-- Header End-->
+                    <!-- Menu Start-->
+                    <div id="menu">
+                        <div class="menu-inner">
+                            <div class="menu-link">
+                                <div>
+                                    <div id="smoothmenu1" class="ddsmoothmenu">
+                                        
+                                        <ul id="AnStudent">
+                                            <li>
+                                                <a id="AnMyAccount">My Account</a>
+                                                <ul>
+                                                    <li><a href="/Student/MyAccount/Dashboard.aspx" target="_blank">Dashboard</a></li>
+                                                    <li><a href="/Student/MyAccount/Editstudentprofile.aspx" target="_blank">Edit Profile</a></li>
+                                                    <li><a href="/Account/ChangePassword.aspx" target="_blank">Change Password</a></li>
+                                                </ul>
+                                            </li>
+
+                                            <li id="lnkStudent">
+                                                <a>Student</a>
+                                                <ul>
+
+                                                    <li>
+                                                        
+                                                        <ul>
+                                                            <li>
+                                                                <a href="#">Student & Team Activity Approvals</a>
+                                                                <ul>
+                                                                    <li><a href="/Student/StudentActivity/ProjectDetailByLoginStudent.aspx" target="_blank">Edit Team Profile</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-request-to-change-internal-guide.aspx" target="_blank">Request To Change Internal Guide</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-change-internal-guide-status.aspx" target="_blank">Status Of Request To Change Internal Guide</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TLRequestToAddTeamMember.aspx" target="_blank">Request To Add Team Member</a></li>
+                                                                    <li><a href="/Student/StudentActivity/RequestToAddStudentReport.aspx" target="_blank">Status Request To Add Team Member</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-request-to-change-external-guide.aspx" target="_blank">Request To Change External Guide</a></li>
+                                                                    <li><a href="/Student/StudentActivity/TL-change-External-guide-status.aspx" target="_blank">Status Request To Change External Guide</a></li>
+
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                    <li>
+                                                        <a id="CheckActivityStatus">Check Activity Status</a>
+                                                        <ul>
+                                                            <li><a href="/Student/StudentActivity/ProjectDetailByLoginStudent.aspx" target="_blank">Team Registration Requests</a></li>
+                                                            <li><a href="/Student/StudentActivity/Student_TeamProfile.aspx" target="_blank">Team Profile</a></li>
+                                                            <li><a href="/Student/StudentActivity/AEIOUMINDMapCanvas.aspx" target="_blank">AEIOU canvas and MIND MAP canvas</a></li>
+                                                            <li><a href="../StudentActivity/EmpathyCanvas.aspx" target="_blank">Empathy Canvas</a></li>
+                                                            <li><a href="../StudentActivity/IdeationCanvas.aspx" target="_blank">Ideation Canvas</a></li>
+                                                             <li><a href="../StudentActivity/Monthly_ass_Card.aspx" target="_blank">Monthly Assessment Card</a></li>
+                                                            <li><a href="../StudentActivity/LNMCanvas.aspx" id="lilnm" target="_blank">LNM Canvas</a></li>
+                                                            <li><a href="../StudentActivity/ProductDevelopmentCanvas.aspx" target="_blank">Product Development Canvas</a></li>
+                                                            <li><a href="../StudentActivity/Prototype.aspx" target="_blank">Prototype</a></li>
+                                                            <li><a href="../StudentActivity/Report.aspx" target="_blank">Report</a></li>
+
+                                                            <li><a href="/Student/StudentActivity/CompletionCertificate.aspx" target="_blank">Completion Certificate</a></li>
+
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        
+
+                                        
+                                        
+                                        
+                                        
+                                        
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+                <!-- Menu End-->
+                <!-- /Content Start-->
+                <div id="content">
+                    <div class="content-inner">
+                        <div class="welcome-content">
+                            <div id="lipsum">
+                                <div data-name="ContentPlaceHolderMain">
+                                    <script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ScriptManager1', 'form1', [], [], [], 90, 'ctl00');
+//]]>
+</script>
+
+                                    <div>
+                                        
+    <div id="subheading">
+        <div class="content-inner">
+            
+            <div id="ContentPlaceHolder1_div_sem2" class="main-title">Student Dashboard for Semester 2</div>
+            
+            
+            
+            
+        </div>
+    </div>
+    <div class="left-spacer"></div>
+    <div id="ContentPlaceHolder1_divDashboard" style="float: left; width: 100%">
+
+        
+
+        <table id="ContentPlaceHolder1_tbl_main" class="main-table">
+	<tr>
+		<td>
+                    <h2>(1) Team Formation Status</h2>
+                </td>
+	</tr>
+	<tr>
+		<td class="ExtraLine">
+                    <input type="hidden" name="ctl00$ContentPlaceHolder1$hfActiveSemisterID" id="ContentPlaceHolder1_hfActiveSemisterID" />
+                    <input type="hidden" name="ctl00$ContentPlaceHolder1$hfActiveDisiplineID" id="ContentPlaceHolder1_hfActiveDisiplineID" />
+                </td>
+	</tr>
+	<tr>
+		<td>
+
+                    <table class="grid-view-main">
+                        <tr class="grid-view-title">
+                            <th>Activity</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td style="width: 80%;" class="GridLeftItems">Is Team registered? 
+                            </td>
+                            <td style="width: 20%;">
+                                <span id="ContentPlaceHolder1_lblIsTeamRegistered"></span>
+                                <input type="hidden" name="ctl00$ContentPlaceHolder1$hfTeamID" id="ContentPlaceHolder1_hfTeamID" />
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Is Team approved?  </td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblIsTeamApproved"></span>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+	</tr>
+	<tr>
+		<td class="ExtraLine"></td>
+	</tr>
+	<tr>
+		<td>
+                    <h2>(2) Student Activity Status </h2>
+                </td>
+	</tr>
+	<tr>
+		<td class="ExtraLine"></td>
+	</tr>
+	<tr>
+		<td>
+                    <table class="grid-view-main">
+
+                        <tr class="grid-view-title">
+                            <th>Activity</th>
+                            <th>Submitted</th>
+                            <th>Commented </th>
+                            <th>Reviewed</th>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">AEIOU & Mind Map Canvas</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblsubmitted"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblcommented"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblreviewed"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Empathy Canvas</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblesub"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblecomm"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblereviewed"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Ideation Canvas</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblIsub"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblIcomm"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblIreviewed"></span></td>
+                        </tr>
+
+                        <tr id="ContentPlaceHolder1_trlnm">
+			<td class="GridLeftItems">LNM Canvas</td>
+			<td>
+                                <span id="ContentPlaceHolder1_lnm_Sub"></span></td>
+			<td>
+                                <span id="ContentPlaceHolder1_lnm_comm"></span></td>
+			<td>
+                                <span id="ContentPlaceHolder1_lnm_review"></span></td>
+		</tr>
+		
+
+
+                        <tr>
+                            <td class="GridLeftItems">Product Development Canvas</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblPsub"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblPcomm"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblPreviewed"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Prototype</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblProsub"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblprocomm"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblproreviewed"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Report</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblreportsub"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblreportcomm"></span></td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblreportreviewed"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Completion Certificate </td>
+                            <td colspan="3">
+                                <span id="ContentPlaceHolder1_lblIsCompletionCertificate"></span>
+                            </td>
+
+                        </tr>
+                    </table>
+                </td>
+	</tr>
+	<tr>
+		<td class="ExtraLine"></td>
+	</tr>
+	<tr>
+		<td>
+                    <h2>(3) Additional activity Status </h2>
+                </td>
+	</tr>
+	<tr>
+		<td class="ExtraLine"></td>
+	</tr>
+	<tr>
+		<td>
+                    <table class="grid-view-main">
+
+                        <tr class="grid-view-title">
+                            <th>Additional activity</th>
+                            <th>Status</th>
+                        </tr>
+                        <tr>
+                            <td style="width: 80%;" class="GridLeftItems">Request to add team member</td>
+                            <td style="width: 20%;">
+                                <span id="ContentPlaceHolder1_lblPendingAddTMRequest"></span></td>
+
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Request to remove team member</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblPendingRemoveTMRequest"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Request to change team leader</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblPendingChangeTLRequest"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Request to change internal guide</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblPendingChangeIGRequest"></span></td>
+                        </tr>
+                        <tr>
+                            <td class="GridLeftItems">Request to change external guide</td>
+                            <td>
+                                <span id="ContentPlaceHolder1_lblPendingChangeEGRequest"></span></td>
+                        </tr>
+                    </table>
+                </td>
+	</tr>
+</table>
+
+    </div>
+
+    
+
+
+                                    </div>
+                                    <span id="DeltaPlaceHolderMain">
+
+
+                                        <table class="ms-core-tableNoSpace ms-webpartPage-root" width="100%">
+                                            <tr>
+                                                <td id="_invisibleIfEmpty" name="_invisibleIfEmpty" valign="top" width="100%">
+                                                    <div class="ms-webpart-zone ms-fullWidth">
+                                                        <div id="MSOZoneCell_WebPartctl00_SPWebPartManager1_g_33dfa4c3_aaa4_433e_a7d6_cf61bb41d2d1" class="s4-wpcell-plain ms-webpartzone-cell ms-webpart-cell-vertical ms-fullWidth ">
+                                                            <div class="ms-webpart-chrome ms-webpart-chrome-vertical ms-webpart-chrome-fullWidth ">
+                                                                <div webpartid="33dfa4c3-aaa4-433e-a7d6-cf61bb41d2d1" haspers="false" id="WebPartctl00_SPWebPartManager1_g_33dfa4c3_aaa4_433e_a7d6_cf61bb41d2d1" width="100%" class="ms-WPBody noindex " allowdelete="false" allowexport="false" style="">
+                                                                    <div id="ctl00_SPWebPartManager1_g_33dfa4c3_aaa4_433e_a7d6_cf61bb41d2d1">
+
+
+
+                                                                        <div class="left-spacer"></div>
+
+
+
+
+                                                                    </div>
+                                                                    <div class="ms-clear"></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <script type="text/javascript">// <![CDATA[ 
+
+                                                if (typeof (MSOLayout_MakeInvisibleIfEmpty) == "function") { MSOLayout_MakeInvisibleIfEmpty(); }// ]]>
+                                            </script>
+                                        </table>
+
+                                    </span>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div id="footer">
+                            <p>
+                                Â© Gujarat Technological University. All Rights Reserved. 
+                            </p>
+                            <!--  <p>For best browsing experience please use IE10.</p>-->
+                        </div>
+                    </div>
+                </div>
+                <!-- Content End-->
+            </div>
+            <!-- Main End-->
+        </div>
+        </div>
+        
+    </form>
+
+
+</body>
+
+</html>
+øË¸ûÙs      i{!úi{!úI%3i{!ú   d    O^partitionKey=%28https%2Cgtu.ac.in%29,~1769677288,:https://de.gtu.ac.in/Student/MyAccount/Dashboard necko:classified 1 peer-ip-address 13.205.116.85 peer-port 443 strongly-framed 1 security-info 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 request-method POST response-head HTTP/2 200 
+date: Thu, 29 Jan 2026 09:01:46 GMT
+content-type: text/html; charset=utf-8
+content-length: 25128
+cache-control: private
+server: Microsoft-IIS/10.0
+x-stackifyid: V2|4daae9d5-78ed-4d45-a7ac-b3d73fd807b0|C78391|CD1
+x-aspnet-version: 4.0.30319
+x-powered-by: ASP.NET
+X-Firefox-Spdy: h2
+ original-response-headers date: Thu, 29 Jan 2026 09:01:46 GMT
+content-type: text/html; charset=utf-8
+content-length: 25128
+cache-control: private
+server: Microsoft-IIS/10.0
+x-stackifyid: V2|4daae9d5-78ed-4d45-a7ac-b3d73fd807b0|C78391|CD1
+x-aspnet-version: 4.0.30319
+x-powered-by: ASP.NET
+X-Firefox-Spdy: h2
+ ctid 1 net-response-time-onstart 68 net-response-time-onstop 74   b(

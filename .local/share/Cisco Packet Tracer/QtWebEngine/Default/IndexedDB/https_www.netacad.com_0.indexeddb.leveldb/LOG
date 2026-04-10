@@ -1,0 +1,5 @@
+2025/12/20-10:22:10.209 11c9 Reusing MANIFEST /home/student/.local/share/Cisco Packet Tracer/QtWebEngine/Default/IndexedDB/https_www.netacad.com_0.indexeddb.leveldb/MANIFEST-000001
+2025/12/20-10:23:02.360 11ca Level-0 table #5: started
+2025/12/20-10:23:02.362 11ca Level-0 table #5: 1706 bytes OK
+2025/12/20-10:23:02.363 11ca Delete type=0 #3
+2025/12/20-10:23:02.363 11ca Manual compaction at level-0 from (begin) .. (end); will stop at (end)

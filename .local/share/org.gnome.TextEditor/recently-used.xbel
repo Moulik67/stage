@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xbel version="1.0"
+      xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks"
+      xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info"
+>
+  <bookmark href="file:///home/student/exam.c" added="2025-12-11T04:20:41.583986Z" modified="2025-12-17T05:21:02.407492Z" visited="2025-12-17T09:52:28.727146+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2025-12-17T05:21:02.407492Z" count="588"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/moulik.c" added="2025-12-11T04:23:21.237474Z" modified="2026-04-10T06:40:27.790205Z" visited="2026-04-10T12:09:34.619734+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2026-04-10T06:40:27.790204Z" count="200"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/viva.c" added="2025-12-11T04:26:57.236175Z" modified="2025-12-11T05:33:11.236349Z" visited="2025-12-11T09:57:23.447690+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2025-12-11T05:33:11.236348Z" count="188"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/Desktop/Practical/index.html" added="2025-12-17T04:23:34.227439Z" modified="2025-12-18T04:56:22.331388Z" visited="2025-12-18T10:07:32.904746+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2025-12-18T04:56:22.331388Z" count="394"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/Desktop/Practical/index1.html" added="2025-12-17T04:41:43.226567Z" modified="2025-12-18T04:56:22.331385Z" visited="2025-12-18T10:07:32.928919+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2025-12-18T04:56:22.331385Z" count="219"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/Desktop/Practical/script.js" added="2025-12-17T05:09:37.225382Z" modified="2026-04-10T06:40:27.790188Z" visited="2026-04-10T12:09:34.718121+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2026-04-10T06:40:27.790185Z" count="93"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/Desktop/Practical/style.css" added="2025-12-17T05:15:34.225730Z" modified="2025-12-18T05:04:31.385440Z" visited="2025-12-18T10:31:50.747482+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2025-12-18T05:04:31.385439Z" count="44"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/wd/form.html" added="2025-12-18T04:37:36.326521Z" modified="2026-04-10T06:40:27.790193Z" visited="2026-04-10T12:09:34.686735+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2026-04-10T06:40:27.790192Z" count="23"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/wd/script.js" added="2025-12-18T05:00:34.326062Z" modified="2025-12-18T05:00:34.755233Z" visited="2025-12-18T10:30:31.408807+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2025-12-18T05:00:34.755232Z" count="2"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+  <bookmark href="file:///home/student/Desktop/Practical/SEpract.html" added="2026-04-10T06:40:27.790197Z" modified="2026-04-10T06:40:27.790201Z" visited="2026-04-10T12:10:24.515017+05:30">
+    <info>
+      <metadata owner="http://freedesktop.org">
+        <bookmark:applications>
+          <bookmark:application name="gnome-text-editor" exec="&apos;gnome-text-editor %u&apos;" modified="2026-04-10T06:40:27.790198Z" count="1"/>
+        </bookmark:applications>
+      </metadata>
+    </info>
+  </bookmark>
+</xbel>

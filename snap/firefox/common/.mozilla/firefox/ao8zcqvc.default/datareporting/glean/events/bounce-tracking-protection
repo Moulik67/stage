@@ -1,0 +1,4 @@
+{"timestamp":3664686,"category":"bounce.tracking.protection","name":"purge_action","extra":{"is_dry_run":"true","glean_timestamp":"1773730240478","site_host":"youtube.com","bounce_time":"1765430402","require_stateful_bounces":"false","success":"true"}}
+{"timestamp":3664686,"category":"bounce.tracking.protection","name":"purge_action","extra":{"site_host":"firefox.com","is_dry_run":"true","glean_timestamp":"1773730240478","success":"true","bounce_time":"1765771805","require_stateful_bounces":"false"}}
+{"timestamp":3664687,"category":"bounce.tracking.protection","name":"purge_action","extra":{"site_host":"gtu.edu.in","bounce_time":"1769677241","require_stateful_bounces":"false","success":"true","glean_timestamp":"1773730240478","is_dry_run":"true"}}
+{"timestamp":75275,"category":"glean","name":"restarted","extra":{"glean.startup.date":"2026-04-10T11:18+05:30","glean_timestamp":"1775800111389"},"execution_counter":1}

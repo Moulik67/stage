@@ -1,0 +1,925 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "SQM0MFHc6vPI"
+   },
+   "source": [
+    "## Output Handling\n",
+    "\n",
+    "In Colaboratory the output of each cell is hosted in a separate iframe sandbox with limited access to the global notebook environment. APIs are available to enable some Python to Javascript and Javascript to Python communications, these APIs are generally only available for outputs which have been executed in the current session.\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "k1hRVEM-86df"
+   },
+   "source": [
+    "### Viewing Notebooks\n",
+    "\n",
+    "Colaboratory attempts to provide a rich viewing experience where all resources needed to view outputs are persisted in the notebook itself and can be used for later viewing when not connected to a kernel.\n",
+    "\n",
+    "In cases where outputs require execution to work properly this should be communicated to the user."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "iXZ0xoQd2kCe"
+   },
+   "source": [
+    "## display.Javascript to execute JavaScript from Python\n",
+    "\n",
+    "The Javascript is persisted in the outputs of the notebook document and will be executed when the document is reloaded."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "dBnNMBxm2L6I"
+   },
+   "outputs": [],
+   "source": [
+    "import IPython\n",
+    "js_code = '''\n",
+    "document.querySelector(\"#output-area\").appendChild(document.createTextNode(\"hello world!\"));\n",
+    "'''\n",
+    "display(IPython.display.Javascript(js_code))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "MprPsZJa3AQF"
+   },
+   "source": [
+    "## Evaluate a Javascript expression from Python with eval_js\n",
+    "\n",
+    "Evaluates the Javascript expression within the context of the outputframe of the current cell.\n",
+    "\n",
+    "This executes the Javascript as a blocking call from Python and returns the result of the expression.\n",
+    "\n",
+    "If the Javascript expression results in a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) then the call will block until the promise has settled and use the resulting value.\n",
+    "\n",
+    "**Note:** This differs from `display.Javascript` in that the Javascript expression is not persisted in the notebook document and will not be executed when the document is reloaded.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "jcAaZiyh47Il"
+   },
+   "outputs": [],
+   "source": [
+    "import IPython\n",
+    "from google.colab import output\n",
+    "\n",
+    "display(IPython.display.Javascript('''\n",
+    "  window.someValue = new Promise(resolve => {\n",
+    "    setTimeout(() => {\n",
+    "      resolve(\"hello world!\");\n",
+    "    }, 100);\n",
+    "  });\n",
+    "'''))\n",
+    "\n",
+    "\n",
+    "value = output.eval_js('someValue');\n",
+    "value"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "Ytn7tY-C9U0T"
+   },
+   "source": [
+    "## Javascript to Python communication\n",
+    "\n",
+    "Python code can register callbacks which can be invoked by Javascript in the outputframe.\n",
+    "\n",
+    "**Note:** This is only available to 'trusted' outputs- outputs which have been executed within the current session.\n",
+    "\n",
+    "The Javascript APIs are documented in Colab's [typings](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/colab/index.d.ts)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "NT9vR-4YIwb5"
+   },
+   "outputs": [],
+   "source": [
+    "import IPython\n",
+    "from google.colab import output\n",
+    "\n",
+    "def Concat(a, b):\n",
+    "  # Use display.JSON to transfer a structured result.\n",
+    "  return IPython.display.JSON({'result': ' '.join((a, b))})\n",
+    "\n",
+    "output.register_callback('notebook.Concat', Concat)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "hTbU3DMfi0wh"
+   },
+   "outputs": [],
+   "source": [
+    "%%javascript\n",
+    "(async function() {\n",
+    "  const result = await google.colab.kernel.invokeFunction(\n",
+    "    'notebook.Concat', // The callback name.\n",
+    "    ['hello', 'world!'], // The arguments.\n",
+    "    {}); // kwargs\n",
+    "  const text = result.data['application/json'];\n",
+    "  document.querySelector(\"#output-area\").appendChild(document.createTextNode(text.result));\n",
+    "})();"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "QS5x4lFf0fJE"
+   },
+   "source": [
+    "### Persisting Updates\n",
+    "\n",
+    "Since `invokeFunction` is only available for outputs which have executed within the current session\n",
+    "then it may be desirable to update the notebook so the changes take effect on notebook reload. An example\n",
+    "of doing this."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "bn4q0OAA0ek5"
+   },
+   "outputs": [],
+   "source": [
+    "import IPython\n",
+    "from google.colab import output\n",
+    "\n",
+    "display(IPython.display.HTML('''\n",
+    "    The items:\n",
+    "    <br><ol id=\"items\"></ol>\n",
+    "    <button id='button'>Click to add</button>\n",
+    "    <script>\n",
+    "      document.querySelector('#button').onclick = () => {\n",
+    "        google.colab.kernel.invokeFunction('notebook.AddListItem', [], {});\n",
+    "      };\n",
+    "    </script>\n",
+    "    '''))\n",
+    "\n",
+    "def add_list_item():\n",
+    "  # Use redirect_to_element to direct the elements which are being written.\n",
+    "  with output.redirect_to_element('#items'):\n",
+    "    # Use display to add items which will be persisted on notebook reload.\n",
+    "    display(IPython.display.HTML('<li> Another item</li>'))\n",
+    "\n",
+    "output.register_callback('notebook.AddListItem', add_list_item)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "3DOH-aFJQBho"
+   },
+   "source": [
+    "### Using register_callback to make a button invoke a function"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "QpAfovC1P8Y9"
+   },
+   "outputs": [],
+   "source": [
+    "import IPython\n",
+    "import uuid\n",
+    "from google.colab import output\n",
+    "\n",
+    "class InvokeButton(object):\n",
+    "  def __init__(self, title, callback):\n",
+    "    self._title = title\n",
+    "    self._callback = callback\n",
+    "\n",
+    "  def _repr_html_(self):\n",
+    "    callback_id = 'button-' + str(uuid.uuid4())\n",
+    "    output.register_callback(callback_id, self._callback)\n",
+    "\n",
+    "    template = \"\"\"<button id=\"{callback_id}\">{title}</button>\n",
+    "        <script>\n",
+    "          document.querySelector(\"#{callback_id}\").onclick = (e) => {{\n",
+    "            google.colab.kernel.invokeFunction('{callback_id}', [], {{}})\n",
+    "            e.preventDefault();\n",
+    "          }};\n",
+    "        </script>\"\"\"\n",
+    "    html = template.format(title=self._title, callback_id=callback_id)\n",
+    "    return html\n",
+    "\n",
+    "def do_something():\n",
+    "  print('here')\n",
+    "\n",
+    "InvokeButton('click me', do_something)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "z2O272svIBEV"
+   },
+   "source": [
+    "## Jupyter Widgets\n",
+    "\n",
+    "[Jupyter Widgets](https://ipywidgets.readthedocs.io/en/latest/examples/Widget%20Basics.html) can be used to add interactivity to notebooks."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "b0KMmsbsJ1PC"
+   },
+   "outputs": [],
+   "source": [
+    "import ipywidgets as widgets\n",
+    "\n",
+    "slider = widgets.IntSlider(20, min=0, max=100)\n",
+    "slider"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "GzCMYaSbJoRD"
+   },
+   "source": [
+    "### Use a Select widget to pick the lines for a chart."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "S6V3OAm2JkVL"
+   },
+   "outputs": [],
+   "source": [
+    "import altair as alt\n",
+    "import ipywidgets as widgets\n",
+    "from vega_datasets import data\n",
+    "\n",
+    "source = data.stocks()\n",
+    "\n",
+    "stock_picker = widgets.SelectMultiple(\n",
+    "    options=source.symbol.unique(),\n",
+    "    value=list(source.symbol.unique()),\n",
+    "    description='Symbols')\n",
+    "\n",
+    "# The value of symbols will come from the stock_picker.\n",
+    "@widgets.interact(symbols=stock_picker)\n",
+    "def render(symbols):\n",
+    "  selected = source[source.symbol.isin(list(symbols))]\n",
+    "\n",
+    "  return alt.Chart(selected).mark_line().encode(\n",
+    "      x='date',\n",
+    "      y='price',\n",
+    "      color='symbol',\n",
+    "      strokeDash='symbol',\n",
+    "  )"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "-zTqxvNYbgZU"
+   },
+   "source": [
+    "## Third-party Jupyter widgets\n",
+    "\n",
+    "Support for third party widgets (widgets outside of the `ipywidgets` package) needs to be enabled separately. Support for these widgets will be loaded from a CDN external from Colab.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "w_63qoetcY8C"
+   },
+   "outputs": [],
+   "source": [
+    "from google.colab import output\n",
+    "output.enable_custom_widget_manager()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "LVRIBGuwiQol"
+   },
+   "source": [
+    "Support for third party widgets will remain active for the duration of the session. To disable support:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "3g8cfzyDicSU"
+   },
+   "outputs": [],
+   "source": [
+    "from google.colab import output\n",
+    "output.disable_custom_widget_manager()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "YOd4khppTskD"
+   },
+   "source": [
+    "## Jupyter Comms\n",
+    "\n",
+    "[Jupyter Comms](https://jupyter-notebook.readthedocs.io/en/stable/comms.html) can be used for bidirectional communication between the kernel and notebook.\n",
+    "\n",
+    "The Javascript APIs are documented in Colab's [outputframe type declarations](https://github.com/googlecolab/colabtools/blob/master/packages/outputframe/lib/index.d.ts).\n",
+    "\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "_a1iIB10J987"
+   },
+   "source": [
+    "### Establish a comm channel from client to kernel\n",
+    "\n",
+    "This registers a comm target on the kernel then when the output is displayed in the client it establishes a comm channel from the client to the kernel."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "rkIDlHcM7lEm"
+   },
+   "outputs": [],
+   "source": [
+    "from IPython.display import Javascript\n",
+    "\n",
+    "def target_func(comm, msg):\n",
+    "  # Only send the response if it's the data we are expecting.\n",
+    "  if msg['content']['data'] == 'the data':\n",
+    "    comm.send({\n",
+    "          'response': 'got comm open!',\n",
+    "        }, None, msg['buffers']);\n",
+    "get_ipython().kernel.comm_manager.register_target('comm_target', target_func)\n",
+    "\n",
+    "Javascript('''\n",
+    "(async () => {\n",
+    "  const buffer = new Uint8Array(10);\n",
+    "  for (let i = 0; i < buffer.byteLength; ++i) {\n",
+    "    buffer[i] = i\n",
+    "  }\n",
+    "  const channel = await google.colab.kernel.comms.open('comm_target', 'the data', [buffer.buffer]);\n",
+    "  let success = false;\n",
+    "  for await (const message of channel.messages) {\n",
+    "    if (message.data.response == 'got comm open!') {\n",
+    "      const responseBuffer = new Uint8Array(message.buffers[0]);\n",
+    "      for (let i = 0; i < buffer.length; ++i) {\n",
+    "        if (responseBuffer[i] != buffer[i]) {\n",
+    "          console.error('comm buffer different at ' + i);\n",
+    "          return;\n",
+    "        }\n",
+    "      }\n",
+    "      // Close the channel once the expected message is received. This should\n",
+    "      // cause the messages iterator to complete and for the for-await loop to\n",
+    "      // end.\n",
+    "      channel.close();\n",
+    "    }\n",
+    "  }\n",
+    "  document.body.appendChild(document.createTextNode('done.'));\n",
+    "})()\n",
+    "''')"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "1-FIHCdGKCyO"
+   },
+   "source": [
+    "### Establish a comm channel from kernel to client\n",
+    "\n",
+    "This registers a comm target in the client and establishes the channel from the kernel to the client."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "dJ6vcgcKKMYf"
+   },
+   "outputs": [],
+   "source": [
+    "from IPython.display import Javascript\n",
+    "display(Javascript('''\n",
+    "(async () => {\n",
+    "  google.colab.kernel.comms.registerTarget('comms_testing', (comm, message) => {\n",
+    "    comm.send('this is the response', {buffers: message.buffers});\n",
+    "    document.body.appendChild(document.createTextNode('comm opened.'))\n",
+    "  });\n",
+    "})()'''))\n",
+    "\n",
+    "from ipykernel import comm\n",
+    "buffer = b'hello world'\n",
+    "channel = comm.Comm(target_name='comms_testing', data={'foo': 1}, buffers=[buffer])\n",
+    "\n",
+    "message = None\n",
+    "def handle_message(msg):\n",
+    "  global message\n",
+    "  message = msg\n",
+    "\n",
+    "channel.on_msg(handle_message)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "H238j4VamEsf"
+   },
+   "source": [
+    "## Tagged Outputs\n",
+    "\n",
+    "Output tagging is useful for removing or replacing chunks of outputs from Python."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "BPyFjT1ImHRQ"
+   },
+   "outputs": [],
+   "source": [
+    "import time\n",
+    "import sys\n",
+    "from google.colab import output\n",
+    "\n",
+    "print('Starting.')\n",
+    "\n",
+    "with output.use_tags('some_outputs'):\n",
+    "  sys.stdout.write('working....\\n')\n",
+    "  sys.stdout.flush();\n",
+    "  time.sleep(2)\n",
+    "\n",
+    "  sys.stdout.write('still working...\\n')\n",
+    "  sys.stdout.flush();\n",
+    "  time.sleep(2)\n",
+    "\n",
+    "# Now clear the previous outputs.\n",
+    "output.clear(output_tags='some_outputs')\n",
+    "print('All done!')\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "7EDBBkAz2USP"
+   },
+   "source": [
+    "## Pausing output processing\n",
+    "\n",
+    "If your Javascript code is doing an asynchronous operation (such as loading other resources), use `colab.output.pauseOutputUntil` to pause execution of subsequent output messages until the promise has completed.\n",
+    "\n",
+    "This has an additional benefit that when the notebook is later loaded then output will wait for all messages and pauses to complete before resizing the cell, reducing the amount of jank when loading notebooks."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "n4jRyfCkHW9X"
+   },
+   "outputs": [],
+   "source": [
+    "import IPython\n",
+    "\n",
+    "display(IPython.display.Javascript('''\n",
+    "  const promise = new Promise((resolve, reject) => {\n",
+    "    const script = document.createElement('script');\n",
+    "    script.src = 'data:,window.value = \"hello world!\"';\n",
+    "    script.onload = resolve;\n",
+    "    script.onerror = reject;\n",
+    "    document.head.appendChild(script);\n",
+    "  });\n",
+    "  // Pause subsequent outputs until the script has been loaded.\n",
+    "  google.colab.output.pauseOutputUntil(promise);\n",
+    "'''))\n",
+    "\n",
+    "display(IPython.display.Javascript('''\n",
+    "    // Can immediately reference scripts loaded earlier since\n",
+    "    // output processing was blocked on them.\n",
+    "    document.body.appendChild(document.createTextNode(window.value));\n",
+    "'''))\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "R8ZvCXC5A0wT"
+   },
+   "source": [
+    "## Serving resources\n",
+    "\n",
+    "Outputs in the browser can request resources from the kernel by requesting `https://localhost:{port}`. The protocol will automatically be translated from `https` to `http` and the `localhost` will be the kernel executing the code.\n",
+    "\n",
+    "By default the responses to any kernel requests will be cached in the notebook JSON to make them available to viewers not connected to the kernel. To skip the caching of resources, set the HTTP header `x-colab-notebook-cache-control: no-cache` to any responses. See the 'Custom server' example below.\n",
+    "\n",
+    "Outputs can only request resources from the kernel if they have been executed in the current session, when viewed the outputs will only have access to the cached responses."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "nc3OhroVC0UI"
+   },
+   "source": [
+    "### Jupyter nbextensions\n",
+    "Jupyter's nbextensions is a mechanism to bundle resources into Python libraries, see the [documentation](http://testnb.readthedocs.io/en/latest/examples/Notebook/Distributing%20Jupyter%20Extensions%20as%20Python%20Packages.html#Defining-the-server-extension-and-nbextension) for details."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "I2mkGbENDqzI"
+   },
+   "source": [
+    "An example of referencing these resources from outputs:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "c9NOx-cXDj0i"
+   },
+   "outputs": [],
+   "source": [
+    "%%html\n",
+    "<link rel=\"stylesheet\" href=\"/nbextensions/google.colab/tabbar.css\">\n",
+    "<div class='goog-tab'>\n",
+    "  Some content\n",
+    "</div>"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "_7dYIo63EdgL"
+   },
+   "source": [
+    "### Custom server\n",
+    "\n",
+    "A webserver can be started on the kernel to serve up arbitrary resources.\n",
+    "\n",
+    "The client needs to reference the resource with `https://localhost:{port}` but this will automatically be translated to `http://localhost:{port}`.\n",
+    "\n",
+    "By default responses will be cached in the notebook for offline access."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "9OyC1_bSEccg"
+   },
+   "outputs": [],
+   "source": [
+    "import portpicker\n",
+    "import threading\n",
+    "import socket\n",
+    "import IPython\n",
+    "\n",
+    "from six.moves import socketserver\n",
+    "from six.moves import SimpleHTTPServer\n",
+    "\n",
+    "class V6Server(socketserver.TCPServer):\n",
+    "  address_family = socket.AF_INET6\n",
+    "\n",
+    "class Handler(SimpleHTTPServer.SimpleHTTPRequestHandler):\n",
+    "  def do_GET(self):\n",
+    "    self.send_response(200)\n",
+    "    # If the response should not be cached in the notebook for\n",
+    "    # offline access:\n",
+    "    # self.send_header('x-colab-notebook-cache-control', 'no-cache')\n",
+    "    self.end_headers()\n",
+    "    self.wfile.write(b'''\n",
+    "      document.querySelector('#output-area').appendChild(document.createTextNode('Script result!'));\n",
+    "    ''')\n",
+    "\n",
+    "port = portpicker.pick_unused_port()\n",
+    "\n",
+    "def server_entry():\n",
+    "    httpd = V6Server(('::', port), Handler)\n",
+    "    # Handle a single request then exit the thread.\n",
+    "    httpd.serve_forever()\n",
+    "\n",
+    "thread = threading.Thread(target=server_entry)\n",
+    "thread.start()\n",
+    "\n",
+    "# Display some HTML referencing the resource.\n",
+    "display(IPython.display.HTML('<script src=\"https://localhost:{port}/\"></script>'.format(port=port)))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "6Ugsim80WVuq"
+   },
+   "source": [
+    "### Browsing to servers executing on the kernel"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "dEcHj7qyXkFi"
+   },
+   "outputs": [],
+   "source": [
+    "from google.colab import output\n",
+    "output.serve_kernel_port_as_iframe(port)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "uyBtZ2evXw1r"
+   },
+   "source": [
+    "This will create an iframe browsing the HTTP server hosted on the machine your kernel is running on.\n",
+    "\n",
+    "Alternatively to view the server in a separate browser tab:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "95mvP1VeYETf"
+   },
+   "outputs": [],
+   "source": [
+    "from google.colab import output\n",
+    "output.serve_kernel_port_as_window(port)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "70y9799QYbwv"
+   },
+   "source": [
+    "The server will only be accessible to the executor of the notebook while the notebook is being viewed in Colab."
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "8VlhVnsL-eKX"
+   },
+   "source": [
+    "## Cross-output communication\n",
+    "\n",
+    "The output of each cell is hosted in a separate sandboxed iframe without direct access to the contents of other cells, but they can create [BroadcastChannel](https://developer.mozilla.org/en-US/docs/Web/API/BroadcastChannel/BroadcastChannel)s to communicate between cells."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "C6EUBnQw87Wj"
+   },
+   "outputs": [],
+   "source": [
+    "%%javascript\n",
+    "const listenerChannel = new BroadcastChannel('channel');\n",
+    "listenerChannel.onmessage = (msg) => {\n",
+    "  const div = document.createElement('div');\n",
+    "  div.textContent = msg.data;\n",
+    "  document.body.appendChild(div);\n",
+    "};"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "BW4NH8G89FL7"
+   },
+   "source": [
+    "This second cell will be in a separate sandboxed iframe.\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "Pu5Ru49M9B-H"
+   },
+   "outputs": [],
+   "source": [
+    "%%javascript\n",
+    "const senderChannel = new BroadcastChannel('channel');\n",
+    "senderChannel.postMessage('Hello world!');"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "2viqYx97hPMi"
+   },
+   "source": [
+    "## Camera Capture\n",
+    "Using a webcam to capture images for processing on the runtime."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "SucxddsPhOmj"
+   },
+   "outputs": [],
+   "source": [
+    "from IPython.display import display, Javascript\n",
+    "from google.colab.output import eval_js\n",
+    "from base64 import b64decode\n",
+    "\n",
+    "def take_photo(filename='photo.jpg', quality=0.8):\n",
+    "  js = Javascript('''\n",
+    "    async function takePhoto(quality) {\n",
+    "      const div = document.createElement('div');\n",
+    "      const capture = document.createElement('button');\n",
+    "      capture.textContent = 'Capture';\n",
+    "      div.appendChild(capture);\n",
+    "\n",
+    "      const video = document.createElement('video');\n",
+    "      video.style.display = 'block';\n",
+    "      const stream = await navigator.mediaDevices.getUserMedia({video: true});\n",
+    "\n",
+    "      document.body.appendChild(div);\n",
+    "      div.appendChild(video);\n",
+    "      video.srcObject = stream;\n",
+    "      await video.play();\n",
+    "\n",
+    "      // Resize the output to fit the video element.\n",
+    "      google.colab.output.setIframeHeight(document.documentElement.scrollHeight, true);\n",
+    "\n",
+    "      // Wait for Capture to be clicked.\n",
+    "      await new Promise((resolve) => capture.onclick = resolve);\n",
+    "\n",
+    "      const canvas = document.createElement('canvas');\n",
+    "      canvas.width = video.videoWidth;\n",
+    "      canvas.height = video.videoHeight;\n",
+    "      canvas.getContext('2d').drawImage(video, 0, 0);\n",
+    "      stream.getVideoTracks()[0].stop();\n",
+    "      div.remove();\n",
+    "      return canvas.toDataURL('image/jpeg', quality);\n",
+    "    }\n",
+    "    ''')\n",
+    "  display(js)\n",
+    "  data = eval_js('takePhoto({})'.format(quality))\n",
+    "  binary = b64decode(data.split(',')[1])\n",
+    "  with open(filename, 'wb') as f:\n",
+    "    f.write(binary)\n",
+    "  return filename"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "buJCl90WhNfq"
+   },
+   "outputs": [],
+   "source": [
+    "from IPython.display import Image\n",
+    "try:\n",
+    "  filename = take_photo()\n",
+    "  print('Saved to {}'.format(filename))\n",
+    "  \n",
+    "  # Show the image which was just taken.\n",
+    "  display(Image(filename))\n",
+    "except Exception as err:\n",
+    "  # Errors will be thrown if the user does not have a webcam or if they do not\n",
+    "  # grant the page permission to access it.\n",
+    "  print(str(err))"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "zo9YYDL4SYZr"
+   },
+   "source": [
+    "## Showing CV2 Images\n",
+    "\n",
+    "The ``cv2.imshow()`` and ``cv.imshow()`` functions from the [opencv-python](https://github.com/skvark/opencv-python) package are incompatible with Jupyter notebook; see https://github.com/jupyter/notebook/issues/3935.\n",
+    "\n",
+    "As a replacement, you can use the following function:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "lIYdn1woOS1n"
+   },
+   "outputs": [],
+   "source": [
+    "from google.colab.patches import cv2_imshow"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "metadata": {
+    "id": "F0kLDqqkdGr2"
+   },
+   "source": [
+    "For example, here we download and display a PNG image of the Colab logo:"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {
+    "id": "iU_0F2SVW4Yb"
+   },
+   "outputs": [],
+   "source": [
+    "!curl -o logo.png https://colab.research.google.com/img/colab_favicon_256px.png\n",
+    "import cv2\n",
+    "img = cv2.imread('logo.png', cv2.IMREAD_UNCHANGED)\n",
+    "cv2_imshow(img)"
+   ]
+  }
+ ],
+ "metadata": {
+  "colab": {
+   "collapsed_sections": [],
+   "name": "advanced_outputs.ipynb"
+  },
+  "kernelspec": {
+   "display_name": "Python 3",
+   "name": "python3"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 0
+}
+bÎ≤ü≥&      hÏ»èhÏ»êHªÈ       Ä    O^partitionKey=%28https%2Cgoogle.com%29,:https://colab.research.google.com/v2/external/notebooks/snippets/advanced_outputs.ipynb strongly-framed 1 security-info FnhllAKWRHGAlo+ESXykKAAAAAAAAAAAwAAAAAAAAEaphjojH6pBabDSgSnsfLHeAAAAAgAAAAAAAAAAAAAAAAAAAAEAOQFmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAACI5MIIiNTCCIR2gAwIBAgIQSIAvX6q9f/IJug/NA8swTTANBgkqhkiG9w0BAQsFADA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYDVQQDEwNXUjIwHhcNMjUwOTIyMDg0MTAwWhcNMjUxMjE1MDg0MDU5WjAeMRwwGgYDVQQDExNtaXNjLXNuaS5nb29nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvnalVSADtAO7uk1n1/TVf1rHGVNgBPWvFkbsYQc71OaCcRizp0p+rvfJpELJVquLKuDYkYSMLl/ZOWEshHpXMqOCIBswgiAXMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBR+Fh0j5ppiZ8cF5IKJvzHtZoL1azAfBgNVHSMEGDAWgBTeGx7teRXUPjckwyG77DQ5bUKyMDBYBggrBgEFBQcBAQRMMEowIQYIKwYBBQUHMAGGFWh0dHA6Ly9vLnBraS5nb29nL3dyMjAlBggrBgEFBQcwAoYZaHR0cDovL2kucGtpLmdvb2cvd3IyLmNydDCCHfAGA1UdEQSCHecwgh3jghNtaXNjLXNuaS5nb29nbGUuY29tgiYqLmFpcGxhdGZvcm0tbm90ZWJvb2suY2xvdWQuZ29vZ2xlLmNvbYImKi5haXBsYXRmb3JtLXRyYWluaW5nLmNsb3VkLmdvb2dsZS5jb22CFCouYWxwaGFudWNsZW8uZ29vZ2xlghJhbHBoYW51Y2xlby5nb29nbGWCGyouYmFja3VwZHIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5iYWNrdXBkci5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiQqLmJhY2t1cGRyLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CICouYmFja3VwZHItYXV0b3B1c2guY2xvdWQuZ29vZ2xlgh8qLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc2FuZGJveC5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXNhbmRib3guY2xvdWQuZ29vZ2xlghIqLmJyb2NhcHJvamVjdC5jb22CEGJyb2NhcHJvamVjdC5jb22CGyouY29tcG9zZXIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5jb21wb3Nlci5jbG91ZC5nb29nbGWCIyouY29tcG9zZXItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmNvbXBvc2VyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgh4qLmNvbXBvc2VyLXFhLmNsb3VkLmdvb2dsZS5jb22CGiouY29tcG9zZXItcWEuY2xvdWQuZ29vZ2xlgh8qLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGWCGiouZGF0YWxhYi5jbG91ZC5nb29nbGUuY29tgh0qLmRhdGFmdXNpb24uY2xvdWQuZ29vZ2xlLmNvbYIZKi5kYXRhZnVzaW9uLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tZGV2LmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1kZXYuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tYXBpLmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1hcGkuY2xvdWQuZ29vZ2xlgikqLmRhdGFmdXNpb24tYXBpLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhZnVzaW9uLWFwaS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlghsqLmRhdGFwbGV4LmNsb3VkLmdvb2dsZS5jb22CIyouZGF0YXBsZXgtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmRhdGFwbGV4LWRldi5jbG91ZC5nb29nbGUuY29tghsqLmRhdGFwcm9jLmNsb3VkLmdvb2dsZS5jb22CFyouZGF0YXByb2MuY2xvdWQuZ29vZ2xlgikqLmRhdGFwcm9jLWltYWdlLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhcHJvYy1pbWFnZS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIjKi5kYXRhcHJvYy1zdGFnaW5nLmNsb3VkLmdvb2dsZS5jb22CHyouZGF0YXByb2Mtc3RhZ2luZy5jbG91ZC5nb29nbGWCICouZGF0YXByb2MtdGVzdC5jbG91ZC5nb29nbGUuY29tghwqLmRhdGFwcm9jLXRlc3QuY2xvdWQuZ29vZ2xlghoqLmVhcnRoZW5naW5lLmdvb2dsZS5jby5pboIYKi5lYXJ0aGVuZ2luZS5nb29nbGUuY29tghIqLmZpYmVyLmdvb2dsZS5jb22CDSouZ2F0ZXdheS5kZXaCECouZGUuZ2F0ZXdheS5kZXaCECouZXcuZ2F0ZXdheS5kZXaCECoudWMuZ2F0ZXdheS5kZXaCKSouZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjEqLnN0YWdpbmctZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjIqLmF1dG9wdXNoLWdsb2JhbC5hY2NvdW50dmVyaWZpY2F0aW9uLmNsb3VkLmdvb2dsZYIYKi5nb29nbGUtc3luZGljYXRpb24uY29tghwqLmRldi5nb29nbGUtc3luZGljYXRpb24uY29tgiAqLnN0YWdpbmcuZ29vZ2xlLXN5bmRpY2F0aW9uLmNvbYIgKi5nb29nbGVhY3F1aXNpdGlvbm1pZ3JhdGlvbi5jb22CCiouZ3Z0NS5jb22CHSouaGVhbHRoY2FyZS5jbG91ZC5nb29nbGUuY29tgicqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLmNsb3VkLmdvb2dsZS5jb22CLyoubWFjaGluZWxlYXJuaW5ndG9vbHMtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgjAqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CKyoubWFjaGluZWxlYXJuaW5ndG9vbHMtZGV2LmNsb3VkLmdvb2dsZS5jb22CFSoubWFwbWFrZXIuZ29vZ2xlLmNvbYIWKi5taWNyb2hvc3QuZ29vZ2xlLmNvbYIcKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlLmNvbYIYKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlggwqLnBpY25pay5jb22CCnBpY25pay5jb22CHCoucGlwZWxpbmVzLmNsb3VkLmdvb2dsZS5jb22CDyoucG9kY2FzdHMuZ29vZ4IeKi50ZW5zb3Jib2FyZC5jbG91ZC5nb29nbGUuY29tgicqLnRlbnNvcmJvYXJkLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CIioudGVuc29yYm9hcmQtZGV2LmNsb3VkLmdvb2dsZS5jb22CJioudGVuc29yYm9hcmQtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgiMqLnRlbnNvcmJvYXJkLXRlc3QuY2xvdWQuZ29vZ2xlLmNvbYIHYWJjLnh5eoIJKi5hYmMueHl6ggthZHNlbnNlLmNvbYIPd3d3LmFkc2Vuc2UuY29tghphZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIcKi5hZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIYYWRzZW5zZWZvcm1vYmlsZWFwcHMuY29tghdhZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIZKi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIOY2xvdWR5b3J5eC5kZXaCECouY2xvdWR5b3J5eC5kZXaCDWVhZ2Vyb3J5eC5kZXaCDyouZWFnZXJvcnl4LmRldoIdc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHyouc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghplbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5lbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghppZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5pZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghpwbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5wbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIacHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoucHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghp0aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi50aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIadmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoudmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tggthbWllLmdvb2dsZYINKi5hbWllLmdvb2dsZYIMYW1wY2FjaGUuY29tgg4qLmFtcGNhY2hlLmNvbYIOYW1wcHJvamVjdC5jb22CECouYW1wcHJvamVjdC5jb22CDmFtcHByb2plY3QubmV0ghAqLmFtcHByb2plY3QubmV0ghoqLnJlY2FwdGNoYS5hbXBwcm9qZWN0Lm5ldIIOYW1wcHJvamVjdC5vcmeCECouYW1wcHJvamVjdC5vcmeCFCouY2RuLmFtcHByb2plY3Qub3Jngg5hbmRyb2lkaWZ5LmNvbYIQKi5hbmRyb2lkaWZ5LmNvbYIKYXBwLmdvby5nbIIMKi5hcHAuZ29vLmdsghJjaGFubmVsLWFwcC5nb29nbGWCF2NvbnNvbGUuYXUuY2xvdWQuZ29vZ2xlghEqLmF1LmNsb3VkLmdvb2dsZYIXY29uc29sZS5jYS5jbG91ZC5nb29nbGWCESouY2EuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmV1LmNsb3VkLmdvb2dsZYIRKi5ldS5jbG91ZC5nb29nbGWCG2NvbnNvbGUuZXUuY2xvdWQuZ29vZ2xlLmNvbYIXY29uc29sZS5pbC5jbG91ZC5nb29nbGWCESouaWwuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmluLmNsb3VkLmdvb2dsZYIRKi5pbi5jbG91ZC5nb29nbGWCF2NvbnNvbGUuaXQuY2xvdWQuZ29vZ2xlghEqLml0LmNsb3VkLmdvb2dsZYIXY29uc29sZS5qcC5jbG91ZC5nb29nbGWCESouanAuY2xvdWQuZ29vZ2xlghdjb25zb2xlLnNhLmNsb3VkLmdvb2dsZYIRKi5zYS5jbG91ZC5nb29nbGWCF2NvbnNvbGUudWsuY2xvdWQuZ29vZ2xlghEqLnVrLmNsb3VkLmdvb2dsZYIXY29uc29sZS51cy5jbG91ZC5nb29nbGWCESoudXMuY2xvdWQuZ29vZ2xlggxjbG91ZC5nb29nbGWCDiouY2xvdWQuZ29vZ2xlghljb2xhYi5yZXNlYXJjaC5nb29nbGUuY29tgg9jb2RlLndlYnJ0Yy5vcmeCD2J1Z3Mud2VicnRjLm9yZ4IRaXNzdWVzLndlYnJ0Yy5vcmeCEyouaXNzdWVzLndlYnJ0Yy5vcmeCEmNocm9uaWNsZS5zZWN1cml0eYIUKi5jaHJvbmljbGUuc2VjdXJpdHmCHiouYmFja3N0b3J5LmNocm9uaWNsZS5zZWN1cml0eYImKi5iYWNrc3Rvcnktc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCFGNocm9uaWNsZWZvcmdvb2QuY29tghYqLmNocm9uaWNsZWZvcmdvb2QuY29tghlsb29rZXIuY2hyb25pY2xlLnNlY3VyaXR5ghsqLmxvb2tlci5jaHJvbmljbGUuc2VjdXJpdHmCIWxvb2tlci1zdGFnaW5nLmNocm9uaWNsZS5zZWN1cml0eYIjKi5sb29rZXItc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCEGNocm9uaWNsZXNlYy5jb22CEiouY2hyb25pY2xlc2VjLmNvbYIcKi5iYWNrc3RvcnkuY2hyb25pY2xlc2VjLmNvbYITY3Jvc3NtZWRpYXBhbmVsLmNvbYIVKi5jcm9zc21lZGlhcGFuZWwuY29tghNjcm93ZGNhbGxpbmcuZ29vZ2xlghJkYXRhbGliZXJhdGlvbi5vcmeCFCouZGF0YWxpYmVyYXRpb24ub3JngiFkYXRhc2V0c2VhcmNoLnJlc2VhcmNoLmdvb2dsZS5jb22CGGRnLW1ldGEudmlkZW8uZ29vZ2xlLmNvbYIVZGlnaXRhbGFzc2V0bGlua3Mub3JnghcqLmRpZ2l0YWxhc3NldGxpbmtzLm9yZ4ITZGlzY292ZXIuZ29vZ2xlLmNvbYIVKi5kaXNjb3Zlci5nb29nbGUuY29tgg5kb21haW5zLmdvb2dsZYIQKi5kb21haW5zLmdvb2dsZYINZHVldGFpLmdvb2dsZYIPKi5kdWV0YWkuZ29vZ2xlghBlYXJseWRheXMuZ29vZ2xlghIqLmVhcmx5ZGF5cy5nb29nbGWCHGVoci1zZWFyY2guaGVhbHRoLmdvb2dsZS5jb22CEmVuZ2luZWVyaW5nLmdvb2dsZYIUKi5lbmdpbmVlcmluZy5nb29nbGWCC2Zhc3RsYW5lLmNpggxmbG9vbmV0Lmdvb2eCDiouZmxvb25ldC5nb29ngg1nYXBpLndhemUuY29tggpnbWJhZHMuZ2xlggwqLmdtYmFkcy5nbGWCC2dvLWxhbmcuY29tgg0qLmdvLWxhbmcuY29tggtnby1sYW5nLm5ldIINKi5nby1sYW5nLm5ldIILZ28tbGFuZy5vcmeCDSouZ28tbGFuZy5vcmeCCmdvbGFuZy5jb22CDCouZ29sYW5nLmNvbYIKZ29sYW5nLm5ldIIMKi5nb2xhbmcubmV0ggpnb2xhbmcub3JnggwqLmdvbGFuZy5vcmeCEGdvbGFuZy5nb29nbGUuY26CEiouZ29sYW5nLmdvb2dsZS5jboIOZ29vZ2xlYmxvZy5jb22CECouZ29vZ2xlYmxvZy5jb22CDmdvb2dsZWNlcnQubmV0ghAqLmdvb2dsZWNlcnQubmV0gg9nb29nbGVzdG9yZS5jb22CE3d3dy5nb29nbGVzdG9yZS5jb22CC2dyb3cuZ29vZ2xlgg0qLmdyb3cuZ29vZ2xlggVnLmRldoIHKi5nLmRldoIGZy5wYWdlgggqLmcucGFnZYIHaGV5LmdsZYIJKi5oZXkuZ2xlggZvay5nbGWCCCoub2suZ2xlggloYXRzLmdvb2eCCyouaGF0cy5nb29nghFpYW1yZW1hcmthYmxlLm9yZ4IVd3d3LmlhbXJlbWFya2FibGUub3JnghdpZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIZKi5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIgKi5nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCKCouc3RhZ2luZy1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLSouc3RhZ2luZy1xdWFsLWdsb2JhbC5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIpKi5hdXRvcHVzaC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLiouYXV0b3B1c2gtcXVhbC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCDWxhbnRlcm5hbC5jb22CDyoubGFudGVybmFsLmNvbYILbGVycy5nb29nbGWCCG5lbC5nb29nggoqLm5lbC5nb29nggtub211bHVzLmZvb4INKi5ub211bHVzLmZvb4IRbm90ZWJvb2tsbS5nb29nbGWCD2NvZGV3aWtpLmdvb2dsZYINb3JkZXJpbmcucGFnZYIPKi5vcmRlcmluZy5wYWdlgg9tYWNzZXJ2aWNlLmdvb2eCESoubWFjc2VydmljZS5nb29nghFtYWtlcnN1aXRlLmdvb2dsZYITKi5tYWtlcnN1aXRlLmdvb2dsZYIRcGFnZXNwZWVkLndlYi5kZXaCDHBheW1lbnQuZ29vZ4IOKi5wYXltZW50Lmdvb2eCDXBpY2FzYXdlYi5jb22CDyoucGljYXNhd2ViLmNvbYINcGljYXNhd2ViLm5ldIIPKi5waWNhc2F3ZWIubmV0gg1waWNhc2F3ZWIub3Jngg8qLnBpY2FzYXdlYi5vcmeCCnBpeGF0ZS5jb22CDnd3dy5waXhhdGUuY29tgghwa2kuZ29vZ4IKKi5wa2kuZ29vZ4IKcGxheS5zcGFjZYIMKi5wbGF5LnNwYWNlghlwcml2YWN5c2FuZGJveC5nb29nbGUuY29tghsqLnByaXZhY3lzYW5kYm94Lmdvb2dsZS5jb22CE3Byb2plY3Rnb21pZS5nb29nbGWCFSoucHJvamVjdGdvbWllLmdvb2dsZYIIcmJtLmdvb2eCCioucmJtLmdvb2eCEnJlZ2lzdHJ5LXFhLmdvb2dsZYIWd3d3LnJlZ2lzdHJ5LXFhLmdvb2dsZYIXcmVnaXN0cnktc2FuZGJveC5nb29nbGWCG3d3dy5yZWdpc3RyeS1zYW5kYm94Lmdvb2dsZYIPcmVnaXN0cnkuZ29vZ2xlghN3d3cucmVnaXN0cnkuZ29vZ2xlghByZXNlYXJjaC55b3V0dWJlghIqLnJlc2VhcmNoLnlvdXR1YmWCD3NhdmV0aGVkYXRlLmZvb4IRKi5zYXZldGhlZGF0ZS5mb2+CFXNlYXJjaGluZ2ZvcnN5cmlhLm9yZ4IXKi5zZWFyY2hpbmdmb3JzeXJpYS5vcmeCDHNoYXJlLmdvb2dsZYIOKi5zaGFyZS5nb29nbGWCE3Nvbmd3cml0ZXJzLnlvdXR1YmWCFSouc29uZ3dyaXRlcnMueW91dHViZYISc291cmNlLmJhemVsLmJ1aWxkghQqLnNvdXJjZS5iYXplbC5idWlsZIIac3VwcG9ydC5yZWdpc3RyeS1xYS5nb29nbGWCH3N1cHBvcnQucmVnaXN0cnktc2FuZGJveC5nb29nbGWCF3N1cHBvcnQucmVnaXN0cnkuZ29vZ2xlgg5zcHJheXNjYXBlLmNvbYISd3d3LnNwcmF5c2NhcGUuY29tggl0Zmh1Yi5kZXaCCyoudGZodWIuZGV2ghJ0aGVnb29nbGVzdG9yZS5jb22CFnd3dy50aGVnb29nbGVzdG9yZS5jb22CDXRpbHRicnVzaC5jb22CDyoudGlsdGJydXNoLmNvbYINdHJhdmVsLmdvb2dsZYIPKi50cmF2ZWwuZ29vZ2xlgg93ZWJtcHJvamVjdC5vcmeCESoud2VibXByb2plY3Qub3JnghZpc3N1ZXMud2VibXByb2plY3Qub3JnghgqLmlzc3Vlcy53ZWJtcHJvamVjdC5vcmeCD3dlYnBrZ2NhY2hlLmNvbYIRKi53ZWJwa2djYWNoZS5jb22CDHdvcmtpbnhyLmRldoIOKi53b3JraW54ci5kZXaCE3huLS1uZ3N0ci1scmE4ai5jb22CFSoueG4tLW5nc3RyLWxyYThqLmNvbYIHeHBsci5jb4IJKi54cGxyLmNvggx6eW5hbWljcy5jb22CDiouenluYW1pY3MuY29tghRhcHAtYWRzLXNlcnZpY2VzLmNvbYIWKi5hcHAtYWRzLXNlcnZpY2VzLmNvbTATBgNVHSAEDDAKMAgGBmeBDAECATA2BgNVHR8ELzAtMCugKaAnhiVodHRwOi8vYy5wa2kuZ29vZy93cjIvNzVyNFp5QTN2QTAuY3JsMIIBBQYKKwYBBAHWeQIEAgSB9gSB8wDxAHcAEvFONL1TckyEBhnDjz96E/jntWKHiJxtMAWE6+WGJjoAAAGZcMxqZwAABAMASDBGAiEAxVADME8nNTBWcp23uFvQyYtNOxFIzMrZlIkgEHciv0ACIQDJeTeI/ZgobeMPq6zhCAcplf32P8N+wTkjMSJy4Ozk6gB2AMz7D2qFcQll/pWbU87psnwi6YVcDZeNtql+VMD+TA2wAAABmXDMaqAAAAQDAEcwRQIhAJc4uHwQQUIvoP9lbemDtEoabX3Sx9NvdAWFs7HZ7syJAiBW235AAG82feyJ3LoCzXDbI0Lp2KeagUT0gbI35NbffjANBgkqhkiG9w0BAQsFAAOCAQEAasEjb4czYssD/bjcGAlHHbIMjuU6bVh7A0zjnpmDUuX0UES9jQasK1rJRPFEPlGLIAxdKT8uXnhLchcpNV9aX3UN6HviBi666KIFLLmudBndjP0IjzYBbfJwCItSJJar1dJPUEkfPZIjCv6vDn/Rn2Zf6OnF/RPvwbSoTg42EH43nPNP4riSWHL4X8yUyKFaQgw7S5jOj9H+nS/RPZ4PtAg349TRwYch61T2LHg40R+59+q635daYboAixBosFe3p5VrKE12+nemHPZho1ZRkHgJ+Aj1HDHKBfqQ/Lx8yRm68SDx4U4tH+bf6Rv1IqsRvcF3wlOIvHFzukjU3rnQAhMBAAQAAAAAAAEBAAAFAAAADm1sa2VtNzY4eDI1NTE5AAAAEUVDRFNBLVAyNTYtU0hBMjU2AANmCjImkVxP+7sgiYWmMt8FvcOXmlQiTNWFiWlrbpbqgwAAAAAAACI5MIIiNTCCIR2gAwIBAgIQSIAvX6q9f/IJug/NA8swTTANBgkqhkiG9w0BAQsFADA7MQswCQYDVQQGEwJVUzEeMBwGA1UEChMVR29vZ2xlIFRydXN0IFNlcnZpY2VzMQwwCgYDVQQDEwNXUjIwHhcNMjUwOTIyMDg0MTAwWhcNMjUxMjE1MDg0MDU5WjAeMRwwGgYDVQQDExNtaXNjLXNuaS5nb29nbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvnalVSADtAO7uk1n1/TVf1rHGVNgBPWvFkbsYQc71OaCcRizp0p+rvfJpELJVquLKuDYkYSMLl/ZOWEshHpXMqOCIBswgiAXMA4GA1UdDwEB/wQEAwIHgDATBgNVHSUEDDAKBggrBgEFBQcDATAMBgNVHRMBAf8EAjAAMB0GA1UdDgQWBBR+Fh0j5ppiZ8cF5IKJvzHtZoL1azAfBgNVHSMEGDAWgBTeGx7teRXUPjckwyG77DQ5bUKyMDBYBggrBgEFBQcBAQRMMEowIQYIKwYBBQUHMAGGFWh0dHA6Ly9vLnBraS5nb29nL3dyMjAlBggrBgEFBQcwAoYZaHR0cDovL2kucGtpLmdvb2cvd3IyLmNydDCCHfAGA1UdEQSCHecwgh3jghNtaXNjLXNuaS5nb29nbGUuY29tgiYqLmFpcGxhdGZvcm0tbm90ZWJvb2suY2xvdWQuZ29vZ2xlLmNvbYImKi5haXBsYXRmb3JtLXRyYWluaW5nLmNsb3VkLmdvb2dsZS5jb22CFCouYWxwaGFudWNsZW8uZ29vZ2xlghJhbHBoYW51Y2xlby5nb29nbGWCGyouYmFja3VwZHIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5iYWNrdXBkci5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiQqLmJhY2t1cGRyLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CICouYmFja3VwZHItYXV0b3B1c2guY2xvdWQuZ29vZ2xlgh8qLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmJhY2t1cGRyLWRldi5jbG91ZC5nb29nbGWCIyouYmFja3VwZHItc2FuZGJveC5jbG91ZC5nb29nbGUuY29tgh8qLmJhY2t1cGRyLXNhbmRib3guY2xvdWQuZ29vZ2xlghIqLmJyb2NhcHJvamVjdC5jb22CEGJyb2NhcHJvamVjdC5jb22CGyouY29tcG9zZXIuY2xvdWQuZ29vZ2xlLmNvbYIXKi5jb21wb3Nlci5jbG91ZC5nb29nbGWCIyouY29tcG9zZXItc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmNvbXBvc2VyLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgh4qLmNvbXBvc2VyLXFhLmNsb3VkLmdvb2dsZS5jb22CGiouY29tcG9zZXItcWEuY2xvdWQuZ29vZ2xlgh8qLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGUuY29tghsqLmNvbXBvc2VyLWRldi5jbG91ZC5nb29nbGWCGiouZGF0YWxhYi5jbG91ZC5nb29nbGUuY29tgh0qLmRhdGFmdXNpb24uY2xvdWQuZ29vZ2xlLmNvbYIZKi5kYXRhZnVzaW9uLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLXN0YWdpbmcuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tZGV2LmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1kZXYuY2xvdWQuZ29vZ2xlgiEqLmRhdGFmdXNpb24tYXBpLmNsb3VkLmdvb2dsZS5jb22CHSouZGF0YWZ1c2lvbi1hcGkuY2xvdWQuZ29vZ2xlgikqLmRhdGFmdXNpb24tYXBpLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhZnVzaW9uLWFwaS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIlKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlLmNvbYIhKi5kYXRhZnVzaW9uLWFwaS1kZXYuY2xvdWQuZ29vZ2xlghsqLmRhdGFwbGV4LmNsb3VkLmdvb2dsZS5jb22CIyouZGF0YXBsZXgtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgh8qLmRhdGFwbGV4LWRldi5jbG91ZC5nb29nbGUuY29tghsqLmRhdGFwcm9jLmNsb3VkLmdvb2dsZS5jb22CFyouZGF0YXByb2MuY2xvdWQuZ29vZ2xlgikqLmRhdGFwcm9jLWltYWdlLXN0YWdpbmcuY2xvdWQuZ29vZ2xlLmNvbYIlKi5kYXRhcHJvYy1pbWFnZS1zdGFnaW5nLmNsb3VkLmdvb2dsZYIjKi5kYXRhcHJvYy1zdGFnaW5nLmNsb3VkLmdvb2dsZS5jb22CHyouZGF0YXByb2Mtc3RhZ2luZy5jbG91ZC5nb29nbGWCICouZGF0YXByb2MtdGVzdC5jbG91ZC5nb29nbGUuY29tghwqLmRhdGFwcm9jLXRlc3QuY2xvdWQuZ29vZ2xlghoqLmVhcnRoZW5naW5lLmdvb2dsZS5jby5pboIYKi5lYXJ0aGVuZ2luZS5nb29nbGUuY29tghIqLmZpYmVyLmdvb2dsZS5jb22CDSouZ2F0ZXdheS5kZXaCECouZGUuZ2F0ZXdheS5kZXaCECouZXcuZ2F0ZXdheS5kZXaCECoudWMuZ2F0ZXdheS5kZXaCKSouZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjEqLnN0YWdpbmctZ2xvYmFsLmFjY291bnR2ZXJpZmljYXRpb24uY2xvdWQuZ29vZ2xlgjIqLmF1dG9wdXNoLWdsb2JhbC5hY2NvdW50dmVyaWZpY2F0aW9uLmNsb3VkLmdvb2dsZYIYKi5nb29nbGUtc3luZGljYXRpb24uY29tghwqLmRldi5nb29nbGUtc3luZGljYXRpb24uY29tgiAqLnN0YWdpbmcuZ29vZ2xlLXN5bmRpY2F0aW9uLmNvbYIgKi5nb29nbGVhY3F1aXNpdGlvbm1pZ3JhdGlvbi5jb22CCiouZ3Z0NS5jb22CHSouaGVhbHRoY2FyZS5jbG91ZC5nb29nbGUuY29tgicqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLmNsb3VkLmdvb2dsZS5jb22CLyoubWFjaGluZWxlYXJuaW5ndG9vbHMtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgjAqLm1hY2hpbmVsZWFybmluZ3Rvb2xzLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CKyoubWFjaGluZWxlYXJuaW5ndG9vbHMtZGV2LmNsb3VkLmdvb2dsZS5jb22CFSoubWFwbWFrZXIuZ29vZ2xlLmNvbYIWKi5taWNyb2hvc3QuZ29vZ2xlLmNvbYIcKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlLmNvbYIYKi5ub3RlYm9va3MuY2xvdWQuZ29vZ2xlggwqLnBpY25pay5jb22CCnBpY25pay5jb22CHCoucGlwZWxpbmVzLmNsb3VkLmdvb2dsZS5jb22CDyoucG9kY2FzdHMuZ29vZ4IeKi50ZW5zb3Jib2FyZC5jbG91ZC5nb29nbGUuY29tgicqLnRlbnNvcmJvYXJkLWF1dG9wdXNoLmNsb3VkLmdvb2dsZS5jb22CIioudGVuc29yYm9hcmQtZGV2LmNsb3VkLmdvb2dsZS5jb22CJioudGVuc29yYm9hcmQtc3RhZ2luZy5jbG91ZC5nb29nbGUuY29tgiMqLnRlbnNvcmJvYXJkLXRlc3QuY2xvdWQuZ29vZ2xlLmNvbYIHYWJjLnh5eoIJKi5hYmMueHl6ggthZHNlbnNlLmNvbYIPd3d3LmFkc2Vuc2UuY29tghphZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIcKi5hZHNlbnNlY3VzdG9tc2VhcmNoYWRzLmNvbYIYYWRzZW5zZWZvcm1vYmlsZWFwcHMuY29tghdhZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIZKi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIOY2xvdWR5b3J5eC5kZXaCECouY2xvdWR5b3J5eC5kZXaCDWVhZ2Vyb3J5eC5kZXaCDyouZWFnZXJvcnl4LmRldoIdc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHyouc3RhZ2UuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmRlLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghplbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5lbi5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouZXMuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmZyLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghppZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5pZC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIaaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCouaXQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLmphLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghpwbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi5wbC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIacHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoucHQuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnJ1LmFkdmVydGlzZXJjb21tdW5pdHkuY29tghp0aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIcKi50aC5hZHZlcnRpc2VyY29tbXVuaXR5LmNvbYIadmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CHCoudmkuYWR2ZXJ0aXNlcmNvbW11bml0eS5jb22CGnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tghwqLnpoLmFkdmVydGlzZXJjb21tdW5pdHkuY29tggthbWllLmdvb2dsZYINKi5hbWllLmdvb2dsZYIMYW1wY2FjaGUuY29tgg4qLmFtcGNhY2hlLmNvbYIOYW1wcHJvamVjdC5jb22CECouYW1wcHJvamVjdC5jb22CDmFtcHByb2plY3QubmV0ghAqLmFtcHByb2plY3QubmV0ghoqLnJlY2FwdGNoYS5hbXBwcm9qZWN0Lm5ldIIOYW1wcHJvamVjdC5vcmeCECouYW1wcHJvamVjdC5vcmeCFCouY2RuLmFtcHByb2plY3Qub3Jngg5hbmRyb2lkaWZ5LmNvbYIQKi5hbmRyb2lkaWZ5LmNvbYIKYXBwLmdvby5nbIIMKi5hcHAuZ29vLmdsghJjaGFubmVsLWFwcC5nb29nbGWCF2NvbnNvbGUuYXUuY2xvdWQuZ29vZ2xlghEqLmF1LmNsb3VkLmdvb2dsZYIXY29uc29sZS5jYS5jbG91ZC5nb29nbGWCESouY2EuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmV1LmNsb3VkLmdvb2dsZYIRKi5ldS5jbG91ZC5nb29nbGWCG2NvbnNvbGUuZXUuY2xvdWQuZ29vZ2xlLmNvbYIXY29uc29sZS5pbC5jbG91ZC5nb29nbGWCESouaWwuY2xvdWQuZ29vZ2xlghdjb25zb2xlLmluLmNsb3VkLmdvb2dsZYIRKi5pbi5jbG91ZC5nb29nbGWCF2NvbnNvbGUuaXQuY2xvdWQuZ29vZ2xlghEqLml0LmNsb3VkLmdvb2dsZYIXY29uc29sZS5qcC5jbG91ZC5nb29nbGWCESouanAuY2xvdWQuZ29vZ2xlghdjb25zb2xlLnNhLmNsb3VkLmdvb2dsZYIRKi5zYS5jbG91ZC5nb29nbGWCF2NvbnNvbGUudWsuY2xvdWQuZ29vZ2xlghEqLnVrLmNsb3VkLmdvb2dsZYIXY29uc29sZS51cy5jbG91ZC5nb29nbGWCESoudXMuY2xvdWQuZ29vZ2xlggxjbG91ZC5nb29nbGWCDiouY2xvdWQuZ29vZ2xlghljb2xhYi5yZXNlYXJjaC5nb29nbGUuY29tgg9jb2RlLndlYnJ0Yy5vcmeCD2J1Z3Mud2VicnRjLm9yZ4IRaXNzdWVzLndlYnJ0Yy5vcmeCEyouaXNzdWVzLndlYnJ0Yy5vcmeCEmNocm9uaWNsZS5zZWN1cml0eYIUKi5jaHJvbmljbGUuc2VjdXJpdHmCHiouYmFja3N0b3J5LmNocm9uaWNsZS5zZWN1cml0eYImKi5iYWNrc3Rvcnktc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCFGNocm9uaWNsZWZvcmdvb2QuY29tghYqLmNocm9uaWNsZWZvcmdvb2QuY29tghlsb29rZXIuY2hyb25pY2xlLnNlY3VyaXR5ghsqLmxvb2tlci5jaHJvbmljbGUuc2VjdXJpdHmCIWxvb2tlci1zdGFnaW5nLmNocm9uaWNsZS5zZWN1cml0eYIjKi5sb29rZXItc3RhZ2luZy5jaHJvbmljbGUuc2VjdXJpdHmCEGNocm9uaWNsZXNlYy5jb22CEiouY2hyb25pY2xlc2VjLmNvbYIcKi5iYWNrc3RvcnkuY2hyb25pY2xlc2VjLmNvbYITY3Jvc3NtZWRpYXBhbmVsLmNvbYIVKi5jcm9zc21lZGlhcGFuZWwuY29tghNjcm93ZGNhbGxpbmcuZ29vZ2xlghJkYXRhbGliZXJhdGlvbi5vcmeCFCouZGF0YWxpYmVyYXRpb24ub3JngiFkYXRhc2V0c2VhcmNoLnJlc2VhcmNoLmdvb2dsZS5jb22CGGRnLW1ldGEudmlkZW8uZ29vZ2xlLmNvbYIVZGlnaXRhbGFzc2V0bGlua3Mub3JnghcqLmRpZ2l0YWxhc3NldGxpbmtzLm9yZ4ITZGlzY292ZXIuZ29vZ2xlLmNvbYIVKi5kaXNjb3Zlci5nb29nbGUuY29tgg5kb21haW5zLmdvb2dsZYIQKi5kb21haW5zLmdvb2dsZYINZHVldGFpLmdvb2dsZYIPKi5kdWV0YWkuZ29vZ2xlghBlYXJseWRheXMuZ29vZ2xlghIqLmVhcmx5ZGF5cy5nb29nbGWCHGVoci1zZWFyY2guaGVhbHRoLmdvb2dsZS5jb22CEmVuZ2luZWVyaW5nLmdvb2dsZYIUKi5lbmdpbmVlcmluZy5nb29nbGWCC2Zhc3RsYW5lLmNpggxmbG9vbmV0Lmdvb2eCDiouZmxvb25ldC5nb29ngg1nYXBpLndhemUuY29tggpnbWJhZHMuZ2xlggwqLmdtYmFkcy5nbGWCC2dvLWxhbmcuY29tgg0qLmdvLWxhbmcuY29tggtnby1sYW5nLm5ldIINKi5nby1sYW5nLm5ldIILZ28tbGFuZy5vcmeCDSouZ28tbGFuZy5vcmeCCmdvbGFuZy5jb22CDCouZ29sYW5nLmNvbYIKZ29sYW5nLm5ldIIMKi5nb2xhbmcubmV0ggpnb2xhbmcub3JnggwqLmdvbGFuZy5vcmeCEGdvbGFuZy5nb29nbGUuY26CEiouZ29sYW5nLmdvb2dsZS5jboIOZ29vZ2xlYmxvZy5jb22CECouZ29vZ2xlYmxvZy5jb22CDmdvb2dsZWNlcnQubmV0ghAqLmdvb2dsZWNlcnQubmV0gg9nb29nbGVzdG9yZS5jb22CE3d3dy5nb29nbGVzdG9yZS5jb22CC2dyb3cuZ29vZ2xlgg0qLmdyb3cuZ29vZ2xlggVnLmRldoIHKi5nLmRldoIGZy5wYWdlgggqLmcucGFnZYIHaGV5LmdsZYIJKi5oZXkuZ2xlggZvay5nbGWCCCoub2suZ2xlggloYXRzLmdvb2eCCyouaGF0cy5nb29nghFpYW1yZW1hcmthYmxlLm9yZ4IVd3d3LmlhbXJlbWFya2FibGUub3JnghdpZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIZKi5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIgKi5nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCKCouc3RhZ2luZy1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLSouc3RhZ2luZy1xdWFsLWdsb2JhbC5pZGVudGl0eXBsYXRmb3JtLmdvb2dsZYIpKi5hdXRvcHVzaC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCLiouYXV0b3B1c2gtcXVhbC1nbG9iYWwuaWRlbnRpdHlwbGF0Zm9ybS5nb29nbGWCDWxhbnRlcm5hbC5jb22CDyoubGFudGVybmFsLmNvbYILbGVycy5nb29nbGWCCG5lbC5nb29nggoqLm5lbC5nb29nggtub211bHVzLmZvb4INKi5ub211bHVzLmZvb4IRbm90ZWJvb2tsbS5nb29nbGWCD2NvZGV3aWtpLmdvb2dsZYINb3JkZXJpbmcucGFnZYIPKi5vcmRlcmluZy5wYWdlgg9tYWNzZXJ2aWNlLmdvb2eCESoubWFjc2VydmljZS5nb29nghFtYWtlcnN1aXRlLmdvb2dsZYITKi5tYWtlcnN1aXRlLmdvb2dsZYIRcGFnZXNwZWVkLndlYi5kZXaCDHBheW1lbnQuZ29vZ4IOKi5wYXltZW50Lmdvb2eCDXBpY2FzYXdlYi5jb22CDyoucGljYXNhd2ViLmNvbYINcGljYXNhd2ViLm5ldIIPKi5waWNhc2F3ZWIubmV0gg1waWNhc2F3ZWIub3Jngg8qLnBpY2FzYXdlYi5vcmeCCnBpeGF0ZS5jb22CDnd3dy5waXhhdGUuY29tgghwa2kuZ29vZ4IKKi5wa2kuZ29vZ4IKcGxheS5zcGFjZYIMKi5wbGF5LnNwYWNlghlwcml2YWN5c2FuZGJveC5nb29nbGUuY29tghsqLnByaXZhY3lzYW5kYm94Lmdvb2dsZS5jb22CE3Byb2plY3Rnb21pZS5nb29nbGWCFSoucHJvamVjdGdvbWllLmdvb2dsZYIIcmJtLmdvb2eCCioucmJtLmdvb2eCEnJlZ2lzdHJ5LXFhLmdvb2dsZYIWd3d3LnJlZ2lzdHJ5LXFhLmdvb2dsZYIXcmVnaXN0cnktc2FuZGJveC5nb29nbGWCG3d3dy5yZWdpc3RyeS1zYW5kYm94Lmdvb2dsZYIPcmVnaXN0cnkuZ29vZ2xlghN3d3cucmVnaXN0cnkuZ29vZ2xlghByZXNlYXJjaC55b3V0dWJlghIqLnJlc2VhcmNoLnlvdXR1YmWCD3NhdmV0aGVkYXRlLmZvb4IRKi5zYXZldGhlZGF0ZS5mb2+CFXNlYXJjaGluZ2ZvcnN5cmlhLm9yZ4IXKi5zZWFyY2hpbmdmb3JzeXJpYS5vcmeCDHNoYXJlLmdvb2dsZYIOKi5zaGFyZS5nb29nbGWCE3Nvbmd3cml0ZXJzLnlvdXR1YmWCFSouc29uZ3dyaXRlcnMueW91dHViZYISc291cmNlLmJhemVsLmJ1aWxkghQqLnNvdXJjZS5iYXplbC5idWlsZIIac3VwcG9ydC5yZWdpc3RyeS1xYS5nb29nbGWCH3N1cHBvcnQucmVnaXN0cnktc2FuZGJveC5nb29nbGWCF3N1cHBvcnQucmVnaXN0cnkuZ29vZ2xlgg5zcHJheXNjYXBlLmNvbYISd3d3LnNwcmF5c2NhcGUuY29tggl0Zmh1Yi5kZXaCCyoudGZodWIuZGV2ghJ0aGVnb29nbGVzdG9yZS5jb22CFnd3dy50aGVnb29nbGVzdG9yZS5jb22CDXRpbHRicnVzaC5jb22CDyoudGlsdGJydXNoLmNvbYINdHJhdmVsLmdvb2dsZYIPKi50cmF2ZWwuZ29vZ2xlgg93ZWJtcHJvamVjdC5vcmeCESoud2VibXByb2plY3Qub3JnghZpc3N1ZXMud2VibXByb2plY3Qub3JnghgqLmlzc3Vlcy53ZWJtcHJvamVjdC5vcmeCD3dlYnBrZ2NhY2hlLmNvbYIRKi53ZWJwa2djYWNoZS5jb22CDHdvcmtpbnhyLmRldoIOKi53b3JraW54ci5kZXaCE3huLS1uZ3N0ci1scmE4ai5jb22CFSoueG4tLW5nc3RyLWxyYThqLmNvbYIHeHBsci5jb4IJKi54cGxyLmNvggx6eW5hbWljcy5jb22CDiouenluYW1pY3MuY29tghRhcHAtYWRzLXNlcnZpY2VzLmNvbYIWKi5hcHAtYWRzLXNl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 request-method GET response-head HTTP/3 200 
+content-length: 26554
+content-type: application/octet-stream
+etag: "34762083b6fecb5ede7d1fa4dae3a3a72abdf4a8a54057b9871164fcee47d11fc908b4481c687633b513f4f624ce58f28a58c9a8f645bed19f3d21b5190088fe"
+X-Firefox-Http3: h3
+date: Mon, 13 Oct 2025 09:38:24 GMT
+accept-ranges: bytes
+cache-control: no-cache, must-revalidate
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+pragma: no-cache
+server: TornadoServer/6.5.1
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+ original-response-headers accept-ranges: bytes
+cache-control: no-cache, must-revalidate
+content-length: 26554
+content-type: application/octet-stream
+date: Mon, 13 Oct 2025 08:47:56 GMT
+etag: "34762083b6fecb5ede7d1fa4dae3a3a72abdf4a8a54057b9871164fcee47d11fc908b4481c687633b513f4f624ce58f28a58c9a8f645bed19f3d21b5190088fe"
+expires: Mon, 01 Jan 1990 00:00:00 GMT
+pragma: no-cache
+server: TornadoServer/6.5.1
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-xss-protection: 0
+set-cookie: SIDCC=AKEyXzVC7eTJJHoIJ22ENFaU8aW2f97o3bQFWINy5-8SlKWnR-5ZmWS3j25PnTaYPZqhEdvrd7Y; expires=Tue, 13-Oct-2026 08:47:56 GMT; path=/; domain=.google.com; priority=high
+set-cookie: __Secure-1PSIDCC=AKEyXzW680TYAk48eYB2MC2EQWhE0id5-UALu_2rDE7IWocx3nCnNlpj12HlQkORGoXnBOagwA; expires=Tue, 13-Oct-2026 08:47:56 GMT; path=/; domain=.google.com; Secure; HttpOnly; priority=high
+set-cookie: __Secure-3PSIDCC=AKEyXzUWLFM-0pGPd3Cck-1xILKHeXPkmhhy3ClKH8YQx-RjILvAA3oZSucYJnHgGZKApP3qFQ; expires=Tue, 13-Oct-2026 08:47:56 GMT; path=/; domain=.google.com; Secure; HttpOnly; priority=high; SameSite=none
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+ ctid 1 net-response-time-onstart 447 net-response-time-onstop 620   g∫

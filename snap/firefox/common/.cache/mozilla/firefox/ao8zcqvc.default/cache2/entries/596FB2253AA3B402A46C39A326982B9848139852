@@ -1,0 +1,781 @@
+<link href="/Content/CSS/jquery-ui-popup.css" rel="stylesheet"/>
+<link href="/Content/CSS/Style.css" rel="stylesheet"/>
+<link href="/Content/CSS/corev15298f.css" rel="stylesheet"/>
+<link href="/Content/CSS/menu.css" rel="stylesheet"/>
+
+<script src="/Content/js/jquery.js"></script>
+<script src="/Content/js/jquery-1.9.1.min.js"></script>
+<script src="/Content/js/jquery-ui-1.10.4.custom.js"></script>
+<script src="/Content/js/ddsmoothmenu.js"></script>
+<script src="/Content/js/UI-Combo.js"></script>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .blink {
+            font-weight: bold;
+            font-family: Verdana, Tahoma;
+            font-size: 14px;
+        }
+    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" /><meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!--Bootstrap-->
+    <link href="../Content/CSS/bootstrap1.css" rel="stylesheet" /><link href="../Content/CSS/LoginPage.css" rel="stylesheet" /><link rel="stylesheet" href="Content/CSS/indexcss.css" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><title>
+	GTU Online Portal for Open Design School | Home
+</title><link id="Link3" rel="shortcut icon" href="../Content/images/favicon.ico" type="image/x-icon" /><link id="Link4" rel="icon" href="../Content/images/favicon.ico" type="image/ico" /></head>
+<body style="margin: 0" class="home-border">
+
+     <script language="JavaScript">
+        /**
+          * Disable right-click of mouse, F12 key, and save key combinations on page
+          * By Arthur Gareginyan (arthurgareginyan@gmail.com)
+          * For full source code, visit https://mycyberuniverse.com
+          */
+        window.onload = function () {
+            document.addEventListener("contextmenu", function (e) {
+                e.preventDefault();
+            }, false);
+            document.addEventListener("keydown", function (e) {
+                //document.onkeydown = function(e) {
+                // "I" key
+                if (e.ctrlKey && e.shiftKey && e.keyCode == 73) {
+                    disabledEvent(e);
+                }
+                // "J" key
+                if (e.ctrlKey && e.shiftKey && e.keyCode == 74) {
+                    disabledEvent(e);
+                }
+                // "S" key + macOS
+                if (e.keyCode == 83 && (navigator.platform.match("Mac") ? e.metaKey : e.ctrlKey)) {
+                    disabledEvent(e);
+                }
+                // "U" key
+                if (e.ctrlKey && e.keyCode == 85) {
+                    disabledEvent(e);
+                }
+                // "F12" key
+                if (event.keyCode == 123) {
+                    disabledEvent(e);
+                }
+            }, false);
+            function disabledEvent(e)
+            {
+               
+                if (e.stopPropagation)
+                {
+                    e.stopPropagation();
+                    alert('Function Disabled');
+                   
+                }
+                else if (window.event)
+                {
+                    window.event.cancelBubble = true;
+                   
+                    
+                }
+                e.preventDefault();
+                return false;
+            }
+        };
+    </script>
+
+    <form method="post" action="./" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTAzNjg4NjY4MQ9kFgICAQ9kFgYCOQ88KwARAwAPFgQeC18hRGF0YUJvdW5kZx4LXyFJdGVtQ291bnQCE2QBEBYAFgAWAAwUKwAAFgJmD2QWKAIBD2QWAmYPZBYEAgEPDxYCHgRUZXh0BQowMy0wMS0yMDI2ZGQCBA8PFgQeC05hdmlnYXRlVXJsBYoBaHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0NpcmN1bGF0aW9uIERlc2lnbiBFbmdpbmVlcmluZy0gRGVzaWduIFRoaW5raW5nIFNjaGVkdWxlIGZvciBBWSAyMDI1IC0gMjYucGRmHwIFWUFjYWRlbWljIEFjdGl2aXR5IFNjaGVkdWxlIGZvciBEZXNpZ24gRW5naW5lZXJpbmcgJiBEZXNpZ24gVGhpbmtpbmcgQ291cnNlcyAoU2VtIElJICYgVkkpZGQCAg9kFgJmD2QWBAIBDw8WAh8CBQoyMy0wNi0yMDI1ZGQCBA8PFgQfAwVNaHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0NpcmN1bGFyICgxKS5wZGYfAgVuRGVzaWduIEVuZ2luZWVyaW5nICYgRGVzaWduIFRoaW5raW5nOiBJbnZpdGUgZnJlc2ggZGF0YSBvZiBERSBDb29yZGluYXRvciBhbmQgVHJhaW5lZCBGYWN1bHR5IGF0IHRoZSBJbnN0aXR1dGVkZAIDD2QWAmYPZBYEAgEPDxYCHwIFCjAyLTA2LTIwMjVkZAIEDw8WBB8DBWVodHRwczovL3MzLWFwLXNvdXRoZWFzdC0xLmFtYXpvbmF3cy5jb20vb3BkZS1maWxlcy9DaXJjdWxhcnMvRGVzZ2luIEVuZ2VlaXJuZyBTY2hlZHVsZSBBWSAyMDI1LTI2LnBkZh8CBUFHdWlkZWxpbmVzIGFuZCBTY2hlZHVsZSBvZiBEZXNpZ24gRW5naW5lZXJpbmcgZm9yIDV0aCBTZW0gKERFIDJBKWRkAgQPZBYCZg9kFgQCAQ8PFgIfAgUKMzEtMTItMjAyNGRkAgQPDxYEHwMFXWh0dHBzOi8vczMtYXAtc291dGhlYXN0LTEuYW1hem9uYXdzLmNvbS9vcGRlLWZpbGVzL0NpcmN1bGFycy9DaXJjdWxhciAtIDEwNzUxKERFKV8ybmQgU2VtLnBkZh8CBTxHdWlkZWxpbmVzIGFuZCBTY2hlZHVsZSBvZiBEZXNpZ24gVGhpbmtpbmcgU3ViamVjdCAoMm5kIFNlbSlkZAIFD2QWAmYPZBYEAgEPDxYCHwIFCjMxLTEyLTIwMjRkZAIEDw8WBB8DBWRodHRwczovL3MzLWFwLXNvdXRoZWFzdC0xLmFtYXpvbmF3cy5jb20vb3BkZS1maWxlcy9DaXJjdWxhcnMvQ2lyY3VsYXIgLSAxMDc1MCAoREUpXzR0aCAmIDZ0aCBTZW0ucGRmHwIFRUd1aWRlbGluZXMgYW5kIFNjaGVkdWxlIG9mIERlc2lnbiBFbmdpbmVlcmluZyBTdWJqZWN0ICg0dGggJiA2dGggU2VtKWRkAgYPZBYCZg9kFgQCAQ8PFgIfAgUKMjktMTAtMjAyNGRkAgQPDxYEHwMFTWh0dHBzOi8vczMtYXAtc291dGhlYXN0LTEuYW1hem9uYXdzLmNvbS9vcGRlLWZpbGVzL0NpcmN1bGFycy9JTUdfMDAwMSAoMikucGRmHwIFWyBJbnZpdGF0aW9uIGZvciBBcHBsaWNhdGlvbnM6IE9uZSBXZWVrIFNob3J0LVRlcm0gQ291cnNlIG9uIERlc2lnbiBUaGlua2luZyBhbmQgSW5ub3ZhdGlvbiBkZAIHD2QWAmYPZBYEAgEPDxYCHwIFCjMwLTA4LTIwMjRkZAIEDw8WBB8DBXFodHRwczovL3MzLWFwLXNvdXRoZWFzdC0xLmFtYXpvbmF3cy5jb20vb3BkZS1maWxlcy9DaXJjdWxhcnMvQ2lyY3VsYXIgLSBERSBTdWJqZWN0IHRvIEZpbGUgRGVzaWduIFBhdGVudCgwMDUpLnBkZh8CBUtJbnZpdGF0aW9uIGZvciBBcHBsaWNhdGlvbnM6IERlc2lnbiBFbmdpbmVlcmluZyBQcm9qZWN0cyBmb3IgRGVzaWduIFBhdGVudCBkZAIID2QWAmYPZBYEAgEPDxYCHwIFCjE4LTA3LTIwMjRkZAIEDw8WBB8DBaUBaHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0NpcmN1bGFyIC0gR3VpZGVsaW5lcyBhbmQgU2NoZWR1bGUgb2YgRGVzaWduIEVuZ2luZWVyaW5nIGZvciAzcmQgc2VtKERFIDFBKSBhbmQgNXRoIHNlbShERSAyQSkoNTY3MCkucGRmHwIFZENpcmN1bGFyIC0gR3VpZGVsaW5lcyBhbmQgU2NoZWR1bGUgb2YgRGVzaWduIEVuZ2luZWVyaW5nIGZvciAzcmQgc2VtKERFIDFBKSBhbmQgNXRoIHNlbShERSAyQSkoNTY3MClkZAIJD2QWAmYPZBYEAgEPDxYCHwIFCjEwLTA3LTIwMjRkZAIEDw8WBB8DBZsBaHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0Rlc2lnbiBFbmdpbmVlcmluZ19JbnZpdGUgZnJlc2ggZGF0YSBvZiBERSBDb29yZGluYXRvciBhbmQgVHJhaW5lZCBGYWN1bHR5IGF0IHRoZSBJbnNpdHV0ZS5wZGYfAgVcRGVzaWduIEVuZ2luZWVyaW5nOiBJbnZpdGUgZnJlc2ggZGF0YSBvZiBERSBDb29yZGluYXRvciBhbmQgVHJhaW5lZCBGYWN1bHR5IGF0IHRoZSBJbnNpdHV0ZSBkZAIKD2QWAmYPZBYEAgEPDxYCHwIFCjAyLTA3LTIwMjRkZAIEDw8WBB8DBURodHRwczovL3MzLWFwLXNvdXRoZWFzdC0xLmFtYXpvbmF3cy5jb20vb3BkZS1maWxlcy9DaXJjdWxhcnMvY2lyLnBkZh8CBVtTaXggV2VlayBJbnRlcm5zaGlwIGZvciBEaXBsb21hIFN0dWRlbnQgKDQgU2VtKSBvbiAiQWR2YW5jZWQgRW1iZWRkZWQgU3lzdGVtcyBhbmQgUm9ib3RpY3MiZGQCCw9kFgJmD2QWBAIBDw8WAh8CBQowNi0wMS0yMDI0ZGQCBA8PFgQfAwWdAWh0dHBzOi8vczMtYXAtc291dGhlYXN0LTEuYW1hem9uYXdzLmNvbS9vcGRlLWZpbGVzL0NpcmN1bGFycy9DaXJjdWxhciAtIEd1aWRlbGluZXMgYW5kIFNjaGVkdWxlIG9mIERlc2lnbiBFbmdpbmVlcmluZyBNb2R1bGUgZm9yIDR0aCBhbmQgNnRoIFNlbSBTdHVkZW50cy5wZGYfAgVRR3VpZGVsaW5lcyBhbmQgU2NoZWR1bGUgb2YgRGVzaWduIEVuZ2luZWVyaW5nIE1vZHVsZSBmb3IgNHRoIGFuZCA2dGggU2VtIFN0dWRlbnRzZGQCDA9kFgJmD2QWBAIBDw8WAh8CBQoyNS0xMC0yMDIzZGQCBA8PFgQfAwVraHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0RFX0NPTlRJTlVPVVMgQVNTRVNTTUVOVCBDQVJEX0ZPUk1BVCBGaW5hbC5wZGYfAgUcRXZhbHVhdGlvbiBmb3JtIGZvciBwcm9qZWN0c2RkAg0PZBYCZg9kFgQCAQ8PFgIfAgUKMjUtMTAtMjAyM2RkAgQPDxYEHwMFW2h0dHBzOi8vczMtYXAtc291dGhlYXN0LTEuYW1hem9uYXdzLmNvbS9vcGRlLWZpbGVzL0NpcmN1bGFycy9DTyBQTyB3aG9sZSBzeWxsYWJ1c19GaW5hbC5wZGYfAgUUQ08gUE8gc3lsbGFidXMgb2YgREVkZAIOD2QWAmYPZBYEAgEPDxYCHwIFCjAzLTA4LTIwMjNkZAIEDw8WBB8DBaIBaHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0NpcmN1bGFyIC0gR3VpZGVsaW5lcyBhbmQgU2NoZWR1bGUgb2YgRGVzaWduIEVuZ2luZWVyaW5nIE1vZHVsZSBmb3IgM3JkIGFuZCA1dGggU2VtIFN0dWRlbnRzIChERSkucGRmHwIFUUd1aWRlbGluZXMgYW5kIFNjaGVkdWxlIG9mIERlc2lnbiBFbmdpbmVlcmluZyBNb2R1bGUgZm9yIDNyZCBhbmQgNXRoIFNlbSBTdHVkZW50c2RkAg8PZBYCZg9kFgQCAQ8PFgIfAgUKMjUtMDQtMjAyM2RkAgQPDxYEHwMFSGh0dHBzOi8vczMtYXAtc291dGhlYXN0LTEuYW1hem9uYXdzLmNvbS9vcGRlLWZpbGVzL0NpcmN1bGFycy80dGggU2VtLnBkZh8CBZUBRGVzaWduIEVuZ2luZWVyaW5nIDogQ2FudmFzIEFjdGl2aXR5IGFuZCByZXBvcnQgc3VibWlzc2lvbiBpbnN0cnVjdGlvbiBmb3IgNHRoIHNlbWVzdGVyIERlc2lnbiBFbmdpbmVlcmluZyBzdWJqZWN0IGZvciBhbGwgR3R1IGFmZmlsaWF0ZWQgQkUgY29sbGVnZXNkZAIQD2QWAmYPZBYEAgEPDxYCHwIFCjAzLTAzLTIwMjNkZAIEDw8WBB8DBVRodHRwczovL3MzLWFwLXNvdXRoZWFzdC0xLmFtYXpvbmF3cy5jb20vb3BkZS1maWxlcy9DaXJjdWxhcnMvREUgQ2lyY3VsYXIgMjAyMi0yMy5wZGYfAgWVAURlc2lnbiBFbmdpbmVlcmluZyA6IENhbnZhcyBBY3Rpdml0eSBhbmQgcmVwb3J0IHN1Ym1pc3Npb24gaW5zdHJ1Y3Rpb24gZm9yIDZ0aCBzZW1lc3RlciBEZXNpZ24gRW5naW5lZXJpbmcgc3ViamVjdCBmb3IgYWxsIEd0dSBhZmZpbGlhdGVkIEJFIGNvbGxlZ2VzZGQCEQ9kFgJmD2QWBAIBDw8WAh8CBQowNy0wOS0yMDIyZGQCBA8PFgQfAwVRaHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0NpcmN1bGFyIC1ERSAoMSkucGRmHwIFMUFjdGl2aXR5IENhbGVuZGFyIChBRUlPVSkgZm9yIERlc2lnbiBFbmdpbmVlcmluZyBkZAISD2QWAmYPZBYEAgEPDxYCHwIFCjEzLTA5LTIwMjFkZAIEDw8WBB8DBVRodHRwczovL3MzLWFwLXNvdXRoZWFzdC0xLmFtYXpvbmF3cy5jb20vb3BkZS1maWxlcy9DaXJjdWxhcnMvQ2lyY3VsYXIgLSBERSBFeGFtIC5wZGYfAgVdIERlc2lnbiBFbmdpbmVlcmluZyA6IEZyZXNoIFJlZ2lzdHJhdGlvbiBvcGVuIGZvciBUcmFpbmVkIEZhY3VsdHkgZm9yIERlc2lnbiBFbmdpbmVlcmluZyAoREUpZGQCEw9kFgJmD2QWBAIBDw8WAh8CBQoyNC0wNi0yMDE5ZGQCBA8PFgQfAwViaHR0cHM6Ly9zMy1hcC1zb3V0aGVhc3QtMS5hbWF6b25hd3MuY29tL29wZGUtZmlsZXMvQ2lyY3VsYXJzL0NpcmN1bGFyX0RUICYgU0RHc18yN3RoIEp1bmUgMjAxOS5wZGYfAgVjQXJlIHlvdSByZWFkeSBmb3IgR2xvYmFsIENoYW5nZT8gQXJlIHlvdSBtb3RpdmF0ZWQgdG8gYnJpbmcgdGhlIGNoYW5nZT8gQXJlIHlvdSBhIHRoaW5rZXIgYW5kIGRvZXI/ZGQCFA8PFgIeB1Zpc2libGVoZGQCPg88KwARAwAPFgQfAGcfAQICZAEQFgAWABYADBQrAAAWAmYPZBYGAgEPZBYCZg9kFgYCAQ8PFgIfAgUKMjktMTAtMjAyNGRkAgMPDxYCHwJlZGQCBQ8PFgQfAwUjaHR0cHM6Ly9mb3Jtcy5nbGUvb0hwY0tBUWM5WXpUM1hBQTYfAgUTUmVnaXN0cmF0aW9uIExpbms6IGRkAgIPZBYCZg9kFgYCAQ8PFgIfAgUKMzAtMDgtMjAyNGRkAgMPDxYCHwJlZGQCBQ8PFgQfAwUjaHR0cHM6Ly9mb3Jtcy5nbGUvemg2c3R6NkpIcnZENXhKRzYfAgU2UmVnaXN0cmF0aW9uIExpbms6IGh0dHBzOi8vZm9ybXMuZ2xlL3poNnN0ejZKSHJ2RDV4Skc2ZGQCAw8PFgIfBGhkZAJCDw8WAh8CBQsyOSBKYW4gMjAyNmRkGAIFB2dyZG5ld3MPPCsADAEIAgFkBQtncmRjaXJjdWxhcg88KwAMAQgCAWTASNaM0jzr5vmz9tcVy3V13bAMss+5zVkJQTA1GVsjHw==" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="90059987" />
+</div>
+        <div id="header">
+            <span id="Label1" class="blink" style="font-size: large; padding-left: 465px;">  <img src="Content/images/index.gif" style="width: 22px;">
+              Alternate Link For Accessing Portal: <a href=http://de1.gtu.ac.in target="_blank" style="font-size:large ;color: #0B62A4" ><b>Link-1</b> </a> 
+               |<a href=http://de2.gtu.ac.in target="_blank" style="font-size:large;color: #0B62A4"> <blink><b>Link-2</b></blink> </a>
+                |<a href=http://de3.gtu.ac.in target="_blank" style="font-size:large;color: #0B62A4"> <blink><b>Link-3</b></blink> </a>
+            </span><div class="header-inner" style="width: 750px;">
+                <!-- Logo Start-->
+                <div class="logo">
+                    <a href="../index.aspx">
+                        <img src="../Content/images/newlogo.png" alt="GTU&lt;/span&gt; - Project Monitoring and Mentoring System"
+                            height="90" width="75" /></a>
+                </div>
+                <div class="logo-home-text">
+                    <span>GUJARAT TECHNOLOGICAL UNIVERSITY</span><br />
+                    <br />
+                    Centre for Industrial Design (Open Design School)
+                </div>
+                <!-- Logo End-->
+            </div>
+        </div>
+        </b></font>
+
+        </marquee> 
+           
+        <marquee behavior="ALTERNATE" bgcolor="red" style="height:25px"> <FONT COLOR="WHITE" size="5px"><b>Portal is open for Even term.</b></FONT> </marquee>
+        <div id="menu">
+            <div class="menu-inner" style="width: 1011px">
+                
+                <div class="menu-link">
+                    <div>
+                        <div id="smoothmenu1" class="ddsmoothmenu">
+                            <ul>
+                                <li><a href="index.aspx">Home</a> </li>
+                            </ul>
+                            <ul>
+                                <li><a href="Account/AboutUS.aspx">About Us</a>
+                                    <ul>
+                                        <li><a href="/Account/ConceptNote.aspx">Concept Note</a></li>
+                                        <li><a href="/Account/Objectives.aspx">Objectives</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <ul>
+                                <li><a>Registration</a>
+                                    <ul>
+                                        <li><a href="/Account/StudentRegistration.aspx" target="_blank">Student Registration</a></li>
+                                       
+                                        
+                                        <li><a href="/Account/GuideRegistration.aspx" target="_blank">Guide Registration</a></li>
+                                        <li><a>Design Co-ordinator</a>
+                                            <ul>
+                                                <li><a href="/Account/DesignCoordinatorReg.aspx" target="_blank">Registration</a></li>
+                                                <li><a href="DesignCoordinatorList.aspx">List of Design Co-ordinator</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a>DE FDP Trained Faculty </a>
+                                            <ul>
+                                                <li><a href="/Account/AddTDEFDPTrainedFaculty.aspx" target="_blank">Registration</a></li>
+                                                <li><a href="TrainedFacultyList.aspx">List of Trained Faculties</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            
+                            <ul>
+                                <li><a href="Blog.aspx">Blog</a></li>
+                            </ul>
+                            <ul>
+                                <li><a>Academics</a>
+                                    <ul>
+                                        <li><a href="#">Guidelines</a>
+                                            <ul>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/General Guidelines for Design Engineering Modules (DE-1A, 1B, 2A, 2B) effective from AY 2019-20.pdf">Guidelines for DE course modules (DE-1A, 1B, 2A, 2B) from AY 2019-20</a></li>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/Course Abstract_DE-1A (3130008) Revised_3rd sem.pdf" target="_blank">Course Abstract_DE-1A (3130008) Revised_3rd sem</a></li>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/Course Abstract_DE-1B (3140005) Revised_4th sem.pdf" target="_blank">Course Abstract_DE-1B (3140005) Revised_4th sem</a></li>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/Course Abstract_DE-2A (3150001)_5th sem.pdf" target="_blank">Course Abstract_DE-2A (3150001)_5th sem</a></li>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/Course Abstract_DE-2B (3160001)_6th sem.pdf" target="_blank">Course Abstract_DE-2A (3160001) Revised_6th sem</a></li>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/DE_CONTINUOUS ASSESSMENT CARD_FORMAT.pdf" target="_blank">Continuous Assessment Card_3-4-5-6 Semester</a></li>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/Design_Engineering_Books list.pdf" target="_blank">List of reference books for Design Engineering</a></li>
+                                                <li><a href="../Content/Images/DE modules Circulars Uploaded files_AY 2018-19/Information for AEIOU and LNM framework.pdf" target="_blank">Information on AEIOU and LNM Framework</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="#">Canvases</a>
+                                            <ul>
+                                                <li><a href="../Content/Images/MethodologyCanvas/AEIOU Summary Canvas - A1 size.jpg" target="_blank">AEIOU Summary Canvas-A1 size</a></li>
+                                                <li><a href="../Content/Images/MethodologyCanvas/Empathy Mapping canvas - A1 size.png" target="_blank">Empathy Mapping canvas-A1 size</a></li>
+                                                <li><a href="../Content/Images/MethodologyCanvas/Ideation Canvas_A1 size.jpg" target="_blank">Ideation Canvas-A1 size</a></li>
+                                                <li><a href="../Content/Images/MethodologyCanvas/Product Development Canvas_A1 size.pdf" target="_blank">Product Development Canvas-A1 size</a></li>
+                                                <li><a href="../Content/Images/MethodologyCanvas/Business_Model_Canvas_A1 size.pdf" target="_blank">Business Model Canvas-A1 size</a></li>
+                                                <li><a href="../Content/Images/MethodologyCanvas/LNM_A2 size.png" target="_blank">LNM-A2 size</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a>Study Material</a>
+                                            <ul>
+                                                <li><a href="../StudyMaterial_Presentation.aspx">Presentation</a></li>
+                                                <li><a href="../StudyMaterial_video.aspx">Video</a></li>
+                                                <li><a href="../StudyMaterial.aspx">others</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="../Case_Study.aspx">Case Study</a> </li>
+                                        <li><a href="SitePages/ListOfBestProjects.aspx">Best Projects</a> </li>
+                                        <li><a href="SitePages/ProjectSearch.aspx">Active Projects</a> </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <ul>
+                                <li><a href="Account/Login.aspx">Login</a></li>
+                            </ul>
+                            <ul>
+                                <li><a href="Account/ContactUS.aspx">Contact Us</a></li>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-wrapper">
+            <div class="container">
+                <div class="row">
+
+
+                <!--    <a href="https://forms.gle/2pp38T3W8NVSh4AZ6">
+                        <img src="banner1.png" align="center" style="height: 150px; width: 1048px; margin-top: -32px; margin-left: 12px; margin-bottom: 7px" /></a>-->
+
+
+
+                    <div class="col-md-3 col-sm-4 col-xs-12">
+                        <div class="panel panel-primary " style="height: 304px;">
+                            <div class="panel-heading">
+                                Circulars
+                            </div>
+                            <div class="panel-body chat-widget-main" style="padding-top: 0px;">
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()" scrollamount="2" direction="up"
+                                    width="100%" height="227px" align="center"> 
+
+     <div>
+	<table cellspacing="0" id="grdcircular" style="background-color:White;width:100%;border-collapse:collapse;">
+		<tr>
+			<th scope="col">&nbsp;</th>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_0" style="color:Black;font-weight: bold; text-decoration: underline;">03-01-2026</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_0" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circulation%20Design%20Engineering-%20Design%20Thinking%20Schedule%20for%20AY%202025%20-%2026.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Academic Activity Schedule for Design Engineering & Design Thinking Courses (Sem II & VI)</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_1" style="color:Black;font-weight: bold; text-decoration: underline;">23-06-2025</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_1" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20(1).pdf" target="_blank" style="color: #0B62A4; font-size:15px">Design Engineering & Design Thinking: Invite fresh data of DE Coordinator and Trained Faculty at the Institute</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_2" style="color:Black;font-weight: bold; text-decoration: underline;">02-06-2025</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_2" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Desgin%20Engeeirng%20Schedule%20AY%202025-26.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Guidelines and Schedule of Design Engineering for 5th Sem (DE 2A)</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_3" style="color:Black;font-weight: bold; text-decoration: underline;">31-12-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_3" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-%2010751(DE)_2nd%20Sem.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Guidelines and Schedule of Design Thinking Subject (2nd Sem)</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_4" style="color:Black;font-weight: bold; text-decoration: underline;">31-12-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_4" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-%2010750%20(DE)_4th%20&amp;%206th%20Sem.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Guidelines and Schedule of Design Engineering Subject (4th & 6th Sem)</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_5" style="color:Black;font-weight: bold; text-decoration: underline;">29-10-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_5" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/IMG_0001%20(2).pdf" target="_blank" style="color: #0B62A4; font-size:15px"> Invitation for Applications: One Week Short-Term Course on Design Thinking and Innovation </a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_6" style="color:Black;font-weight: bold; text-decoration: underline;">30-08-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_6" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-%20DE%20Subject%20to%20File%20Design%20Patent(005).pdf" target="_blank" style="color: #0B62A4; font-size:15px">Invitation for Applications: Design Engineering Projects for Design Patent </a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_7" style="color:Black;font-weight: bold; text-decoration: underline;">18-07-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_7" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-%20Guidelines%20and%20Schedule%20of%20Design%20Engineering%20for%203rd%20sem(DE%201A)%20and%205th%20sem(DE%202A)(5670).pdf" target="_blank" style="color: #0B62A4; font-size:15px">Circular - Guidelines and Schedule of Design Engineering for 3rd sem(DE 1A) and 5th sem(DE 2A)(5670)</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_8" style="color:Black;font-weight: bold; text-decoration: underline;">10-07-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_8" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Design%20Engineering_Invite%20fresh%20data%20of%20DE%20Coordinator%20and%20Trained%20Faculty%20at%20the%20Insitute.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Design Engineering: Invite fresh data of DE Coordinator and Trained Faculty at the Insitute </a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_9" style="color:Black;font-weight: bold; text-decoration: underline;">02-07-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_9" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/cir.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Six Week Internship for Diploma Student (4 Sem) on "Advanced Embedded Systems and Robotics"</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_10" style="color:Black;font-weight: bold; text-decoration: underline;">06-01-2024</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_10" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-%20Guidelines%20and%20Schedule%20of%20Design%20Engineering%20Module%20for%204th%20and%206th%20Sem%20Students.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Guidelines and Schedule of Design Engineering Module for 4th and 6th Sem Students</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_11" style="color:Black;font-weight: bold; text-decoration: underline;">25-10-2023</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_11" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/DE_CONTINUOUS%20ASSESSMENT%20CARD_FORMAT%20Final.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Evaluation form for projects</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_12" style="color:Black;font-weight: bold; text-decoration: underline;">25-10-2023</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_12" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/CO%20PO%20whole%20syllabus_Final.pdf" target="_blank" style="color: #0B62A4; font-size:15px">CO PO syllabus of DE</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_13" style="color:Black;font-weight: bold; text-decoration: underline;">03-08-2023</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_13" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-%20Guidelines%20and%20Schedule%20of%20Design%20Engineering%20Module%20for%203rd%20and%205th%20Sem%20Students%20(DE).pdf" target="_blank" style="color: #0B62A4; font-size:15px">Guidelines and Schedule of Design Engineering Module for 3rd and 5th Sem Students</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_14" style="color:Black;font-weight: bold; text-decoration: underline;">25-04-2023</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_14" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/4th%20Sem.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Design Engineering : Canvas Activity and report submission instruction for 4th semester Design Engineering subject for all Gtu affiliated BE colleges</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_15" style="color:Black;font-weight: bold; text-decoration: underline;">03-03-2023</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_15" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/DE%20Circular%202022-23.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Design Engineering : Canvas Activity and report submission instruction for 6th semester Design Engineering subject for all Gtu affiliated BE colleges</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_16" style="color:Black;font-weight: bold; text-decoration: underline;">07-09-2022</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_16" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-DE%20(1).pdf" target="_blank" style="color: #0B62A4; font-size:15px">Activity Calendar (AEIOU) for Design Engineering </a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_17" style="color:Black;font-weight: bold; text-decoration: underline;">13-09-2021</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_17" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular%20-%20DE%20Exam%20.pdf" target="_blank" style="color: #0B62A4; font-size:15px"> Design Engineering : Fresh Registration open for Trained Faculty for Design Engineering (DE)</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr><tr>
+			<td>                                     
+                                               <table style="width: 100%">
+                                                           
+                                                            <tr>
+                                                                  <span id="grdcircular_lbldate_18" style="color:Black;font-weight: bold; text-decoration: underline;">24-06-2019</span>
+                             
+                                                                 <td>
+                                                              
+                                                                </td>
+                                                                <td style="width: 3px;"></td>
+                                            
+                                                                <td style="text-align: justify; word-break: break-all;">
+   <a id="grdcircular_HyperLink3_18" href="https://s3-ap-southeast-1.amazonaws.com/opde-files/Circulars/Circular_DT%20&amp;%20SDGs_27th%20June%202019.pdf" target="_blank" style="color: #0B62A4; font-size:15px">Are you ready for Global Change? Are you motivated to bring the change? Are you a thinker and doer?</a>
+                                                                    </td>
+
+                                     </tr>
+
+                                                   </table>
+                                        </td>
+		</tr>
+	</table>
+</div></marquee>
+                                <a id="HyperLink4" href="ViewCircular.aspx" target="_blank" style="color: #0B62A4; text-align: right; font-size: medium; padding-left: 177px;">View All</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-sm-8 col-xs-12">
+                        <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                            <!-- Indicators -->
+                            <ol class="carousel-indicators">
+                                <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                                <li data-target="#myCarousel" data-slide-to="1"></li>
+                                <li data-target="#myCarousel" data-slide-to="2"></li>
+                                <li data-target="#myCarousel" data-slide-to="3"></li>
+                                <li data-target="#myCarousel" data-slide-to="4"></li>
+                                <li data-target="#myCarousel" data-slide-to="5"></li>
+                                <li data-target="#myCarousel" data-slide-to="6"></li>
+                            </ol>
+                            <!-- Wrapper for items and captions -->
+                            <div class="carousel-inner" role="listbox">
+                                <div class="item active">
+                                    <img src="../Content/images/1.JPG" alt="" />
+                                    <div class="carousel-caption">
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <img src="../Content/images/2.JPG" alt="" />
+                                    <div class="carousel-caption">
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <img src="../Content/images/3.JPG" alt="" />
+                                    <div class="carousel-caption">
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <img src="../Content/images/4.JPG" alt="" />
+                                    <div class="carousel-caption">
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <img src="../Content/images/5.JPG" alt="" />
+                                    <div class="carousel-caption">
+                                    </div>
+                                </div>
+                                <div class="item">
+                                    <img src="../Content/images/6.jpg" alt="" />
+                                    <div class="carousel-caption">
+                                    </div>
+                                </div>
+                               
+                                
+                                <!--end active-->
+                            </div>
+                            <!-- Left and right controls -->
+                            <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span><span class="sr-only">Previous</span> </a><a class="right carousel-control" href="#myCarousel" role="button"
+                                    data-slide="next"><span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span><span class="sr-only">Next</span> </a>
+                            <!--end carousel-->
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-4 col-xs-12">
+                        <div class="panel panel-primary " style="height: 304px;">
+                            <div class="panel-heading">
+                                News & Events
+                            </div>
+                            <div class="panel-body chat-widget-main" style="padding-top: 0px;">
+                                <marquee onmouseover="this.stop()" onmouseout="this.start()" scrollamount="2" direction="up"
+                                    width="100%" height="227px" align="center"> 
+
+     <div>
+	<table cellspacing="0" id="grdnews" style="background-color:White;width:100%;border-collapse:collapse;">
+		<tr>
+			<th scope="col">&nbsp;</th>
+		</tr><tr>
+			<td>  
+                                                 <table>
+
+                                                    
+                                                     <tr>
+                                                           <span id="grdnews_lbldate_0" style="color:Black;font-weight: bold; text-decoration: underline;">29-10-2024</span>
+                                            
+                                                         <td></td>                                                        
+                                                         <td>
+                                                             <span id="grdnews_lblEventname_0" style="color:Black;"></span>
+                                             <a id="grdnews_HyperLink1_0" href="https://forms.gle/oHpcKAQc9YzT3XAA6" target="_blank" style="color: #0B62A4 ; font-size:15px; ">Registration Link: </a>
+                                                         </td>
+                                                     </tr>
+                                                 </table>                              
+
+                                                                  
+                                            
+                                     
+                                        </td>
+		</tr><tr>
+			<td>  
+                                                 <table>
+
+                                                    
+                                                     <tr>
+                                                           <span id="grdnews_lbldate_1" style="color:Black;font-weight: bold; text-decoration: underline;">30-08-2024</span>
+                                            
+                                                         <td></td>                                                        
+                                                         <td>
+                                                             <span id="grdnews_lblEventname_1" style="color:Black;"></span>
+                                             <a id="grdnews_HyperLink1_1" href="https://forms.gle/zh6stz6JHrvD5xJG6" target="_blank" style="color: #0B62A4 ; font-size:15px; ">Registration Link: https://forms.gle/zh6stz6JHrvD5xJG6</a>
+                                                         </td>
+                                                     </tr>
+                                                 </table>                              
+
+                                                                  
+                                            
+                                     
+                                        </td>
+		</tr>
+	</table>
+</div>
+                                    
+
+                                </marquee>
+                                <a id="HyperLink2" href="ViewNews.aspx" target="_blank" style="color: #0B62A4; text-align: right; font-size: medium; padding-left: 177px;">View All</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Footer-->
+                <!--Footer End-->
+            </div>
+        </div>
+        <div id="footer-home">
+            <div class="page">
+                <div class="footer-home">
+                    Â© Gujarat Technological University. All Rights Reserved.
+                    <br />
+                    Last Updated on-
+                    <span id="lbl_update">29 Jan 2026</span>
+                </div>
+            </div>
+        </div>
+    </form>
+    <script src="../Content/js/jquery-1.10.2.js"></script>
+    <!-- BOOTSTRAP SCRIPTS  -->
+    <script src="../Content/js/bootstrap.js"></script>
+    <!-- CUSTOM SCRIPTS  -->
+    <script src="../Content/js/custom.js"></script>
+</body>
+</html>
+¹ jÇè      i{!Éi{!ÉI%i{!É   =    O^partitionKey=%28https%2Cgtu.ac.in%29,:https://de.gtu.ac.in/ necko:classified 1 peer-ip-address 13.205.116.85 peer-port 443 strongly-framed 1 security-info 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 request-method GET response-head HTTP/2 200 
+date: Thu, 29 Jan 2026 09:00:57 GMT
+content-type: text/html; charset=utf-8
+content-length: 57564
+cache-control: private
+server: Microsoft-IIS/10.0
+x-stackifyid: V2|ce9d6e3d-d9fd-4460-bac4-686b8c945cd4|C78391|CD1
+x-aspnet-version: 4.0.30319
+x-powered-by: ASP.NET
+X-Firefox-Spdy: h2
+ original-response-headers date: Thu, 29 Jan 2026 09:00:57 GMT
+content-type: text/html; charset=utf-8
+content-length: 57564
+cache-control: private
+server: Microsoft-IIS/10.0
+x-stackifyid: V2|ce9d6e3d-d9fd-4460-bac4-686b8c945cd4|C78391|CD1
+x-aspnet-version: 4.0.30319
+x-powered-by: ASP.NET
+X-Firefox-Spdy: h2
+ ctid 1 net-response-time-onstart 322 net-response-time-onstop 364   àÜ
